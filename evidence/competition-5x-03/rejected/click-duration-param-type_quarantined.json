@@ -1,0 +1,952 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-04T11:56:04.106563+00:00",
+  "task_slug": "click-duration-param-type",
+  "domain_id": "D4",
+  "mechanism_class": "TYPE_CONVERSION",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "harbor_version": "0.25.0",
+  "verifier_mode": "separate",
+  "gates": [
+    {
+      "gate_name": "patch_git_apply_check",
+      "passed": true,
+      "duration_sec": 0.05,
+      "summary": "git apply --check passed",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "python_security_ast",
+      "passed": true,
+      "duration_sec": 0.0006,
+      "summary": "No forbidden network, dynamic-exec, or credential patterns",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "python_security_ast",
+      "passed": true,
+      "duration_sec": 0.0081,
+      "summary": "No forbidden network, dynamic-exec, or credential patterns",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "click_unix_allowed_imports",
+      "passed": true,
+      "duration_sec": 0.0054,
+      "summary": "All eager module imports obey Click's 26-module Unix allow-list",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "click_ruff_check",
+      "passed": true,
+      "duration_sec": 0.0246,
+      "summary": "click_ruff_check passed",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "click_mypy_strict",
+      "passed": true,
+      "duration_sec": 1.6814,
+      "summary": "click_mypy_strict passed",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "click_pyright_verifytypes",
+      "passed": true,
+      "duration_sec": 1.3274,
+      "summary": "click_pyright_verifytypes passed",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "feature_test_hygiene",
+      "passed": true,
+      "duration_sec": 0.001,
+      "summary": "Feature test hygiene passed (10 test functions)",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "python_security_ast",
+      "passed": true,
+      "duration_sec": 0.0009,
+      "summary": "No forbidden network, dynamic-exec, or credential patterns",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "traceability_and_spec_sufficiency",
+      "passed": true,
+      "duration_sec": 0.1,
+      "summary": "coverage=100%, sufficiency=0.900",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "package_lf_only",
+      "passed": true,
+      "duration_sec": 0.0015,
+      "summary": "All package files are strictly LF",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "harbor_package_purity",
+      "passed": true,
+      "duration_sec": 0.0008,
+      "summary": "Harbor task package structure is 100% pure",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "harbor_lint",
+      "passed": true,
+      "duration_sec": 0.0169,
+      "summary": "harbor lint --select ALL passed with 0 findings",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "local_nop_baseline",
+      "passed": true,
+      "duration_sec": 1.34,
+      "summary": "nop reward=0.0 (0/10 F2P passed, rc=1)",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "local_oracle_solution",
+      "passed": false,
+      "duration_sec": 1.416,
+      "summary": "oracle reward=0.8 (F2P 8/10, P2P fails=0, rc=1)",
+      "diagnostics": [
+        "F2P failures (2): ['tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict', 'tests/test_feature_click_duration_param_type.py::test_duration_range_validation']",
+        "PYTEST TRACEBACK:\nF...F.....                                                               [100%]\n================================== FAILURES ===================================\n___________________ test_duration_constructor_and_info_dict ___________________\ntests\\test_feature_click_duration_param_type.py:9: in test_duration_constructor_and_info_dict\n    dur = click.Duration(min='1s', max='1h', units=['s', 'm', 'h'])\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\types.py:536: in __init__\n    self.min = self._convert_to_timedelta(min) if min is not None else None\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\types.py:542: in _convert_to_timedelta\n    return self.convert(value, None, None)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\types.py:585: in convert\n    if self.min is not None and rv < self.min:\n       ^^^^^^^^\nE   AttributeError: 'Duration' object has no attribute 'min'\n_______________________ test_duration_range_validation ________________________\ntests\\test_feature_click_duration_param_type.py:57: in test_duration_range_validation\n    dur = click.Duration(min='1h')\n          ^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\types.py:536: in __init__\n    self.min = self._convert_to_timedelta(min) if min is not None else None\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\types.py:542: in _convert_to_timedelta\n    return self.convert(value, None, None)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\types.py:585: in convert\n    if self.min is not None and rv < self.min:\n       ^^^^^^^^\nE   AttributeError: 'Duration' object has no attribute 'min'\n=========================== short test summary info ===========================\nFAILED tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict\nFAILED tests/test_feature_click_duration_param_type.py::test_duration_range_validation\n2 failed, 8 passed in 0.15s"
+      ],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "random_order_independence",
+      "passed": false,
+      "duration_sec": 2.722,
+      "summary": "Passed 0/3 pytest-randomly seeds ([])",
+      "diagnostics": [
+        "seed=42 failed (rc=1):                     rv += timedelta(seconds=fval)\n                elif unit == \"m\":\n                    rv += timedelta(minutes=fval)\n                elif unit == \"h\":\n                    rv += timedelta(hours=fval)\n                elif unit == \"d\":\n                    rv += timedelta(days=fval)\n                elif unit == \"w\":\n                    rv += timedelta(weeks=fval)\n    \n>       if self.min is not None and rv < self.min:\n           ^^^^^^^^\nE       AttributeError: 'Duration' object has no attribute 'min'\n\nsrc\\click\\types.py:585: AttributeError\n=========================== short test summary info ===========================\nFAILED tests/test_feature_click_duration_param_type.py::test_duration_range_validation\nFAILED tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict\n2 failed, 8 passed in 0.16s\n",
+        "seed=1337 failed (rc=1):                     rv += timedelta(seconds=fval)\n                elif unit == \"m\":\n                    rv += timedelta(minutes=fval)\n                elif unit == \"h\":\n                    rv += timedelta(hours=fval)\n                elif unit == \"d\":\n                    rv += timedelta(days=fval)\n                elif unit == \"w\":\n                    rv += timedelta(weeks=fval)\n    \n>       if self.min is not None and rv < self.min:\n           ^^^^^^^^\nE       AttributeError: 'Duration' object has no attribute 'min'\n\nsrc\\click\\types.py:585: AttributeError\n=========================== short test summary info ===========================\nFAILED tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict\nFAILED tests/test_feature_click_duration_param_type.py::test_duration_range_validation\n2 failed, 8 passed in 0.15s\n",
+        "seed=9001 failed (rc=1):                     rv += timedelta(seconds=fval)\n                elif unit == \"m\":\n                    rv += timedelta(minutes=fval)\n                elif unit == \"h\":\n                    rv += timedelta(hours=fval)\n                elif unit == \"d\":\n                    rv += timedelta(days=fval)\n                elif unit == \"w\":\n                    rv += timedelta(weeks=fval)\n    \n>       if self.min is not None and rv < self.min:\n           ^^^^^^^^\nE       AttributeError: 'Duration' object has no attribute 'min'\n\nsrc\\click\\types.py:585: AttributeError\n=========================== short test summary info ===========================\nFAILED tests/test_feature_click_duration_param_type.py::test_duration_range_validation\nFAILED tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict\n2 failed, 8 passed in 0.14s\n"
+      ],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "ast_mutation_testing",
+      "passed": true,
+      "duration_sec": 40.501,
+      "summary": "mutation_score=100.0% (40/40)",
+      "diagnostics": [],
+      "artifacts": {}
+    }
+  ],
+  "harbor_lint_passed": true,
+  "harbor_nop_reward": 0.0,
+  "harbor_oracle_reward": 0.8,
+  "p2p_total_count": 2410,
+  "f2p_total_count": 10,
+  "random_order_seeds_passed": [],
+  "traceability": {
+    "mappings": [
+      {
+        "req_id": "REQ-01",
+        "instruction_anchors": [
+          "L26: *   **REQ-01**: `min` and `max` define the range validation boundaries. `units` restricts allowed shorthand suffixes (e.",
+          "L73: *   **REQ-01**: Constructor parameters `min`, `max`, `units`."
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict",
+          "tests/test_feature_click_duration_param_type.py::test_duration_unit_restriction"
+        ],
+        "assertion_count": 9,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-02",
+        "instruction_anchors": [
+          "L30: *   **REQ-02**: Support ISO-8601 duration strings (e.g., `PT1H30M`).",
+          "L74: *   **REQ-02**: ISO-8601 support."
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_iso8601_parsing"
+        ],
+        "assertion_count": 1,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-03",
+        "instruction_anchors": [
+          "L31: *   **REQ-03**: Support shorthand relative durations: `s` (seconds), `m` (minutes), `h` (hours), `d` (days), `w` (weeks)",
+          "L75: *   **REQ-03**: Shorthand relative support."
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_shorthand_parsing",
+          "tests/test_feature_click_duration_param_type.py::test_duration_cli_integration"
+        ],
+        "assertion_count": 10,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-04",
+        "instruction_anchors": [
+          "L36: *   **REQ-04**: If the parsed `timedelta` falls outside the range defined by `min` or `max`, raise `click.BadParameter` ",
+          "L76: *   **REQ-04**: `BadParameter` for range violations."
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_range_validation",
+          "tests/test_feature_click_duration_param_type.py::test_duration_cli_integration",
+          "tests/test_feature_click_duration_param_type.py::test_duration_invalid_format"
+        ],
+        "assertion_count": 7,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-05",
+        "instruction_anchors": [
+          "L39: *   **REQ-05**: Implement `shell_complete(self, ctx, param, incomplete)` to provide suggestions for common duration incr",
+          "L77: *   **REQ-05**: `shell_complete` implementation."
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_shell_completion"
+        ],
+        "assertion_count": 3,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-06",
+        "instruction_anchors": [
+          "L33: *   **REQ-06**: Implementation must rely exclusively on the `re` module for parsing. No external date-parsing libraries ",
+          "L56: *   **REQ-06**: Maintain the Unix startup eager-import allowlist.",
+          "L78: *   **REQ-06**: `re`-only parsing, no external dependencies."
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_type_conversion"
+        ],
+        "assertion_count": 1,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-07",
+        "instruction_anchors": [
+          "L27: *   **REQ-07**: `to_info_dict()` must return a dictionary containing `min`, `max`, and `units` keys only if they are not",
+          "L79: *   **REQ-07**: `to_info_dict` serialization."
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "assertion_count": 7,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-08",
+        "instruction_anchors": [
+          "L32: *   **REQ-08**: Support fractional units (e.g., `1.5h` = 1 hour 30 minutes).",
+          "L80: *   **REQ-08**: Fractional unit support."
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_fractional_units"
+        ],
+        "assertion_count": 2,
+        "status": "COVERED"
+      }
+    ],
+    "req_coverage_ratio": 1.0,
+    "orphan_test_node_ids": [],
+    "leaked_tokens_in_instruction": [],
+    "counterfactual_findings": [
+      {
+        "severity": "WARNING",
+        "test_node_id": "test_duration_shell_completion",
+        "implicit_assumption": "The test assumes specific hardcoded values ('10s', '1m', '1h') are returned by shell_complete, whereas the specification only provides these as examples.",
+        "recommended_spec_clarification": "Specify the exact set of default suggestions or clarify that shell_complete implementations are expected to provide a reasonable set of common duration increments."
+      },
+      {
+        "severity": "WARNING",
+        "test_node_id": "test_duration_cli_integration",
+        "implicit_assumption": "The test assumes the output format of total_seconds() (a float string) is the expected CLI output.",
+        "recommended_spec_clarification": "Clarify the expected string representation of the parsed timedelta when echoed in a CLI context."
+      }
+    ],
+    "spec_sufficiency_score": 0.9,
+    "passed": true
+  },
+  "mutation": {
+    "total_generated": 81,
+    "equivalent_skipped": 41,
+    "infra_errors": 0,
+    "evaluated": 40,
+    "killed": 40,
+    "timeout_killed": 0,
+    "survived": 0,
+    "mutation_score": 1.0,
+    "timeout_ratio": 0.0,
+    "strengthen_rounds_used": 0,
+    "mutants": [
+      {
+        "mutant_id": "types:L536:COMP_OP_FLIP:92ce3881",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/types.py",
+        "line_number": 536,
+        "original_snippet": "min is not None",
+        "mutated_snippet": "min is None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 0.989
+      },
+      {
+        "mutant_id": "types:L537:COMP_OP_FLIP:a4a32571",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/types.py",
+        "line_number": 537,
+        "original_snippet": "max is not None",
+        "mutated_snippet": "max is None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 1.009
+      },
+      {
+        "mutant_id": "types:L540:BRANCH_NEGATE:1ce5267a",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/types.py",
+        "line_number": 540,
+        "original_snippet": "if isinstance(value, timedelta):\n    return value",
+        "mutated_snippet": "if not isinstance(value, timedelta):\n    return value",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_range_validation"
+        ],
+        "duration_sec": 0.961
+      },
+      {
+        "mutant_id": "types:L541:RETURN_MUTATE:a4287615",
+        "operator": "RETURN_MUTATE",
+        "file_path": "src/click/types.py",
+        "line_number": 541,
+        "original_snippet": "return value",
+        "mutated_snippet": "return None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 1.023
+      },
+      {
+        "mutant_id": "types:L542:RETURN_MUTATE:61c10d51",
+        "operator": "RETURN_MUTATE",
+        "file_path": "src/click/types.py",
+        "line_number": 542,
+        "original_snippet": "return self.convert(value, None, None)",
+        "mutated_snippet": "return None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 1.05
+      },
+      {
+        "mutant_id": "types:L546:BRANCH_NEGATE:ba0e7bcb",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/types.py",
+        "line_number": 546,
+        "original_snippet": "if self.min is not None:\n    info['min'] = self.min",
+        "mutated_snippet": "if not self.min is not None:\n    info['min'] = self.min",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 1.049
+      },
+      {
+        "mutant_id": "types:L546:COMP_OP_FLIP:f96390fb",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/types.py",
+        "line_number": 546,
+        "original_snippet": "self.min is not None",
+        "mutated_snippet": "self.min is None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 1.065
+      },
+      {
+        "mutant_id": "types:L548:BRANCH_NEGATE:88e0525d",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/types.py",
+        "line_number": 548,
+        "original_snippet": "if self.max is not None:\n    info['max'] = self.max",
+        "mutated_snippet": "if not self.max is not None:\n    info['max'] = self.max",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 1.014
+      },
+      {
+        "mutant_id": "types:L548:COMP_OP_FLIP:f344b769",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/types.py",
+        "line_number": 548,
+        "original_snippet": "self.max is not None",
+        "mutated_snippet": "self.max is None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 1.046
+      },
+      {
+        "mutant_id": "types:L550:BRANCH_NEGATE:2409a747",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/types.py",
+        "line_number": 550,
+        "original_snippet": "if self.units is not None:\n    info['units'] = self.units",
+        "mutated_snippet": "if not self.units is not None:\n    info['units'] = self.units",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 0.918
+      },
+      {
+        "mutant_id": "types:L550:COMP_OP_FLIP:9459d4b7",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/types.py",
+        "line_number": 550,
+        "original_snippet": "self.units is not None",
+        "mutated_snippet": "self.units is None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 0.996
+      },
+      {
+        "mutant_id": "types:L552:RETURN_MUTATE:3ba000ea",
+        "operator": "RETURN_MUTATE",
+        "file_path": "src/click/types.py",
+        "line_number": 552,
+        "original_snippet": "return info",
+        "mutated_snippet": "return None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 1.05
+      },
+      {
+        "mutant_id": "types:L555:BRANCH_NEGATE:2fed9418",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/types.py",
+        "line_number": 555,
+        "original_snippet": "if isinstance(value, timedelta):\n    return value",
+        "mutated_snippet": "if not isinstance(value, timedelta):\n    return value",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_iso8601_parsing"
+        ],
+        "duration_sec": 1.015
+      },
+      {
+        "mutant_id": "types:L556:RETURN_MUTATE:fdbc00a2",
+        "operator": "RETURN_MUTATE",
+        "file_path": "src/click/types.py",
+        "line_number": 556,
+        "original_snippet": "return value",
+        "mutated_snippet": "return None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 1.049
+      },
+      {
+        "mutant_id": "types:L558:BRANCH_NEGATE:71b262bd",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/types.py",
+        "line_number": 558,
+        "original_snippet": "if value.startswith('PT'):\n    match = re.match('PT(?:(\\\\d+(?:\\\\.\\\\d+)?)H)?(?:(\\\\d+(?:\\\\.\\\\d+)?)M)?(?:(\\\\d+(?:\\\\.\\\\d+)?)",
+        "mutated_snippet": "if not value.startswith('PT'):\n    match = re.match('PT(?:(\\\\d+(?:\\\\.\\\\d+)?)H)?(?:(\\\\d+(?:\\\\.\\\\d+)?)M)?(?:(\\\\d+(?:\\\\.\\\\d",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 1.007
+      },
+      {
+        "mutant_id": "types:L560:BRANCH_NEGATE:ce949117",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/types.py",
+        "line_number": 560,
+        "original_snippet": "if match:\n    h, m, s = match.groups()\n    rv = timedelta(hours=float(h or 0), minutes=float(m or 0), seconds=float(s or",
+        "mutated_snippet": "if not match:\n    h, m, s = match.groups()\n    rv = timedelta(hours=float(h or 0), minutes=float(m or 0), seconds=float(",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 1.072
+      },
+      {
+        "mutant_id": "types:L562:BOOL_OP_SWAP:6702c5c0",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/types.py",
+        "line_number": 562,
+        "original_snippet": "m or 0",
+        "mutated_snippet": "m and 0",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 1.024
+      },
+      {
+        "mutant_id": "types:L562:BOOL_OP_SWAP:91d375b5",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/types.py",
+        "line_number": 562,
+        "original_snippet": "s or 0",
+        "mutated_snippet": "s and 0",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 1.006
+      },
+      {
+        "mutant_id": "types:L562:BOOL_OP_SWAP:9e6463d2",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/types.py",
+        "line_number": 562,
+        "original_snippet": "h or 0",
+        "mutated_snippet": "h and 0",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 0.98
+      },
+      {
+        "mutant_id": "types:L562:CALL_ARG_DROP:af2591c4",
+        "operator": "CALL_ARG_DROP",
+        "file_path": "src/click/types.py",
+        "line_number": 562,
+        "original_snippet": "timedelta(hours=float(h or 0), minutes=float(m or 0), seconds=float(s or 0))",
+        "mutated_snippet": "timedelta(hours=float(h or 0), minutes=float(m or 0))",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 0.949
+      },
+      {
+        "mutant_id": "types:L567:BRANCH_NEGATE:2a536441",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/types.py",
+        "line_number": 567,
+        "original_snippet": "if not parts:\n    self.fail(f'{value!r} is not a valid duration.', param, ctx)",
+        "mutated_snippet": "if not not parts:\n    self.fail(f'{value!r} is not a valid duration.', param, ctx)",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 0.977
+      },
+      {
+        "mutant_id": "types:L571:BOOL_OP_SWAP:b08560ee",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/types.py",
+        "line_number": 571,
+        "original_snippet": "self.units and unit not in self.units",
+        "mutated_snippet": "self.units or unit not in self.units",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 1.046
+      },
+      {
+        "mutant_id": "types:L571:BRANCH_NEGATE:03a5a4a9",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/types.py",
+        "line_number": 571,
+        "original_snippet": "if self.units and unit not in self.units:\n    self.fail(f'Unit {unit!r} is not allowed.', param, ctx)",
+        "mutated_snippet": "if not (self.units and unit not in self.units):\n    self.fail(f'Unit {unit!r} is not allowed.', param, ctx)",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 0.966
+      },
+      {
+        "mutant_id": "types:L571:COMP_OP_FLIP:aa135569",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/types.py",
+        "line_number": 571,
+        "original_snippet": "unit not in self.units",
+        "mutated_snippet": "unit in self.units",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 1.091
+      },
+      {
+        "mutant_id": "types:L574:BRANCH_NEGATE:61f918da",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/types.py",
+        "line_number": 574,
+        "original_snippet": "if unit == 's':\n    rv += timedelta(seconds=fval)\nelif unit == 'm':\n    rv += timedelta(minutes=fval)\nelif unit == 'h':\n",
+        "mutated_snippet": "if not unit == 's':\n    rv += timedelta(seconds=fval)\nelif unit == 'm':\n    rv += timedelta(minutes=fval)\nelif unit == '",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 0.995
+      },
+      {
+        "mutant_id": "types:L574:COMP_OP_FLIP:48dcde17",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/types.py",
+        "line_number": 574,
+        "original_snippet": "unit == 's'",
+        "mutated_snippet": "unit != 's'",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 1.019
+      },
+      {
+        "mutant_id": "types:L575:CALL_ARG_DROP:eefcd319",
+        "operator": "CALL_ARG_DROP",
+        "file_path": "src/click/types.py",
+        "line_number": 575,
+        "original_snippet": "timedelta(seconds=fval)",
+        "mutated_snippet": "timedelta()",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 1.048
+      },
+      {
+        "mutant_id": "types:L576:BRANCH_NEGATE:7aa01f6a",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/types.py",
+        "line_number": 576,
+        "original_snippet": "if unit == 'm':\n    rv += timedelta(minutes=fval)\nelif unit == 'h':\n    rv += timedelta(hours=fval)\nelif unit == 'd':\n  ",
+        "mutated_snippet": "if not unit == 'm':\n    rv += timedelta(minutes=fval)\nelif unit == 'h':\n    rv += timedelta(hours=fval)\nelif unit == 'd'",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 0.975
+      },
+      {
+        "mutant_id": "types:L576:COMP_OP_FLIP:16e430cc",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/types.py",
+        "line_number": 576,
+        "original_snippet": "unit == 'm'",
+        "mutated_snippet": "unit != 'm'",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 0.993
+      },
+      {
+        "mutant_id": "types:L577:CALL_ARG_DROP:79ea3135",
+        "operator": "CALL_ARG_DROP",
+        "file_path": "src/click/types.py",
+        "line_number": 577,
+        "original_snippet": "timedelta(minutes=fval)",
+        "mutated_snippet": "timedelta()",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 1.05
+      },
+      {
+        "mutant_id": "types:L578:COMP_OP_FLIP:5a2fa938",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/types.py",
+        "line_number": 578,
+        "original_snippet": "unit == 'h'",
+        "mutated_snippet": "unit != 'h'",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 1.042
+      },
+      {
+        "mutant_id": "types:L579:CALL_ARG_DROP:2bbd777c",
+        "operator": "CALL_ARG_DROP",
+        "file_path": "src/click/types.py",
+        "line_number": 579,
+        "original_snippet": "timedelta(hours=fval)",
+        "mutated_snippet": "timedelta()",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 1.045
+      },
+      {
+        "mutant_id": "types:L580:COMP_OP_FLIP:543a2e62",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/types.py",
+        "line_number": 580,
+        "original_snippet": "unit == 'd'",
+        "mutated_snippet": "unit != 'd'",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 0.985
+      },
+      {
+        "mutant_id": "types:L581:CALL_ARG_DROP:a4844077",
+        "operator": "CALL_ARG_DROP",
+        "file_path": "src/click/types.py",
+        "line_number": 581,
+        "original_snippet": "timedelta(days=fval)",
+        "mutated_snippet": "timedelta()",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 0.97
+      },
+      {
+        "mutant_id": "types:L583:CALL_ARG_DROP:b04aaf32",
+        "operator": "CALL_ARG_DROP",
+        "file_path": "src/click/types.py",
+        "line_number": 583,
+        "original_snippet": "timedelta(weeks=fval)",
+        "mutated_snippet": "timedelta()",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 0.99
+      },
+      {
+        "mutant_id": "types:L585:BOOL_OP_SWAP:aba0aec1",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/types.py",
+        "line_number": 585,
+        "original_snippet": "self.min is not None and rv < self.min",
+        "mutated_snippet": "self.min is not None or rv < self.min",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 1.028
+      },
+      {
+        "mutant_id": "types:L587:BOOL_OP_SWAP:4ff8a281",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/types.py",
+        "line_number": 587,
+        "original_snippet": "self.max is not None and rv > self.max",
+        "mutated_snippet": "self.max is not None or rv > self.max",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 1.02
+      },
+      {
+        "mutant_id": "types:L589:RETURN_MUTATE:ffa5efb7",
+        "operator": "RETURN_MUTATE",
+        "file_path": "src/click/types.py",
+        "line_number": 589,
+        "original_snippet": "return rv",
+        "mutated_snippet": "return None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 0.968
+      },
+      {
+        "mutant_id": "types:L593:RETURN_MUTATE:45e2c0f0",
+        "operator": "RETURN_MUTATE",
+        "file_path": "src/click/types.py",
+        "line_number": 593,
+        "original_snippet": "return [CompletionItem(s) for s in ['10s', '1m', '1h', '1d'] if s.startswith(incomplete)]",
+        "mutated_snippet": "return None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 1.063
+      },
+      {
+        "mutant_id": "types:L1460:RETURN_MUTATE:fd60980b",
+        "operator": "RETURN_MUTATE",
+        "file_path": "src/click/types.py",
+        "line_number": 1460,
+        "original_snippet": "return Duration()",
+        "mutated_snippet": "return None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict"
+        ],
+        "duration_sec": 0.958
+      }
+    ],
+    "passed": true
+  },
+  "sabotage": null,
+  "orthogonality_pre": {
+    "evaluation_phase": "pre_synthesis",
+    "domain_distance": 1.0,
+    "symbol_jaccard_distance": 1.0,
+    "mechanism_distance": 1.0,
+    "surface_jaccard_distance": 1.0,
+    "semantic_distance": 0.7483,
+    "upstream_novelty_distance": 0.8315,
+    "composite_score": 0.937,
+    "passed": true,
+    "rejection_reasons": []
+  },
+  "orthogonality_post": {
+    "evaluation_phase": "post_synthesis",
+    "domain_distance": 1.0,
+    "symbol_jaccard_distance": 1.0,
+    "mechanism_distance": 1.0,
+    "surface_jaccard_distance": 1.0,
+    "semantic_distance": 0.7641,
+    "upstream_novelty_distance": 0.8315,
+    "composite_score": 0.9393,
+    "passed": true,
+    "rejection_reasons": []
+  },
+  "file_sha256_manifest": {
+    "environment/Dockerfile": "d975a3888992027673b06a926ee62a2ed9e3daf06e7da8604579229bb314ad0a",
+    "instruction.md": "b0368971a4ecf80e47a731ea5bb2452c4bfc55cf97f5de4c75ad1bf826700229",
+    "solution/solution.patch": "efffc39056bfe01ffd4870f7d85e804a5b24c7b7e2983d2a80fe9ad65dceb209",
+    "solution/solve.sh": "8b6ce8d11279fe31c011ad239bfd2184d6e297686b61d52194d8637bd2d84344",
+    "task.toml": "6bf42ad3a0fcd6e2ac0b6d1a588d0de596d1ed59df2dad602be66da5b1bc574e",
+    "tests/_taskforge_nodeid_collector.py": "989bedc6934bc5a10f68743193ac98ad657b781b137fbb612ad59f905e03a2cc",
+    "tests/Dockerfile": "85b276049fae40ee39a90e47606cb07a154da5ced6a5ddaa921f1deea9920cad",
+    "tests/fail_to_pass.json": "821b2aa23db27187c44f27ca6a6de2843a8f83a7763e191a303e1a19f7400285",
+    "tests/grade.py": "0f597e1e2e8db494ef9de30519470336676a651254afc21f1cea6dcf996ca231",
+    "tests/pass_to_pass.json": "391497644d8f6fd1bcd6559beab006290e4200680bd2297ee069fe5ad3e225de",
+    "tests/test.sh": "3a98007c044f345e3cdf1e9c9db462000be22e4a5e8844e4f115407b256d6e31",
+    "tests/test_feature_click_duration_param_type.py": "b1ea0398722a362199040410c37a3a70b9affe0da4de87e7af5a5060a60b180d"
+  },
+  "repair_history": [
+    {
+      "attempt_index": 1,
+      "timestamp_utc": "2026-12-04T11:54:52.384484+00:00",
+      "failure_code": "STATIC_GATE_FAIL",
+      "target_component": "solution",
+      "diagnostic_summary": "click_ruff_check: click_ruff_check failed (rc=1) | E701 Multiple statements on one line (colon);    --> src\\click\\types.py:570:35;     |; 568 |                         self.fail(f\"Unit {unit!r} is not allowed.\", param, ctx); 569 |                     fval = float(val); 570 |                     if u",
+      "resolved": true
+    },
+    {
+      "attempt_index": 2,
+      "timestamp_utc": "2026-12-04T11:55:15.544662+00:00",
+      "failure_code": "HARBOR_VALIDATION_FAIL",
+      "target_component": "solution",
+      "diagnostic_summary": "local_oracle_solution: oracle reward=0.8 (F2P 8/10, P2P fails=0, rc=1)\nF2P failures (2): ['tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict', 'tests/test_feature_click_duration_param_type.py::test_duration_range_validation']\nPYTEST TRACEBACK:\nF...F.....                                                               [100%]\n================================== FA",
+      "resolved": false
+    },
+    {
+      "attempt_index": 3,
+      "timestamp_utc": "2026-12-04T11:55:25.885127+00:00",
+      "failure_code": "HARBOR_VALIDATION_FAIL",
+      "target_component": "tests",
+      "diagnostic_summary": "local_oracle_solution: oracle reward=0.8 (F2P 8/10, P2P fails=0, rc=1)\nF2P failures (2): ['tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict', 'tests/test_feature_click_duration_param_type.py::test_duration_range_validation']\nPYTEST TRACEBACK:\nF...F.....                                                               [100%]\n================================== FA",
+      "resolved": false
+    },
+    {
+      "attempt_index": 4,
+      "timestamp_utc": "2026-12-04T11:55:37.470794+00:00",
+      "failure_code": "HARBOR_VALIDATION_FAIL",
+      "target_component": "solution",
+      "diagnostic_summary": "local_oracle_solution: oracle reward=0.8 (F2P 8/10, P2P fails=0, rc=1)\nF2P failures (2): ['tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict', 'tests/test_feature_click_duration_param_type.py::test_duration_range_validation']\nPYTEST TRACEBACK:\nF...F.....                                                               [100%]\n================================== FA",
+      "resolved": false
+    },
+    {
+      "attempt_index": 5,
+      "timestamp_utc": "2026-12-04T11:55:45.558204+00:00",
+      "failure_code": "SOLUTION_REPAIR_ERROR",
+      "target_component": "solution",
+      "diagnostic_summary": "Search block not found in 'src/click/types.py' (first 80 chars: 'class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):\\n    \"\"\"The choice ty')",
+      "resolved": false
+    },
+    {
+      "attempt_index": 6,
+      "timestamp_utc": "2026-12-04T11:55:48.422017+00:00",
+      "failure_code": "HARBOR_VALIDATION_FAIL",
+      "target_component": "tests",
+      "diagnostic_summary": "local_oracle_solution: oracle reward=0.8 (F2P 8/10, P2P fails=0, rc=1)\nF2P failures (2): ['tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict', 'tests/test_feature_click_duration_param_type.py::test_duration_range_validation']\nPYTEST TRACEBACK:\nF...F.....                                                               [100%]\n================================== FA",
+      "resolved": false
+    }
+  ],
+  "total_llm_cost_usd": 0.007418,
+  "total_wall_time_sec": 75.868,
+  "certified": false
+}

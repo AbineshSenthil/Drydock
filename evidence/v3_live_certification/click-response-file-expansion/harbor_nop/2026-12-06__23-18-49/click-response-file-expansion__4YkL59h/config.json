@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "tasks\\click-response-file-expansion"
+    },
+    "trial_name": "click-response-file-expansion__4YkL59h",
+    "trials_dir": "evidence\\v3_live_certification\\click-response-file-expansion\\harbor_nop\\2026-12-06__23-18-49",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "78163cb2-5021-45f6-99d4-9334bc039f7f"
+}

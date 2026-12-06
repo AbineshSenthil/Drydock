@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "examples\\generalization_proof\\jsoncpp-json-pointer-exists"
+    },
+    "trial_name": "jsoncpp-json-pointer-exists__3pfw99F",
+    "trials_dir": "evidence\\polyglot_trials\\jsoncpp-json-pointer-exists\\harbor_nop\\2026-12-06__22-43-47",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "eca856e5-86de-4962-bae9-b07b3fae06e3"
+}

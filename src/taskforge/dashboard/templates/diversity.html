@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}Orthogonality Matrix — TaskForge{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 style="margin-top:0;">Executable N&times;N Cross-Task Orthogonality Matrix</h2>
+  {% if exec_matrix and exec_matrix.matrix %}
+  {% set slugs = exec_matrix.task_slugs %}
+  <p style="color:var(--muted);">
+    Diagonal all <code>1.0</code>: <strong>{{ exec_matrix.diagonal_all_one }}</strong> &bull;
+    Off-diagonal all <code>0.0</code>: <strong>{{ exec_matrix.off_diagonal_all_zero }}</strong> &bull;
+    {% if exec_matrix.passed %}<span class="badge badge-pass">100% EXECUTABLE ORTHOGONALITY</span>
+    {% else %}<span class="badge badge-fail">CROSS-LEAK DETECTED</span>{% endif %}
+  </p>
+  <table>
+    <thead>
+      <tr><th>F2P Suite \ Solution</th>{% for s in slugs %}<th class="mono">{{ s }}</th>{% endfor %}</tr>
+    </thead>
+    <tbody>
+      {% for a in slugs %}
+      <tr>
+        <td class="mono">{{ a }}</td>
+        {% for b in slugs %}
+        {% set val = exec_matrix.matrix[a][b] %}
+        <td class="heat-cell mono" style="background: {% if a == b and val >= 0.99 %}rgba(34,197,94,0.28){% elif a != b and val <= 0.01 %}rgba(56,189,248,0.18){% else %}rgba(239,68,68,0.35){% endif %};">
+          {{ "%.2f"|format(val) }}
+        </td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color:var(--muted);">Run <code>taskforge cross-matrix</code> to populate executable N&times;N verification.</p>
+  {% endif %}
+</div>
+
+{% if calibration and calibration.models %}
+<div class="card">
+  <h2 style="margin-top:0;">Live Model Difficulty Calibration</h2>
+  <table>
+    <thead><tr><th>Model</th><th>Solved</th><th>Solve Rate</th><th>Mean Reward</th><th>Cost</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">Baseline (nop)</td><td class="mono">0 / {{ calibration.task_slugs|length }}</td><td class="mono">0.0%</td><td class="mono">0.000</td><td class="mono">$0.0000</td></tr>
+      {% for m in calibration.models %}
+      <tr>
+        <td class="mono">{{ m.model_name }}</td>
+        <td class="mono">{{ m.tasks_solved }} / {{ m.tasks_evaluated }}</td>
+        <td class="mono">{{ "%.1f"|format(m.solve_rate * 100) }}%</td>
+        <td class="mono">{{ "%.3f"|format(m.mean_reward) }}</td>
+        <td class="mono">${{ "%.4f"|format(m.total_cost_usd) }}</td>
+      </tr>
+      {% endfor %}
+      <tr><td class="mono">Reference (oracle)</td><td class="mono">{{ calibration.task_slugs|length }} / {{ calibration.task_slugs|length }}</td><td class="mono">100.0%</td><td class="mono">1.000</td><td class="mono">$0.0000</td></tr>
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+<div class="card">
+  <h2 style="margin-top:0;">Pairwise AST Symbol Jaccard Distance Matrix</h2>
+  {% if sym_matrix %}
+  {% set slugs = sym_matrix.keys()|list %}
+  <table>
+    <thead>
+      <tr>
+        <th>Task</th>
+        {% for s in slugs %}<th class="mono">{{ s }}</th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for a in slugs %}
+      <tr>
+        <td class="mono">{{ a }}</td>
+        {% for b in slugs %}
+        {% set val = sym_matrix[a][b] %}
+        <td class="heat-cell mono" style="background: {% if a == b %}#1e293b{% elif val >= 0.7 %}rgba(34,197,94,0.25){% else %}rgba(239,68,68,0.28){% endif %};">
+          {{ "%.2f"|format(val) }}
+        </td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color:var(--muted);">No portfolio audit matrix available yet.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;">Pairwise TF-IDF Semantic Distance Matrix</h2>
+  {% if sem_matrix %}
+  {% set slugs = sem_matrix.keys()|list %}
+  <table>
+    <thead>
+      <tr>
+        <th>Task</th>
+        {% for s in slugs %}<th class="mono">{{ s }}</th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for a in slugs %}
+      <tr>
+        <td class="mono">{{ a }}</td>
+        {% for b in slugs %}
+        {% set val = sem_matrix[a][b] %}
+        <td class="heat-cell mono" style="background: {% if a == b %}#1e293b{% elif val >= 0.65 %}rgba(56,189,248,0.22){% else %}rgba(245,158,11,0.25){% endif %};">
+          {{ "%.2f"|format(val) }}
+        </td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color:var(--muted);">No semantic matrix available yet.</p>
+  {% endif %}
+</div>
+
+{% if kg %}
+<div class="card">
+  <h2 style="margin-top:0;">Upstream Anti-Collision Registry (Blocked Post-{{ kg.base_tag }} Commits: {{ kg.upstream_corpus.blocked_commits|length }})</h2>
+  <table>
+    <thead><tr><th>Date</th><th>PR</th><th>Ref</th><th>Subject</th></tr></thead>
+    <tbody>
+      {% for c in kg.upstream_corpus.blocked_commits[:25] %}
+      <tr>
+        <td class="mono">{{ c.date }}</td>
+        <td class="mono">{% if c.pr_number %}#{{ c.pr_number }}{% else %}—{% endif %}</td>
+        <td class="mono">{{ c.ref }}</td>
+        <td>{{ c.subject }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

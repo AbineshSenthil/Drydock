@@ -1,0 +1,8 @@
+{
+    "jobs_dir": "evidence\\v3_live_certification\\click-terminal-standards\\harbor_oracle_s2",
+    "tasks": [
+        {
+            "path": "tasks\\click-terminal-standards"
+        }
+    ]
+}

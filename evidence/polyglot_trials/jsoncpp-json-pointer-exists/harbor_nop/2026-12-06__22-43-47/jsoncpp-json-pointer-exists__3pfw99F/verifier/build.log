@@ -1,0 +1,167 @@
+[ 15%] Building CXX object src/lib_json/CMakeFiles/jsoncpp_static.dir/json_reader.cpp.o
+[ 15%] Building CXX object src/lib_json/CMakeFiles/jsoncpp_object.dir/json_reader.cpp.o
+[ 23%] Building CXX object src/lib_json/CMakeFiles/jsoncpp_object.dir/json_value.cpp.o
+[ 30%] Building CXX object src/lib_json/CMakeFiles/jsoncpp_static.dir/json_value.cpp.o
+In file included from /usr/local/include/c++/14.3.0/bits/exception_ptr.h:41,
+                 from /usr/local/include/c++/14.3.0/exception:166,
+                 from /usr/local/include/c++/14.3.0/ios:41,
+                 from /usr/local/include/c++/14.3.0/istream:40,
+                 from /usr/local/include/c++/14.3.0/sstream:40,
+                 from /app/include/json/assertions.h:10,
+                 from /app/src/lib_json/json_value.cpp:7:
+In function 'std::_Require<std::__not_<std::__is_tuple_like<_Tp> >, std::is_move_constructible<_Tp>, std::is_move_assignable<_Tp> > std::swap(_Tp&, _Tp&) [with _Tp = Json::Value::ValueHolder]',
+    inlined from 'void Json::Value::swapPayload(Json::Value&)' at /app/src/lib_json/json_value.cpp:458:12,
+    inlined from 'void Json::Value::swap(Json::Value&)' at /app/src/lib_json/json_value.cpp:467:14,
+    inlined from 'Json::Value::Value(Json::Value&&)' at /app/src/lib_json/json_value.cpp:438:7:
+/usr/local/include/c++/14.3.0/bits/move.h:234:11: warning: '*(Json::Value::ValueHolder*)this' is used uninitialized [-Wuninitialized]
+  234 |       _Tp __tmp = _GLIBCXX_MOVE(__a);
+      |           ^~~~~
+In file included from /usr/local/include/c++/14.3.0/bits/exception_ptr.h:41,
+                 from /usr/local/include/c++/14.3.0/exception:166,
+                 from /usr/local/include/c++/14.3.0/ios:41,
+                 from /usr/local/include/c++/14.3.0/istream:40,
+                 from /usr/local/include/c++/14.3.0/sstream:40,
+                 from /app/include/json/assertions.h:10,
+                 from /app/src/lib_json/json_value.cpp:7:
+In function 'std::_Require<std::__not_<std::__is_tuple_like<_Tp> >, std::is_move_constructible<_Tp>, std::is_move_assignable<_Tp> > std::swap(_Tp&, _Tp&) [with _Tp = Json::Value::ValueHolder]',
+    inlined from 'void Json::Value::swapPayload(Json::Value&)' at /app/src/lib_json/json_value.cpp:458:12,
+    inlined from 'void Json::Value::swap(Json::Value&)' at /app/src/lib_json/json_value.cpp:467:14,
+    inlined from 'Json::Value::Value(Json::Value&&)' at /app/src/lib_json/json_value.cpp:438:7:
+/usr/local/include/c++/14.3.0/bits/move.h:234:11: warning: '*(Json::Value::ValueHolder*)this' is used uninitialized [-Wuninitialized]
+  234 |       _Tp __tmp = _GLIBCXX_MOVE(__a);
+      |           ^~~~~
+[ 38%] Building CXX object src/lib_json/CMakeFiles/jsoncpp_object.dir/json_writer.cpp.o
+[ 46%] Building CXX object src/lib_json/CMakeFiles/jsoncpp_static.dir/json_writer.cpp.o
+[ 46%] Built target jsoncpp_object
+[ 53%] Linking CXX static library ../../lib/libjsoncpp.a
+[ 53%] Built target jsoncpp_static
+[ 69%] Building CXX object src/test_lib_json/CMakeFiles/jsoncpp_test.dir/jsontest.cpp.o
+[ 69%] Building CXX object src/jsontestrunner/CMakeFiles/jsontestrunner_exe.dir/main.cpp.o
+[ 76%] Linking CXX executable ../../bin/jsontestrunner_exe
+[ 76%] Built target jsontestrunner_exe
+[ 84%] Building CXX object src/test_lib_json/CMakeFiles/jsoncpp_test.dir/fuzz.cpp.o
+[ 92%] Building CXX object src/test_lib_json/CMakeFiles/jsoncpp_test.dir/main.cpp.o
+[100%] Linking CXX executable ../../bin/jsoncpp_test
+Testing ValueTest/checkNormalizeFloatingPointStr: OK
+Testing ValueTest/memberCount: OK
+Testing ValueTest/objects: OK
+Testing ValueTest/arrays: OK
+Testing ValueTest/resizeArray: OK
+Testing ValueTest/resizePopulatesAllMissingElements: OK
+Testing ValueTest/getArrayValue: OK
+Testing ValueTest/arrayIssue252: OK
+Testing ValueTest/arrayInsertAtRandomIndex: OK
+Testing ValueTest/null: OK
+Testing ValueTest/strings: OK
+Testing ValueTest/bools: OK
+Testing ValueTest/integers: OK
+Testing ValueTest/nonIntegers: OK
+Testing ValueTest/compareNull: OK
+Testing ValueTest/compareInt: OK
+Testing ValueTest/compareUInt: OK
+Testing ValueTest/compareDouble: OK
+Testing ValueTest/compareString: OK
+Testing ValueTest/compareBoolean: OK
+Testing ValueTest/compareArray: OK
+Testing ValueTest/compareObject: OK
+Testing ValueTest/compareType: OK
+Testing ValueTest/CopyObject: OK
+Testing ValueTest/typeChecksThrowExceptions: OK
+Testing ValueTest/offsetAccessors: OK
+Testing ValueTest/StaticString: OK
+Testing ValueTest/WideString: OK
+Testing ValueTest/CommentBefore: OK
+Testing ValueTest/zeroes: OK
+Testing ValueTest/zeroesInKeys: OK
+Testing ValueTest/specialFloats: OK
+Testing ValueTest/precision: OK
+Testing ValueTest/searchValueByPath: OK
+Testing FastWriterTest/dropNullPlaceholders: OK
+Testing FastWriterTest/enableYAMLCompatibility: OK
+Testing FastWriterTest/omitEndingLineFeed: OK
+Testing FastWriterTest/writeNumericValue: OK
+Testing FastWriterTest/writeArrays: OK
+Testing FastWriterTest/writeNestedObjects: OK
+Testing StyledWriterTest/writeNumericValue: OK
+Testing StyledWriterTest/writeArrays: OK
+Testing StyledWriterTest/writeNestedObjects: OK
+Testing StyledWriterTest/multiLineArray: OK
+Testing StyledWriterTest/writeValueWithComment: OK
+Testing StyledStreamWriterTest/writeNumericValue: OK
+Testing StyledStreamWriterTest/writeArrays: OK
+Testing StyledStreamWriterTest/writeNestedObjects: OK
+Testing StyledStreamWriterTest/multiLineArray: OK
+Testing StyledStreamWriterTest/writeValueWithComment: OK
+Testing StreamWriterTest/writeNumericValue: OK
+Testing StreamWriterTest/writeArrays: OK
+Testing StreamWriterTest/writeNestedObjects: OK
+Testing StreamWriterTest/multiLineArray: OK
+Testing StreamWriterTest/dropNullPlaceholders: OK
+Testing StreamWriterTest/enableYAMLCompatibility: OK
+Testing StreamWriterTest/indentation: OK
+Testing StreamWriterTest/writeZeroes: OK
+Testing StreamWriterTest/unicode: OK
+Testing StreamWriterTest/escapeControlCharacters: OK
+Testing ReaderTest/parseWithNoErrors: OK
+Testing ReaderTest/parseObject: OK
+Testing ReaderTest/parseArray: OK
+Testing ReaderTest/parseString: OK
+Testing ReaderTest/parseComment: OK
+Testing ReaderTest/streamParseWithNoErrors: OK
+Testing ReaderTest/parseWithNoErrorsTestingOffsets: OK
+Testing ReaderTest/parseWithOneError: OK
+Testing ReaderTest/parseSpecialFloat: OK
+Testing ReaderTest/strictModeParseNumber: OK
+Testing ReaderTest/parseChineseWithOneError: OK
+Testing ReaderTest/parseWithDetailError: OK
+Testing ReaderTest/pushErrorTest: OK
+Testing ReaderTest/allowNumericKeysTest: OK
+Testing CharReaderTest/parseWithNoErrors: OK
+Testing CharReaderTest/parseWithNoErrorsTestingOffsets: OK
+Testing CharReaderTest/parseNumber: OK
+Testing CharReaderTest/parseString: OK
+Testing CharReaderTest/parseComment: OK
+Testing CharReaderTest/parseObjectWithErrors: OK
+Testing CharReaderTest/parseArrayWithErrors: OK
+Testing CharReaderTest/parseWithOneError: OK
+Testing CharReaderTest/parseChineseWithOneError: OK
+Testing CharReaderTest/parseWithDetailError: OK
+Testing CharReaderTest/parseWithStackLimit: OK
+Testing CharReaderTest/testOperator: OK
+Testing CharReaderStrictModeTest/dupKeys: OK
+Testing CharReaderFailIfExtraTest/issue164: OK
+Testing CharReaderFailIfExtraTest/issue107: OK
+Testing CharReaderFailIfExtraTest/commentAfterObject: OK
+Testing CharReaderFailIfExtraTest/commentAfterArray: OK
+Testing CharReaderFailIfExtraTest/commentAfterBool: OK
+Testing CharReaderFailIfExtraTest/parseComment: OK
+Testing CharReaderAllowDropNullTest/issue178: OK
+Testing CharReaderAllowNumericKeysTest/allowNumericKeys: OK
+Testing CharReaderAllowSingleQuotesTest/issue182: OK
+Testing CharReaderAllowZeroesTest/issue176: OK
+Testing CharReaderAllowSpecialFloatsTest/specialFloat: OK
+Testing CharReaderAllowSpecialFloatsTest/issue209: OK
+Testing EscapeSequenceTest/readerParseEscapeSequence: OK
+Testing EscapeSequenceTest/charReaderParseEscapeSequence: OK
+Testing EscapeSequenceTest/writeEscapeSequence: OK
+Testing BuilderTest/settings: OK
+Testing BomTest/skipBom: OK
+Testing BomTest/notSkipBom: OK
+Testing IteratorTest/convert: OK
+Testing IteratorTest/decrement: OK
+Testing IteratorTest/reverseIterator: OK
+Testing IteratorTest/distance: OK
+Testing IteratorTest/nullValues: OK
+Testing IteratorTest/staticStringKey: OK
+Testing IteratorTest/names: OK
+Testing IteratorTest/indexes: OK
+Testing IteratorTest/constness: OK
+Testing RValueTest/moveConstruction: OK
+Testing FuzzTest/fuzzDoesntCrash: OK
+Testing ParseWithStructuredErrorsTest/success: OK
+Testing ParseWithStructuredErrorsTest/singleError: OK
+Testing MemberTemplateAs/BehavesSameAsNamedAs: OK
+Testing MemberTemplateIs/BehavesSameAsNamedIs: OK
+Testing VersionTest/VersionNumbersMatch: OK
+All 121 tests passed
+[100%] Built target jsoncpp_test

@@ -1,0 +1,20 @@
+{
+  "task_slug": "click-response-file-expansion",
+  "solution1_reward": 1.0,
+  "solution2_reward": 1.0,
+  "ast_structural_divergence": 0.8667,
+  "solution1_symbols": [
+    "src/click/core.py::Command.__init__",
+    "src/click/core.py::Context.__init__",
+    "src/click/core.py::Context.expand_response_files",
+    "src/click/parser.py::_OptionParser.parse_args"
+  ],
+  "solution2_symbols": [
+    "src/click/core.py::Context.__init__",
+    "src/click/core.py::Context.expand_response_files",
+    "src/click/core.py::_tf_expand_response_files",
+    "src/click/parser.py::_OptionParser.parse_args"
+  ],
+  "alt_rationale": "Implemented response file expansion by adding configuration parameters to Context and a recursive expansion helper function. The implementation uses a local import of `shlex` to adhere to the eager-import constraints and ensures that response file expansion is disabled by default, respecting the `--",
+  "passed": true
+}

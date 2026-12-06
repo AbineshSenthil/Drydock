@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}{{ bundle.task_slug }} — TaskForge Inspector{% endblock %}
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+  <div>
+    <h2 style="margin:0;" class="mono">{{ bundle.task_slug }}</h2>
+    <div style="color:var(--muted); font-size:0.9rem;">
+      Domain <code>{{ bundle.domain_id }}</code> &bull; Mechanism <code>{{ bundle.mechanism_class }}</code> &bull; Base <code>{{ bundle.base_commit[:12] }}</code> &bull; Verifier <code>{{ bundle.verifier_mode }}</code>
+    </div>
+  </div>
+  <div>
+    {% if bundle.certified %}<span class="badge badge-pass" style="font-size:0.95rem;">CERTIFIED</span>
+    {% else %}<span class="badge badge-fail" style="font-size:0.95rem;">QUARANTINED</span>{% endif %}
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="card">
+    <div class="kpi-label">Baseline (nop)</div>
+    <div class="kpi-val">{{ bundle.harbor_nop_reward }}</div>
+  </div>
+  <div class="card">
+    <div class="kpi-label">Oracle (oracle)</div>
+    <div class="kpi-val" style="color: var(--green);">{{ bundle.harbor_oracle_reward }}</div>
+  </div>
+  <div class="card">
+    <div class="kpi-label">Test Matrix</div>
+    <div class="kpi-val">{{ bundle.p2p_total_count }} P2P / {{ bundle.f2p_total_count }} F2P</div>
+  </div>
+  <div class="card">
+    <div class="kpi-label">Mutation Score</div>
+    <div class="kpi-val" style="color: var(--accent);">
+      {% if bundle.mutation %}{{ "%.1f"|format(bundle.mutation.mutation_score * 100) }}%{% else %}N/A{% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0;">Validation Gate Log</h3>
+  <table>
+    <thead><tr><th>Gate</th><th>Status</th><th>Duration (s)</th><th>Summary</th></tr></thead>
+    <tbody>
+      {% for g in bundle.gates %}
+      <tr>
+        <td class="mono">{{ g.gate_name }}</td>
+        <td>{% if g.passed %}<span class="badge badge-pass">PASS</span>{% else %}<span class="badge badge-fail">FAIL</span>{% endif %}</td>
+        <td class="mono">{{ "%.3f"|format(g.duration_sec) }}</td>
+        <td>{{ g.summary }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if bundle.traceability %}
+<div class="card">
+  <h3 style="margin-top:0;">Bidirectional Spec-to-Test Traceability (Sufficiency {{ "%.3f"|format(bundle.traceability.spec_sufficiency_score) }})</h3>
+  <table>
+    <thead><tr><th>Requirement</th><th>Status</th><th>Assertions</th><th>Mapped Test NodeIDs</th></tr></thead>
+    <tbody>
+      {% for m in bundle.traceability.mappings %}
+      <tr>
+        <td class="mono">{{ m.req_id }}</td>
+        <td><span class="badge {% if m.status == 'COVERED' %}badge-pass{% else %}badge-fail{% endif %}">{{ m.status }}</span></td>
+        <td class="mono">{{ m.assertion_count }}</td>
+        <td class="mono" style="font-size:0.82rem;">{{ m.test_node_ids|join(", ") }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+{% if bundle.mutation and bundle.mutation.mutants %}
+<div class="card">
+  <h3 style="margin-top:0;">Diff-Scoped AST Mutants ({{ bundle.mutation.killed + bundle.mutation.timeout_killed }}/{{ bundle.mutation.evaluated }} Killed)</h3>
+  <table>
+    <thead><tr><th>Operator</th><th>File:Line</th><th>Status</th><th>Original &rarr; Mutated</th></tr></thead>
+    <tbody>
+      {% for m in bundle.mutation.mutants %}
+      <tr>
+        <td class="mono">{{ m.operator }}</td>
+        <td class="mono">{{ m.file_path }}:{{ m.line_number }}</td>
+        <td><span class="badge {% if m.status in ['KILLED', 'TIMEOUT_KILLED'] %}badge-pass{% else %}badge-fail{% endif %}">{{ m.status }}</span></td>
+        <td class="mono" style="font-size:0.82rem;"><code>{{ m.original_snippet }}</code> &rarr; <code>{{ m.mutated_snippet }}</code></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+{% if instruction_md %}
+<div class="card">
+  <h3 style="margin-top:0;">instruction.md</h3>
+  <pre>{{ instruction_md }}</pre>
+</div>
+{% endif %}
+
+{% if solution_patch %}
+<div class="card">
+  <h3 style="margin-top:0;">solution/solution.patch</h3>
+  <pre>{{ solution_patch }}</pre>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{
+    "job_name": "2026-12-06__22-53-50",
+    "jobs_dir": "evidence\\polyglot_trials\\zod-slug-refinement\\harbor_nop",
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "examples\\generalization_proof\\zod-slug-refinement"
+        }
+    ]
+}

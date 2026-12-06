@@ -1,0 +1,15 @@
+[
+  "tests/test_feature_click_scripted_stdin_sessions.py::test_backward_compatibility",
+  "tests/test_feature_click_scripted_stdin_sessions.py::test_callable_matcher_and_stderr_prompt",
+  "tests/test_feature_click_scripted_stdin_sessions.py::test_cli_runner_invoke_script_parameter",
+  "tests/test_feature_click_scripted_stdin_sessions.py::test_dynamic_scripted_stdin_interception",
+  "tests/test_feature_click_scripted_stdin_sessions.py::test_property_scripted_session_multiturn_and_eof_invariants",
+  "tests/test_feature_click_scripted_stdin_sessions.py::test_result_assert_exit_code",
+  "tests/test_feature_click_scripted_stdin_sessions.py::test_result_assert_output_contains",
+  "tests/test_feature_click_scripted_stdin_sessions.py::test_result_assert_output_matches",
+  "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_binary_stream_io_methods",
+  "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_stream_advanced_coverage",
+  "tests/test_feature_click_scripted_stdin_sessions.py::test_stream_ownership_invariants",
+  "tests/test_feature_click_scripted_stdin_sessions.py::test_tty_mode_integration",
+  "tests/test_feature_click_scripted_stdin_sessions.py::test_unmatched_script_prompt_error_handling"
+]

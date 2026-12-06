@@ -1,0 +1,52 @@
+{
+  "results": [
+    {
+      "checks": {},
+      "cost_usd": null,
+      "task_name": "click-declarative-constraints",
+      "error": "Check trial failed with DownloadVerifierDirError: Failed to download verifier directory from environment\nTrial artifacts: evidence\\harbor_check_jobs\\2026-12-06__22-58-58\\check-click-declarative-constrai__npd9c9m"
+    },
+    {
+      "checks": {},
+      "cost_usd": null,
+      "task_name": "click-declarative-option-panels",
+      "error": "Check trial failed with DownloadVerifierDirError: Failed to download verifier directory from environment\nTrial artifacts: evidence\\harbor_check_jobs\\2026-12-06__22-58-58\\check-click-declarative-option-p__eDEBnyv"
+    },
+    {
+      "checks": {},
+      "cost_usd": null,
+      "task_name": "click-duration-param-type",
+      "error": "Check trial failed with DownloadVerifierDirError: Failed to download verifier directory from environment\nTrial artifacts: evidence\\harbor_check_jobs\\2026-12-06__22-58-58\\check-click-duration-param-type__XMK9t3e"
+    },
+    {
+      "checks": {},
+      "cost_usd": null,
+      "task_name": "click-group-fallback-routing",
+      "error": "Check trial failed with DownloadVerifierDirError: Failed to download verifier directory from environment\nTrial artifacts: evidence\\harbor_check_jobs\\2026-12-06__22-58-58\\check-click-group-fallback-routi__DqLv4f2"
+    },
+    {
+      "checks": {},
+      "cost_usd": null,
+      "task_name": "click-nushell-completion-backend",
+      "error": "Check trial failed with DownloadVerifierDirError: Failed to download verifier directory from environment\nTrial artifacts: evidence\\harbor_check_jobs\\2026-12-06__22-58-58\\check-click-nushell-completion-b__AiTp8nF"
+    },
+    {
+      "checks": {},
+      "cost_usd": null,
+      "task_name": "click-response-file-expansion",
+      "error": "Check trial failed with DownloadVerifierDirError: Failed to download verifier directory from environment\nTrial artifacts: evidence\\harbor_check_jobs\\2026-12-06__22-58-58\\check-click-response-file-expans__ESz7qAw"
+    },
+    {
+      "checks": {},
+      "cost_usd": null,
+      "task_name": "click-scripted-stdin-sessions",
+      "error": "Check trial failed with DownloadVerifierDirError: Failed to download verifier directory from environment\nTrial artifacts: evidence\\harbor_check_jobs\\2026-12-06__22-58-58\\check-click-scripted-stdin-sessi__s7A8Ksg"
+    },
+    {
+      "checks": {},
+      "cost_usd": null,
+      "task_name": "click-terminal-standards",
+      "error": "Check trial failed with DownloadVerifierDirError: Failed to download verifier directory from environment\nTrial artifacts: evidence\\harbor_check_jobs\\2026-12-06__22-58-58\\check-click-terminal-standards__rMdjYaT"
+    }
+  ]
+}

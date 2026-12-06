@@ -1,0 +1,219 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..ef6c343 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -10,11 +10,15 @@ from __future__ import annotations
+ from .core import Argument as Argument
+ from .core import Command as Command
+ from .core import CommandCollection as CommandCollection
++from .core import Constraint as Constraint
+ from .core import Context as Context
+ from .core import Group as Group
++from .core import IfParameter as IfParameter
++from .core import MutuallyExclusive as MutuallyExclusive
+ from .core import Option as Option
+ from .core import Parameter as Parameter
+ from .core import ParameterSource as ParameterSource
++from .core import RequiredTogether as RequiredTogether
+ from .decorators import argument as argument
+ from .decorators import command as command
+ from .decorators import confirmation_option as confirmation_option
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..4d4e192 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1032,6 +1032,7 @@ class Command:
+     no_args_is_help: bool
+     hidden: bool
+     deprecated: bool | str
++    constraints: list[Constraint]
+ 
+     def __init__(
+         self,
+@@ -1047,8 +1048,10 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        constraints: list[Constraint] | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
++        self.constraints = constraints or []
+         #: on a :class:`Group` the group will default the command name
+         #: with this information.  You should instead use the
+         #: :class:`Context`\'s :attr:`~Context.info_name` attribute.
+@@ -1384,6 +1387,10 @@ class Command:
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
++        if not ctx.resilient_parsing:
++            for constraint in self.constraints:
++                constraint.check(ctx, ctx.params)
++
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+             ctx.fail(
+                 ngettext(
+@@ -2206,6 +2213,84 @@ def _check_iter(value: cabc.Iterable[V]) -> cabc.Iterator[V]:
+     return iter(value)
+ 
+ 
++class Constraint:
++    """Base class for cross-parameter constraints."""
++
++    def check(self, ctx: Context, params: dict[str, t.Any]) -> None:
++        """Check the constraint."""
++        raise NotImplementedError
++
++
++class MutuallyExclusive(Constraint):
++    """Constraint that ensures only one parameter in a set is provided."""
++
++    def __init__(self, parameters: cabc.Sequence[str]) -> None:
++        self.parameters = parameters
++
++    def check(self, ctx: Context, params: dict[str, t.Any]) -> None:
++        provided = [
++            p
++            for p in self.parameters
++            if ctx.get_parameter_source(p) in (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT)
++        ]
++
++        if len(provided) > 1:
++            raise UsageError(
++                _("Parameters {params} are mutually exclusive.").format(
++                    params=", ".join(provided)
++                ),
++                ctx,
++            )
++
++
++class RequiredTogether(Constraint):
++    """Constraint that ensures a set of parameters are provided together."""
++
++    def __init__(self, parameters: cabc.Sequence[str]) -> None:
++        self.parameters = parameters
++
++    def check(self, ctx: Context, params: dict[str, t.Any]) -> None:
++        provided = [
++            p
++            for p in self.parameters
++            if ctx.get_parameter_source(p) in (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT)
++        ]
++
++        if 0 < len(provided) < len(self.parameters):
++            missing = [p for p in self.parameters if p not in provided]
++            raise UsageError(
++                _("Parameters {provided} require {missing}.").format(
++                    provided=", ".join(provided), missing=", ".join(missing)
++                ),
++                ctx,
++            )
++
++
++class IfParameter(Constraint):
++    """Constraint that requires parameters if another parameter is set."""
++
++    def __init__(
++        self, parameter: str, is_value: t.Any = None, then_require: cabc.Sequence[str] = ()
++    ) -> None:
++        self.parameter = parameter
++        self.is_value = is_value
++        self.then_require = then_require
++
++    def check(self, ctx: Context, params: dict[str, t.Any]) -> None:
++        if params.get(self.parameter) == self.is_value:
++            for p in self.then_require:
++                if ctx.get_parameter_source(p) not in (
++                    ParameterSource.COMMANDLINE,
++                    ParameterSource.ENVIRONMENT,
++                ):
++                    raise UsageError(
++                        _("Parameter {param} requires {required}.").format(
++                            param=self.parameter, required=p
++                        ),
++                        ctx,
++                    )
++
++
+ class Parameter(ABC):
+     r"""A parameter to a command comes in two versions: they are either
+     :class:`Option`\s or :class:`Argument`\s.  Other subclasses are currently
+@@ -2324,6 +2409,7 @@ class Parameter(ABC):
+     )
+     deprecated: bool | str
+     help: str | None
++    constraint_id: str | None
+ 
+     def __init__(
+         self,
+@@ -2352,7 +2438,9 @@ class Parameter(ABC):
+         | None = None,
+         deprecated: bool | str = False,
+         help: str | None = None,
++        constraint_id: str | None = None,
+     ) -> None:
++        self.constraint_id = constraint_id
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+         )
+@@ -2414,7 +2502,7 @@ class Parameter(ABC):
+         """
+         return None if value is UNSET else value
+ 
+-    def to_info_dict(self) -> dict[str, t.Any]:
++    def to_info_dict(self, include_constraints: bool = False) -> dict[str, t.Any]:
+         """Gather information that could be useful for a tool generating
+         user-facing documentation.
+ 
+@@ -2426,7 +2514,7 @@ class Parameter(ABC):
+ 
+         .. versionadded:: 8.0
+         """
+-        return {
++        rv = {
+             "name": self.name,
+             "param_type_name": self.param_type_name,
+             "opts": self.opts,
+@@ -2439,6 +2527,9 @@ class Parameter(ABC):
+             "envvar": self.envvar,
+             "help": self.help,
+         }
++        if include_constraints:
++            rv["constraint_id"] = self.constraint_id
++        return rv
+ 
+     def __repr__(self) -> str:
+         return f"<{self.__class__.__name__} {self.name}>"
+@@ -2999,6 +3090,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        constraint_id: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3007,6 +3099,7 @@ class Option(Parameter):
+             multiple=multiple,
+             deprecated=deprecated,
+             help=help,
++            constraint_id=constraint_id,
+             **attrs,
+         )
+ 
+@@ -3197,7 +3290,7 @@ class Option(Parameter):
+             if self.is_flag:
+                 raise TypeError("'count' is not valid with 'is_flag'.")
+ 
+-    def to_info_dict(self) -> dict[str, t.Any]:
++    def to_info_dict(self, include_constraints: bool = False) -> dict[str, t.Any]:
+         """
+         .. versionchanged:: 8.5.0
+             ``default`` and ``flag_value`` reflect the auto-derived values (``False``
+@@ -3217,6 +3310,8 @@ class Option(Parameter):
+             count=self.count,
+             hidden=self.hidden,
+         )
++        if include_constraints:
++            info_dict["constraint_id"] = self.constraint_id
+         return info_dict
+ 
+     def get_default(

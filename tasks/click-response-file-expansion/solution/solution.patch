@@ -1,0 +1,101 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..d636ebc 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -360,7 +360,13 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        enable_response_files: bool = False,
++        response_file_prefix: str = "@",
++        max_response_file_depth: int = 5,
+     ) -> None:
++        self.enable_response_files = enable_response_files
++        self.response_file_prefix = response_file_prefix
++        self.max_response_file_depth = max_response_file_depth
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+         #: the :class:`Command` for this context.
+@@ -956,6 +962,47 @@ class Context:
+         """
+         return self._parameter_source.get(name)
+ 
++    def expand_response_files(self, args: t.Iterable[str], current_depth: int = 0) -> list[str]:
++        """Expands response files in a sequence of argument tokens."""
++        if not self.enable_response_files:
++            return list(args)
++
++        if current_depth > self.max_response_file_depth:
++            raise UsageError("Maximum response file recursion depth exceeded.")
++
++        import shlex
++
++        rv = []
++        args_list = list(args)
++
++        for i, arg in enumerate(args_list):
++            if arg == "--":
++                rv.extend(args_list[i:])
++                break
++
++            if arg.startswith(self.response_file_prefix):
++                path = arg[len(self.response_file_prefix) :]
++
++                try:
++                    with open(path, encoding="utf-8") as f:
++                        content = f.read()
++                except OSError as e:
++                    raise UsageError(f"Could not read response file {path!r}: {e}") from e
++
++                lines = []
++                for line in content.splitlines():
++                    stripped = line.lstrip()
++                    if not stripped or stripped.startswith("#"):
++                        continue
++                    lines.append(line)
++
++                expanded = shlex.split(" ".join(lines))
++                rv.extend(self.expand_response_files(expanded, current_depth + 1))
++            else:
++                rv.append(arg)
++
++        return rv
++
+ 
+ class Command:
+     """Commands are the basic building block of command line interfaces in
+@@ -1047,6 +1094,9 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        enable_response_files: bool = False,
++        response_file_prefix: str = "@",
++        max_response_file_depth: int = 5,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1057,6 +1107,10 @@ class Command:
+         if context_settings is None:
+             context_settings = {}
+ 
++        context_settings.setdefault("enable_response_files", enable_response_files)
++        context_settings.setdefault("response_file_prefix", response_file_prefix)
++        context_settings.setdefault("max_response_file_depth", max_response_file_depth)
++
+         #: an optional dictionary with defaults passed to the context.
+         self.context_settings = context_settings
+ 
+diff --git a/src/click/parser.py b/src/click/parser.py
+index 4fcbf7c..185438e 100644
+--- a/src/click/parser.py
++++ b/src/click/parser.py
+@@ -304,6 +304,9 @@ class _OptionParser:
+         appear on the command line.  If arguments appear multiple times they
+         will be memorized multiple times as well.
+         """
++        if self.ctx is not None and self.ctx.enable_response_files:
++            args = self.ctx.expand_response_files(args)
++
+         state = _ParsingState(args)
+         try:
+             self._process_args_for_options(state)

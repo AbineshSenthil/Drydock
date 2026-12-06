@@ -1,0 +1,150 @@
+{
+  "task_slug": "click-scripted-stdin-sessions",
+  "generated_at_utc": "2026-12-06T11:17:34.408972+00:00",
+  "judge_model": "gemini-3.1-flash-lite-preview",
+  "cells": [
+    {
+      "req_id": "REQ-01",
+      "fault_summary": "Ignore the script parameter in CliRunner.invoke, preventing scripted input from being processed.",
+      "target_tests_total": 2,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 6,
+      "p2p_failed": 0,
+      "reward": 0.4167,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_dynamic_scripted_stdin_interception",
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_unmatched_script_prompt_error_handling",
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_stream_ownership_invariants",
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_tty_mode_integration",
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_stream_advanced_coverage",
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_callable_matcher_and_stderr_prompt",
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_binary_stream_io_methods"
+      ],
+      "duration_sec": 2.218
+    },
+    {
+      "req_id": "REQ-02",
+      "fault_summary": "Disable the _check_script call in ScriptedBinaryStream.read, preventing dynamic stdin feeding.",
+      "target_tests_total": 2,
+      "target_tests_failed": 2,
+      "unrelated_f2p_failed": 4,
+      "p2p_failed": 0,
+      "reward": 0.5,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_dynamic_scripted_stdin_interception",
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_stream_ownership_invariants",
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_tty_mode_integration",
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_stream_advanced_coverage",
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_callable_matcher_and_stderr_prompt",
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_binary_stream_io_methods"
+      ],
+      "duration_sec": 2.233
+    },
+    {
+      "req_id": "REQ-03",
+      "fault_summary": "Removed the RuntimeError check for unmatched scripted prompt patterns, allowing tests to pass even when the script is incomplete.",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.9167,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_unmatched_script_prompt_error_handling"
+      ],
+      "duration_sec": 5.935
+    },
+    {
+      "req_id": "REQ-04",
+      "fault_summary": "Invert logic in assert_output_contains to raise an error when the substring is present.",
+      "target_tests_total": 2,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 7,
+      "p2p_failed": 0,
+      "reward": 0.3333,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_dynamic_scripted_stdin_interception",
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_result_assert_output_contains",
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_stream_ownership_invariants",
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_tty_mode_integration",
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_backward_compatibility",
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_stream_advanced_coverage",
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_callable_matcher_and_stderr_prompt",
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_binary_stream_io_methods"
+      ],
+      "duration_sec": 2.232
+    },
+    {
+      "req_id": "REQ-05",
+      "fault_summary": "Invert logic in assert_exit_code to raise an error when the exit code matches.",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 4,
+      "p2p_failed": 0,
+      "reward": 0.5833,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_result_assert_exit_code",
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_tty_mode_integration",
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_stream_advanced_coverage",
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_callable_matcher_and_stderr_prompt",
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_binary_stream_io_methods"
+      ],
+      "duration_sec": 2.31
+    },
+    {
+      "req_id": "REQ-06",
+      "fault_summary": "Remove the on_write callback trigger in BytesIOCopy, breaking stream synchronization.",
+      "target_tests_total": 3,
+      "target_tests_failed": 0,
+      "unrelated_f2p_failed": 1,
+      "p2p_failed": 0,
+      "reward": 0.9167,
+      "diagonal_isolated": false,
+      "killing_tests": [
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_cli_runner_invoke_script_parameter"
+      ],
+      "duration_sec": 2.185
+    },
+    {
+      "req_id": "REQ-07",
+      "fault_summary": "Force isatty to return False, breaking TTY mode simulation.",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.9167,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_tty_mode_integration"
+      ],
+      "duration_sec": 2.321
+    },
+    {
+      "req_id": "REQ-08",
+      "fault_summary": "Break backward compatibility by forcing script processing even when script is None.",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 4,
+      "p2p_failed": 0,
+      "reward": 0.5833,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_result_assert_output_contains",
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_result_assert_exit_code",
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_tty_mode_integration",
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_backward_compatibility",
+        "tests/test_feature_click_scripted_stdin_sessions.py::test_result_assert_output_matches"
+      ],
+      "duration_sec": 2.347
+    }
+  ],
+  "req_count": 8,
+  "enforced_count": 8,
+  "isolated_count": 7,
+  "enforcement_rate": 1.0,
+  "passed": true
+}

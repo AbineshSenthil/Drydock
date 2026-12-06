@@ -1,0 +1,9 @@
+{
+    "job_name": "2026-12-06__23-21-58",
+    "jobs_dir": "evidence\\v3_live_certification\\click-scripted-stdin-sessions\\harbor_oracle_s2",
+    "tasks": [
+        {
+            "path": "tasks\\click-scripted-stdin-sessions"
+        }
+    ]
+}

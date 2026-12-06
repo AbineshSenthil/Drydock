@@ -1,0 +1,39 @@
+{
+  "generated_at_utc": "2026-12-06T17:25:30+00:00",
+  "placement_policy": "Strictly stored under examples/generalization_proof/ (outside tasks/) to maintain 100% Track 1 single-repo pallets/click 8.5.1 purity inside tasks/.",
+  "proofs": [
+    {
+      "slug": "zod-slug-refinement",
+      "path": "examples/generalization_proof/zod-slug-refinement",
+      "repo": "colinhacks/zod",
+      "base_tag": "v3.24.2",
+      "base_commit": "e30870369d5b8f31ff4d0130d4439fd997deb523",
+      "language": "TypeScript (Node 22 / tsc / tsx / node:test)",
+      "adapter": "ZodAdapter",
+      "verifier_mode": "separate",
+      "pinned_base_image": "node:22-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+      "harbor_lint_passed": true,
+      "harbor_lint_findings": 0,
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "passed": true
+    },
+    {
+      "slug": "jsoncpp-json-pointer-exists",
+      "path": "examples/generalization_proof/jsoncpp-json-pointer-exists",
+      "repo": "open-source-parsers/jsoncpp",
+      "base_tag": "1.9.6",
+      "base_commit": "89e2973c754a9c02a49974d839779b151e95afd6",
+      "language": "C++17 (gcc:14 / CMake / ctest)",
+      "adapter": "JsonCppAdapter",
+      "verifier_mode": "separate",
+      "pinned_base_image": "gcc:14-bookworm@sha256:5e927c284bf55a7dc796262e311a0703344f62f41f5621eb56843111b1d37e15",
+      "harbor_lint_passed": true,
+      "harbor_lint_findings": 0,
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

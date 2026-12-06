@@ -1,0 +1,20 @@
+{
+  "collection_errors": [],
+  "exitstatus": 1,
+  "outcomes": {
+    "tests/test_feature_click_scripted_stdin_sessions.py::test_backward_compatibility": "failed",
+    "tests/test_feature_click_scripted_stdin_sessions.py::test_callable_matcher_and_stderr_prompt": "failed",
+    "tests/test_feature_click_scripted_stdin_sessions.py::test_cli_runner_invoke_script_parameter": "failed",
+    "tests/test_feature_click_scripted_stdin_sessions.py::test_dynamic_scripted_stdin_interception": "failed",
+    "tests/test_feature_click_scripted_stdin_sessions.py::test_property_scripted_session_multiturn_and_eof_invariants": "failed",
+    "tests/test_feature_click_scripted_stdin_sessions.py::test_result_assert_exit_code": "failed",
+    "tests/test_feature_click_scripted_stdin_sessions.py::test_result_assert_output_contains": "failed",
+    "tests/test_feature_click_scripted_stdin_sessions.py::test_result_assert_output_matches": "failed",
+    "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_binary_stream_io_methods": "failed",
+    "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_stream_advanced_coverage": "failed",
+    "tests/test_feature_click_scripted_stdin_sessions.py::test_stream_ownership_invariants": "failed",
+    "tests/test_feature_click_scripted_stdin_sessions.py::test_tty_mode_integration": "failed",
+    "tests/test_feature_click_scripted_stdin_sessions.py::test_unmatched_script_prompt_error_handling": "failed",
+    "tests/test_v_82a40218.py::test_tf_1b15e0c28c5c0a1d_check": "failed"
+  }
+}

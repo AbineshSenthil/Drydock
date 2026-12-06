@@ -1,0 +1,17 @@
+{
+  "collection_errors": [],
+  "exitstatus": 1,
+  "outcomes": {
+    "tests/test_feature_click_declarative_constraints.py::test_property_flag_order_permutation_invariance": "failed",
+    "tests/test_feature_click_declarative_constraints.py::test_req01_command_constraints": "failed",
+    "tests/test_feature_click_declarative_constraints.py::test_req02_mutually_exclusive": "failed",
+    "tests/test_feature_click_declarative_constraints.py::test_req03_parameter_source_respect": "failed",
+    "tests/test_feature_click_declarative_constraints.py::test_req04_resilient_parsing_bypass": "failed",
+    "tests/test_feature_click_declarative_constraints.py::test_req05_required_together": "failed",
+    "tests/test_feature_click_declarative_constraints.py::test_req05_required_together_mutants": "failed",
+    "tests/test_feature_click_declarative_constraints.py::test_req06_if_parameter_conditional": "failed",
+    "tests/test_feature_click_declarative_constraints.py::test_req07_option_to_info_dict": "failed",
+    "tests/test_feature_click_declarative_constraints.py::test_req08_constraint_base_class": "failed",
+    "tests/test_v_d29e96fc.py::test_tf_776b01dff7019b6d_check": "failed"
+  }
+}

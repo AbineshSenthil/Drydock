@@ -1,0 +1,440 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "specs": [
+    {
+      "task_id": "click-declarative-option-panels-01",
+      "slug": "click-declarative-option-panels",
+      "domain_id": "D5",
+      "mechanism_class": "HELP_FORMATTING",
+      "cli_surfaces": [
+        "HelpFormatter",
+        "HelpSection",
+        "OptionPanel",
+        "TermWidth"
+      ],
+      "target_files": [
+        "src/click/formatting.py",
+        "src/click/core.py"
+      ],
+      "target_symbols": [
+        "HelpFormatter",
+        "Command.format_options",
+        "Group.format_commands",
+        "Option.get_help_record"
+      ],
+      "difficulty": "hard",
+      "contract": {
+        "feature_title": "Declarative Option Panels and Named Command Sections",
+        "summary": "Introduces opt-in declarative option panels and named subcommand sections for help formatting, allowing fine-grained layout control, custom headers, and structured grouping while preserving 100% backward compatibility when un-opted.",
+        "public_api_changes": [
+          "Add OptionPanel class in click.core for grouping options into named sections during help rendering.",
+          "Add CommandSection class in click.core for grouping subcommands into named sections.",
+          "Add enable_option_panels flag and panel attributes on Option parameters.",
+          "Add enable_command_sections flag and section attributes on Group subcommands."
+        ],
+        "requirements": [
+          {
+            "req_id": "REQ-01",
+            "category": "api_signature",
+            "statement": "Introduce OptionPanel and CommandSection container classes in click.core with support for titles and descriptions.",
+            "cli_or_python_surface": "click.core.OptionPanel",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": [
+              "Command",
+              "Group"
+            ]
+          },
+          {
+            "req_id": "REQ-02",
+            "category": "happy_path",
+            "statement": "Allow options to be associated with an OptionPanel via a panel parameter name or explicit container registration, rendering them in separate labeled blocks during help output.",
+            "cli_or_python_surface": "click.Option(..., panel=...)",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": [
+              "Command.format_options",
+              "HelpFormatter"
+            ]
+          },
+          {
+            "req_id": "REQ-03",
+            "category": "happy_path",
+            "statement": "Allow subcommands to be grouped into named command sections via section definitions on Groups, rendering them with distinct headers.",
+            "cli_or_python_surface": "click.Group.add_command(..., section=...)",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": [
+              "Group.format_commands"
+            ]
+          },
+          {
+            "req_id": "REQ-04",
+            "category": "error_handling",
+            "statement": "Raise a descriptive ValueError if an option references an unregistered or invalid panel name when strict panel checking is enabled.",
+            "cli_or_python_surface": "click.Command",
+            "expected_exception": "ValueError",
+            "expected_exit_code": null,
+            "interacts_with": [
+              "OptionPanel"
+            ]
+          },
+          {
+            "req_id": "REQ-05",
+            "category": "interaction",
+            "statement": "Ensure that when enable_option_panels and enable_command_sections are false or omitted, default help output remains 100% identical to Click 8.5.1 baseline.",
+            "cli_or_python_surface": "click.Command(enable_option_panels=False)",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": [
+              "Command.format_options",
+              "Group.format_commands"
+            ]
+          },
+          {
+            "req_id": "REQ-06",
+            "category": "edge_case",
+            "statement": "Respect terminal width constraints and wrap descriptions correctly across custom panel headers and indented definition lists.",
+            "cli_or_python_surface": "click.HelpFormatter",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": [
+              "HelpFormatter.write_dl"
+            ]
+          },
+          {
+            "req_id": "REQ-07",
+            "category": "backward_compat",
+            "statement": "Preserve existing custom HelpFormatter subclasses and write_dl methods without breaking external formatting hooks.",
+            "cli_or_python_surface": "click.HelpFormatter.write_dl",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": [
+              "HelpFormatter"
+            ]
+          },
+          {
+            "req_id": "REQ-08",
+            "category": "api_signature",
+            "statement": "Expose enable_option_panels and enable_command_sections configuration flags on Command and Group initialization.",
+            "cli_or_python_surface": "click.Command.__init__",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": [
+              "Command",
+              "Group"
+            ]
+          }
+        ],
+        "non_goals": [
+          "Automatic reflowing of arbitrary terminal escape sequences beyond standard Click formatting.",
+          "GUI or HTML help rendering engines.",
+          "Unsolicited modification of existing command line option order without explicit panel configuration."
+        ],
+        "invariants_preserved": [
+          "Unix startup eager-import allowlist remains pristine.",
+          "Default help output formatting is unconditionally preserved when opt-in flags are not enabled.",
+          "Method and attribute naming separation rules strictly followed."
+        ]
+      },
+      "orthogonality": {
+        "evaluation_phase": "pre_synthesis",
+        "domain_distance": 1.0,
+        "symbol_jaccard_distance": 0.875,
+        "mechanism_distance": 1.0,
+        "surface_jaccard_distance": 1.0,
+        "semantic_distance": 0.747,
+        "upstream_novelty_distance": 0.8044,
+        "composite_score": 0.9015,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "task_id": "click-standards-terminal-plumbing",
+      "slug": "click-terminal-standards",
+      "domain_id": "D7",
+      "mechanism_class": "TERMUI_INTERACTION",
+      "cli_surfaces": [
+        "Prompt",
+        "ProgressBar",
+        "Pager",
+        "Context",
+        "Envvar"
+      ],
+      "target_files": [
+        "src/click/globals.py",
+        "src/click/_compat.py",
+        "src/click/termui.py",
+        "src/click/_termui_impl.py"
+      ],
+      "target_symbols": [
+        "resolve_color_default",
+        "should_strip_ansi",
+        "ProgressBar",
+        "ProgressBar.format_progress_line",
+        "prompt"
+      ],
+      "difficulty": "hard",
+      "contract": {
+        "feature_title": "Standards-Driven Color Precedence and ProgressBar Throughput/ETA Metrics",
+        "summary": "Implements strict terminal standards (NO_COLOR, FORCE_COLOR, CLICOLOR, CLICOLOR_FORCE) for color resolution precedence, enhances ProgressBar with standard throughput and ETA rate calculations, and adds retry-limit validation hooks to prompt interactions.",
+        "public_api_changes": [
+          "resolve_color_default now respects standard NO_COLOR, FORCE_COLOR, CLICOLOR, and CLICOLOR_FORCE environment variable precedence hierarchy.",
+          "ProgressBar supports throughput tracking and remaining time (ETA) estimation in format_progress_line.",
+          "prompt accepts an optional max_retries parameter to cap invalid input attempts before aborting."
+        ],
+        "requirements": [
+          {
+            "req_id": "REQ-01",
+            "category": "api_signature",
+            "statement": "click.globals.resolve_color_default inspects the standard environment variables NO_COLOR, FORCE_COLOR, CLICOLOR, and CLICOLOR_FORCE to determine default color behavior when color is None and no explicit ctx.color overrides it.",
+            "cli_or_python_surface": "click.globals.resolve_color_default",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-02",
+            "category": "happy_path",
+            "statement": "When NO_COLOR is present in the environment with a non-empty value, color resolution defaults to False, overriding standard terminal detection.",
+            "cli_or_python_surface": "click.globals.resolve_color_default",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": [
+              "resolve_color_default"
+            ]
+          },
+          {
+            "req_id": "REQ-03",
+            "category": "interaction",
+            "statement": "When FORCE_COLOR or CLICOLOR_FORCE is set to a non-empty, non-zero string, color defaults to True, overriding NO_COLOR per standard specification precedence rules.",
+            "cli_or_python_surface": "click.globals.resolve_color_default",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": [
+              "resolve_color_default"
+            ]
+          },
+          {
+            "req_id": "REQ-04",
+            "category": "api_signature",
+            "statement": "ProgressBar tracks processing speed and calculates estimated time of arrival (ETA) based on item iteration rate.",
+            "cli_or_python_surface": "click.termui.ProgressBar",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-05",
+            "category": "happy_path",
+            "statement": "ProgressBar.format_progress_line formats throughput metrics and human-readable ETA strings cleanly without decorative spinners.",
+            "cli_or_python_surface": "click._termui_impl.ProgressBar.format_progress_line",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-06",
+            "category": "edge_case",
+            "statement": "ProgressBar handles zero elapsed time or zero items processed gracefully without division-by-zero errors in rate calculations.",
+            "cli_or_python_surface": "click._termui_impl.ProgressBar",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-07",
+            "category": "error_handling",
+            "statement": "The prompt utility accepts an optional max_retries keyword argument to abort or raise BadParameter when input validation fails consecutively beyond the threshold.",
+            "cli_or_python_surface": "click.termui.prompt",
+            "expected_exception": "click.exceptions.Abort",
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-08",
+            "category": "backward_compat",
+            "statement": "Existing color resolution and progress bar formatting without explicit environment variables or new metrics remain fully backward compatible.",
+            "cli_or_python_surface": "click.termui",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": [
+              "resolve_color_default",
+              "ProgressBar"
+            ]
+          }
+        ],
+        "non_goals": [
+          "Adding decorative terminal spinners or non-standard animation frames.",
+          "Mutating Context.to_info_dict schema without explicit opt-in flags.",
+          "Replacing existing prompt confirmation dialog flows."
+        ],
+        "invariants_preserved": [
+          "Unix startup eager-import allowlist is strictly respected.",
+          "CliRunner isolation properly patches color streams and ANSI detection functions.",
+          "No instance attribute and method share the exact same Python name."
+        ]
+      },
+      "orthogonality": {
+        "evaluation_phase": "pre_synthesis",
+        "domain_distance": 1.0,
+        "symbol_jaccard_distance": 1.0,
+        "mechanism_distance": 1.0,
+        "surface_jaccard_distance": 0.8889,
+        "semantic_distance": 0.8189,
+        "upstream_novelty_distance": 0.8678,
+        "composite_score": 0.9419,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "task_id": "CLICK-851-D8-TEST-HARNESS",
+      "slug": "click-scripted-stdin-sessions",
+      "domain_id": "D8",
+      "mechanism_class": "TEST_HARNESS_SIMULATION",
+      "cli_surfaces": [
+        "CliRunner",
+        "Prompt",
+        "Result"
+      ],
+      "target_files": [
+        "src/click/testing.py"
+      ],
+      "target_symbols": [
+        "CliRunner",
+        "CliRunner.invoke",
+        "Result"
+      ],
+      "difficulty": "hard",
+      "contract": {
+        "feature_title": "Structured Multi-Turn Scripted Stdin Sessions and Advanced Result Assertions",
+        "summary": "Adds structured multi-turn scripted input sessions to CliRunner.invoke that respond dynamically based on prompt pattern matching, alongside fluent assertion and inspection helpers on Result.",
+        "public_api_changes": [
+          "CliRunner.invoke(..., script=None, isatty=False)",
+          "CliRunner.isolation(..., isatty=False)",
+          "Result.assert_output_contains(substring)",
+          "Result.assert_exit_code(code)",
+          "Result.assert_output_matches(regex)"
+        ],
+        "requirements": [
+          {
+            "req_id": "REQ-01",
+            "category": "api_signature",
+            "statement": "Extend CliRunner.invoke() to accept an optional 'script' parameter consisting of an iterable of (pattern, response) tuples or callable matchers.",
+            "cli_or_python_surface": "CliRunner.invoke",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": [
+              "CliRunner"
+            ]
+          },
+          {
+            "req_id": "REQ-02",
+            "category": "happy_path",
+            "statement": "When a script is supplied to CliRunner.invoke(), the test runner intercepts output streams and writes corresponding responses dynamically when matching prompt patterns appear.",
+            "cli_or_python_surface": "CliRunner.invoke",
+            "expected_exception": null,
+            "expected_exit_code": 0,
+            "interacts_with": [
+              "CliRunner",
+              "Result"
+            ]
+          },
+          {
+            "req_id": "REQ-03",
+            "category": "error_handling",
+            "statement": "If a scripted prompt pattern is not matched before command termination, raise a descriptive RuntimeError including the captured output up to that point.",
+            "cli_or_python_surface": "CliRunner.invoke",
+            "expected_exception": "RuntimeError",
+            "expected_exit_code": null,
+            "interacts_with": [
+              "CliRunner"
+            ]
+          },
+          {
+            "req_id": "REQ-04",
+            "category": "happy_path",
+            "statement": "Add Result.assert_output_contains(substring: str) to verify that the combined command output contains the given substring, returning self for fluent chaining.",
+            "cli_or_python_surface": "Result.assert_output_contains",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": [
+              "Result"
+            ]
+          },
+          {
+            "req_id": "REQ-05",
+            "category": "happy_path",
+            "statement": "Add Result.assert_exit_code(code: int) to verify the command exit code matches expectation, raising an AssertionError with output diagnostics on mismatch.",
+            "cli_or_python_surface": "Result.assert_exit_code",
+            "expected_exception": "AssertionError",
+            "expected_exit_code": null,
+            "interacts_with": [
+              "Result"
+            ]
+          },
+          {
+            "req_id": "REQ-06",
+            "category": "edge_case",
+            "statement": "Ensure scripted stdin delivery fully respects StreamMixer and _NamedTextIOWrapper stream ownership invariants without deadlock or premature pipe closure.",
+            "cli_or_python_surface": "CliRunner.isolation",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": [
+              "CliRunner"
+            ]
+          },
+          {
+            "req_id": "REQ-07",
+            "category": "interaction",
+            "statement": "Integrate scripted prompt matching seamlessly with click.prompt and confirm interactions when running in simulated TTY mode (isatty=True).",
+            "cli_or_python_surface": "CliRunner.invoke",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": [
+              "CliRunner",
+              "Prompt"
+            ]
+          },
+          {
+            "req_id": "REQ-08",
+            "category": "backward_compat",
+            "statement": "Ensure all existing positional and keyword arguments of CliRunner.invoke() and Result remain fully backward-compatible when the script parameter is omitted.",
+            "cli_or_python_surface": "CliRunner.invoke",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": [
+              "CliRunner",
+              "Result"
+            ]
+          }
+        ],
+        "non_goals": [
+          "Re-implementing PR #3896 context_settings parameter handling",
+          "Modifying core command dispatch logic outside the testing harness",
+          "Adding external process sandboxing or network mocking"
+        ],
+        "invariants_preserved": [
+          "StreamMixer stream ownership and buffering isolation",
+          "Unix startup eager-import allowlist (26 modules)",
+          "Backward compatibility for existing CliRunner and Result attributes"
+        ]
+      },
+      "orthogonality": {
+        "evaluation_phase": "pre_synthesis",
+        "domain_distance": 1.0,
+        "symbol_jaccard_distance": 1.0,
+        "mechanism_distance": 1.0,
+        "surface_jaccard_distance": 0.8571,
+        "semantic_distance": 0.7944,
+        "upstream_novelty_distance": 0.8101,
+        "composite_score": 0.9264,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    }
+  ],
+  "rejection_log": []
+}

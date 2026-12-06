@@ -1,0 +1,135 @@
+{
+  "task_slug": "click-declarative-option-panels",
+  "generated_at_utc": "2026-12-06T11:24:14.210314+00:00",
+  "judge_model": "gemini-3.1-flash-lite-preview",
+  "cells": [
+    {
+      "req_id": "REQ-01",
+      "fault_summary": "Sabotage OptionPanel initialization so the name is incorrectly stored, breaking the unique identifier requirement.",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 3,
+      "p2p_failed": 0,
+      "reward": 0.6,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_declarative_option_panels.py::test_req_01_option_panel_and_command_section_classes",
+        "tests/test_feature_click_declarative_option_panels.py::test_req_02_option_panels_association_and_rendering",
+        "tests/test_feature_click_declarative_option_panels.py::test_req_06_terminal_width_constraints_and_wrapping",
+        "tests/test_feature_click_declarative_option_panels.py::test_req_08_tuple_shorthand_panels_and_sections"
+      ],
+      "duration_sec": 2.2
+    },
+    {
+      "req_id": "REQ-02",
+      "fault_summary": "Hardcode the panel title to a static string, ignoring the panel's configured title.",
+      "target_tests_total": 2,
+      "target_tests_failed": 2,
+      "unrelated_f2p_failed": 1,
+      "p2p_failed": 0,
+      "reward": 0.7,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_declarative_option_panels.py::test_req_02_option_panels_association_and_rendering",
+        "tests/test_feature_click_declarative_option_panels.py::test_req_06_terminal_width_constraints_and_wrapping",
+        "tests/test_feature_click_declarative_option_panels.py::test_req_08_tuple_shorthand_panels_and_sections"
+      ],
+      "duration_sec": 2.276
+    },
+    {
+      "req_id": "REQ-03",
+      "fault_summary": "Hardcode the section title to a static string, ignoring the section's configured title.",
+      "target_tests_total": 2,
+      "target_tests_failed": 2,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.8,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_declarative_option_panels.py::test_req_03_named_command_sections_rendering",
+        "tests/test_feature_click_declarative_option_panels.py::test_req_08_tuple_shorthand_panels_and_sections"
+      ],
+      "duration_sec": 2.168
+    },
+    {
+      "req_id": "REQ-04",
+      "fault_summary": "Remove the validation check for unknown panels, allowing invalid panel references to pass silently.",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.9,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_declarative_option_panels.py::test_req_04_strict_panel_checking_validation"
+      ],
+      "duration_sec": 2.141
+    },
+    {
+      "req_id": "REQ-05",
+      "fault_summary": "Force enable_option_panels to True by default, violating the opt-out requirement.",
+      "target_tests_total": 2,
+      "target_tests_failed": 2,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.8,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_declarative_option_panels.py::test_req_05_backward_compatibility_default_opt_out",
+        "tests/test_feature_click_declarative_option_panels.py::test_req_05_backward_compat_excludes_arguments_from_options"
+      ],
+      "duration_sec": 2.167
+    },
+    {
+      "req_id": "REQ-06",
+      "fault_summary": "The implementation of panel and section description rendering uses `formatter.write()` instead of `formatter.write_text()`, causing descriptions to ignore terminal width constraints and fail to wrap, ",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.9,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_declarative_option_panels.py::test_req_06_terminal_width_constraints_and_wrapping"
+      ],
+      "duration_sec": 8.94
+    },
+    {
+      "req_id": "REQ-07",
+      "fault_summary": "Pass None to write_dl, which breaks custom HelpFormatter subclasses expecting a list of tuples.",
+      "target_tests_total": 1,
+      "target_tests_failed": 0,
+      "unrelated_f2p_failed": 3,
+      "p2p_failed": 0,
+      "reward": 0.7,
+      "diagonal_isolated": false,
+      "killing_tests": [
+        "tests/test_feature_click_declarative_option_panels.py::test_req_02_option_panels_association_and_rendering",
+        "tests/test_feature_click_declarative_option_panels.py::test_req_06_terminal_width_constraints_and_wrapping",
+        "tests/test_feature_click_declarative_option_panels.py::test_req_08_tuple_shorthand_panels_and_sections"
+      ],
+      "duration_sec": 2.17
+    },
+    {
+      "req_id": "REQ-08",
+      "fault_summary": "Disable the registration of sections in Group initialization, causing section configuration to be ignored.",
+      "target_tests_total": 10,
+      "target_tests_failed": 3,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.7,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_declarative_option_panels.py::test_req_03_named_command_sections_rendering",
+        "tests/test_feature_click_declarative_option_panels.py::test_req_08_command_and_group_initialization_parameters",
+        "tests/test_feature_click_declarative_option_panels.py::test_req_08_tuple_shorthand_panels_and_sections"
+      ],
+      "duration_sec": 2.251
+    }
+  ],
+  "req_count": 8,
+  "enforced_count": 8,
+  "isolated_count": 7,
+  "enforcement_rate": 1.0,
+  "passed": true
+}

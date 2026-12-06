@@ -1,0 +1,92 @@
+diff --git a/include/json/value.h b/include/json/value.h
+index c8e1aae..2ba398d 100644
+--- a/include/json/value.h
++++ b/include/json/value.h
+@@ -557,6 +557,8 @@ public:
+   bool isMember(const String& key) const;
+   /// Same as isMember(String const& key)const
+   bool isMember(const char* begin, const char* end) const;
++  /// Return true if RFC 6901 JSON Pointer resolves to an existing descendant value.
++  bool hasPointer(const String& pointer) const;
+ 
+   /// \brief Return a list of the member names.
+   ///
+diff --git a/src/lib_json/json_value.cpp b/src/lib_json/json_value.cpp
+index 5bd8d9a..e121460 100644
+--- a/src/lib_json/json_value.cpp
++++ b/src/lib_json/json_value.cpp
+@@ -1233,6 +1233,74 @@ bool Value::isMember(String const& key) const {
+   return isMember(key.data(), key.data() + key.length());
+ }
+ 
++bool Value::hasPointer(const String& pointer) const {
++  if (pointer.empty()) {
++    return true;
++  }
++  if (pointer[0] != '/') {
++    return false;
++  }
++  const Value* cur = this;
++  size_t pos = 1;
++  while (true) {
++    size_t next = pointer.find('/', pos);
++    String raw = (next == String::npos) ? pointer.substr(pos) : pointer.substr(pos, next - pos);
++    String token;
++    token.reserve(raw.size());
++    for (size_t i = 0; i < raw.size(); ++i) {
++      if (raw[i] == '~') {
++        if (i + 1 >= raw.size()) {
++          return false;
++        }
++        if (raw[i + 1] == '1') {
++          token.push_back('/');
++          ++i;
++        } else if (raw[i + 1] == '0') {
++          token.push_back('~');
++          ++i;
++        } else {
++          return false;
++        }
++      } else {
++        token.push_back(raw[i]);
++      }
++    }
++    if (cur->isObject()) {
++      const Value* found = cur->find(token.data(), token.data() + token.length());
++      if (found == nullptr) {
++        return false;
++      }
++      cur = found;
++    } else if (cur->isArray()) {
++      if (token.empty() || (token.size() > 1 && token[0] == '0')) {
++        return false;
++      }
++      ArrayIndex idx = 0;
++      for (char ch : token) {
++        if (ch < '0' || ch > '9') {
++          return false;
++        }
++        ArrayIndex digit = static_cast<ArrayIndex>(ch - '0');
++        if (idx > (maxUInt - digit) / 10) {
++          return false;
++        }
++        idx = idx * 10 + digit;
++      }
++      if (!cur->isValidIndex(idx)) {
++        return false;
++      }
++      cur = &((*cur)[idx]);
++    } else {
++      return false;
++    }
++    if (next == String::npos) {
++      break;
++    }
++    pos = next + 1;
++  }
++  return true;
++}
++
+ Value::Members Value::getMemberNames() const {
+   JSON_ASSERT_MESSAGE(
+       type() == nullValue || type() == objectValue,

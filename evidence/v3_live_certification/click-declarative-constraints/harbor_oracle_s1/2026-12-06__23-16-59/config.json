@@ -1,0 +1,9 @@
+{
+    "job_name": "2026-12-06__23-16-59",
+    "jobs_dir": "evidence\\v3_live_certification\\click-declarative-constraints\\harbor_oracle_s1",
+    "tasks": [
+        {
+            "path": "tasks\\click-declarative-constraints"
+        }
+    ]
+}

@@ -1,0 +1,282 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+....................................sssssssssssssssssssss............... [ 64%]
+...ss................................................................... [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+.......s................................................................ [ 76%]
+...................................FFF...FFF...FFF...FFF...FFF.......... [ 79%]
+.....FFF...FFF...FFF.................................................... [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+=================================== FAILURES ===================================
+_______________________ test_echo_via_pager[test0-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Plain string argument'
+E   assert '' == 'just text\n'
+E     
+E     - just text
+_______________________ test_echo_via_pager[test0- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Plain string argument'
+E   assert '' == 'just text\n'
+E     
+E     - just text
+______________________ test_echo_via_pager[test0- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Plain string argument'
+E   assert '' == 'just text\n'
+E     
+E     - just text
+_______________________ test_echo_via_pager[test1-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Iterable argument'
+E   assert '' == 'iterable\n'
+E     
+E     - iterable
+_______________________ test_echo_via_pager[test1- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Iterable argument'
+E   assert '' == 'iterable\n'
+E     
+E     - iterable
+______________________ test_echo_via_pager[test1- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Iterable argument'
+E   assert '' == 'iterable\n'
+E     
+E     - iterable
+_______________________ test_echo_via_pager[test2-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Generator function argument'
+E   assert '' == 'abcabc\n'
+E     
+E     - abcabc
+_______________________ test_echo_via_pager[test2- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Generator function argument'
+E   assert '' == 'abcabc\n'
+E     
+E     - abcabc
+______________________ test_echo_via_pager[test2- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Generator function argument'
+E   assert '' == 'abcabc\n'
+E     
+E     - abcabc
+_______________________ test_echo_via_pager[test3-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'String generator argument'
+E   assert '' == 'abcabc\n'
+E     
+E     - abcabc
+_______________________ test_echo_via_pager[test3- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'String generator argument'
+E   assert '' == 'abcabc\n'
+E     
+E     - abcabc
+______________________ test_echo_via_pager[test3- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'String generator argument'
+E   assert '' == 'abcabc\n'
+E     
+E     - abcabc
+_______________________ test_echo_via_pager[test4-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Number generator expression argument'
+E   assert '' == '012345\n'
+E     
+E     - 012345
+_______________________ test_echo_via_pager[test4- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Number generator expression argument'
+E   assert '' == '012345\n'
+E     
+E     - 012345
+______________________ test_echo_via_pager[test4- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Number generator expression argument'
+E   assert '' == '012345\n'
+E     
+E     - 012345
+_______________________ test_echo_via_pager[test7-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Keyboard interrupt should not terminate the pager'
+E   assert '' == 'output_befor...ard_interrupt'
+E     
+E     - output_before_keyboard_interrupt
+_______________________ test_echo_via_pager[test7- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Keyboard interrupt should not terminate the pager'
+E   assert '' == 'output_befor...ard_interrupt'
+E     
+E     - output_before_keyboard_interrupt
+______________________ test_echo_via_pager[test7- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Keyboard interrupt should not terminate the pager'
+E   assert '' == 'output_befor...ard_interrupt'
+E     
+E     - output_before_keyboard_interrupt
+_______________________ test_echo_via_pager[test8-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Writing to stdout during generator execution'
+E   assert '' == 'testtest\n'
+E     
+E     - testtest
+_______________________ test_echo_via_pager[test8- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Writing to stdout during generator execution'
+E   assert '' == 'testtest\n'
+E     
+E     - testtest
+______________________ test_echo_via_pager[test8- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Writing to stdout during generator execution'
+E   assert '' == 'testtest\n'
+E     
+E     - testtest
+_______________________ test_echo_via_pager[test9-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Writing to stderr during generator execution'
+E   assert '' == 'testtest\n'
+E     
+E     - testtest
+_______________________ test_echo_via_pager[test9- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Writing to stderr during generator execution'
+E   assert '' == 'testtest\n'
+E     
+E     - testtest
+______________________ test_echo_via_pager[test9- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Writing to stderr during generator execution'
+E   assert '' == 'testtest\n'
+E     
+E     - testtest
+=========================== short test summary info ============================
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less ]
+24 failed, 2410 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.70s
+FFFFFFFF                                                                 [100%]
+=================================== FAILURES ===================================
+______________ test_req_01_02_03_resolve_color_default_precedence ______________
+tests/test_feature_click_terminal_standards.py:27: in test_req_01_02_03_resolve_color_default_precedence
+    assert resolve_color_default(None) is False
+E   assert None is False
+E    +  where None = <function resolve_color_default at 0x7014e8088360>(None)
+________________ test_req_01_08_resolve_color_context_fallback _________________
+tests/test_feature_click_terminal_standards.py:72: in test_req_01_08_resolve_color_context_fallback
+    assert resolve_color_default(None) is False
+E   assert True is False
+E    +  where True = <function resolve_color_default at 0x7014e8088360>(None)
+___________ test_req_04_05_06_progressbar_throughput_and_zero_safety ___________
+tests/test_feature_click_terminal_standards.py:83: in test_req_04_05_06_progressbar_throughput_and_zero_safety
+    pb = ProgressBar(
+E   TypeError: ProgressBar.__init__() got an unexpected keyword argument 'show_throughput'
+_______________ test_req_07_prompt_max_retries_validation_errors _______________
+tests/test_feature_click_terminal_standards.py:152: in test_req_07_prompt_max_retries_validation_errors
+    assert "aborted" in r_fail1.output.lower()
+E   assert 'aborted' in ''
+E    +  where '' = <built-in method lower of str object at 0x7014e9945290>()
+E    +    where <built-in method lower of str object at 0x7014e9945290> = ''.lower
+E    +      where '' = <Result TypeError("prompt() got an unexpected keyword argument 'max_retries'")>.output
+_____________ test_req_07_prompt_max_retries_confirmation_mismatch _____________
+tests/test_feature_click_terminal_standards.py:183: in test_req_07_prompt_max_retries_confirmation_mismatch
+    assert r_ok.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_retries'")>.exit_code
+______________________ test_req_08_backward_compatibility ______________________
+tests/test_feature_click_terminal_standards.py:199: in test_req_08_backward_compatibility
+    assert "max_retries" in sig.parameters
+E   assert 'max_retries' in mappingproxy(OrderedDict({'text': <Parameter "text: 'str'">, 'default': <Parameter "default: 'V | str | None' = None">...| str' = True">, 'err': <Parameter "err: 'bool' = False">, 'show_choices': <Parameter "show_choices: 'bool' = True">}))
+E    +  where mappingproxy(OrderedDict({'text': <Parameter "text: 'str'">, 'default': <Parameter "default: 'V | str | None' = None">...| str' = True">, 'err': <Parameter "err: 'bool' = False">, 'show_choices': <Parameter "show_choices: 'bool' = True">})) = <Signature (text: 'str', default: 'V | str | None' = None, hide_input: 'bool' = False, confirmation_prompt: 'bool | st...ompt_suffix: 'str' = ': ', show_default: 'bool | str' = True, err: 'bool' = False, show_choices: 'bool' = True) -> 'V'>.parameters
+_______ test_property_exhaustive_color_precedence_cartesian_truth_table ________
+tests/test_feature_click_terminal_standards.py:270: in test_property_exhaustive_color_precedence_cartesian_truth_table
+    assert actual is expected, (
+E   AssertionError: Truth-table mismatch for exp=None, ctx=None, NO_COLOR=None, FORCE_COLOR=None, CLICOLOR=None, CLICOLOR_FORCE='1': expected=True, actual=None
+E   assert None is True
+________________________ test_tf_6b7c362ac21d76ba_check ________________________
+tests/test_v_f0033600.py:6: in test_tf_6b7c362ac21d76ba_check
+    assert 1 == 2
+E   assert 1 == 2
+=========================== short test summary info ============================
+FAILED tests/test_feature_click_terminal_standards.py::test_req_01_02_03_resolve_color_default_precedence
+FAILED tests/test_feature_click_terminal_standards.py::test_req_01_08_resolve_color_context_fallback
+FAILED tests/test_feature_click_terminal_standards.py::test_req_04_05_06_progressbar_throughput_and_zero_safety
+FAILED tests/test_feature_click_terminal_standards.py::test_req_07_prompt_max_retries_validation_errors
+FAILED tests/test_feature_click_terminal_standards.py::test_req_07_prompt_max_retries_confirmation_mismatch
+FAILED tests/test_feature_click_terminal_standards.py::test_req_08_backward_compatibility
+FAILED tests/test_feature_click_terminal_standards.py::test_property_exhaustive_color_precedence_cartesian_truth_table
+FAILED tests/test_v_f0033600.py::test_tf_6b7c362ac21d76ba_check - assert 1 == 2
+8 failed in 0.08s

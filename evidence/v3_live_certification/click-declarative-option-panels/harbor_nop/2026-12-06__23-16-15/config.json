@@ -1,0 +1,14 @@
+{
+    "job_name": "2026-12-06__23-16-15",
+    "jobs_dir": "evidence\\v3_live_certification\\click-declarative-option-panels\\harbor_nop",
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks\\click-declarative-option-panels"
+        }
+    ]
+}

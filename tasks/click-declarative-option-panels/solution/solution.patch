@@ -1,0 +1,233 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..37fa55e 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -171,6 +171,20 @@ def iter_params_for_processing(
+     return sorted(declaration_order, key=sort_key)
+ 
+ 
++class OptionPanel:
++    def __init__(self, name: str, title: str | None = None, description: str | None = None) -> None:
++        self.name = name
++        self.title = title or name.title()
++        self.description = description
++
++
++class CommandSection:
++    def __init__(self, name: str, title: str | None = None, description: str | None = None) -> None:
++        self.name = name
++        self.title = title or name.title()
++        self.description = description
++
++
+ class ParameterSource(enum.IntEnum):
+     """This is an :class:`~enum.IntEnum` that indicates the source of a
+     parameter's value.
+@@ -1032,6 +1046,8 @@ class Command:
+     no_args_is_help: bool
+     hidden: bool
+     deprecated: bool | str
++    enable_option_panels: bool
++    panels: dict[str, OptionPanel]
+ 
+     def __init__(
+         self,
+@@ -1047,7 +1063,17 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        enable_option_panels: bool = False,
++        panels: cabc.Sequence[OptionPanel | tuple[str, str]] | None = None,
+     ) -> None:
++        self.enable_option_panels = enable_option_panels
++        self.panels = {}
++        if panels:
++            for p in panels:
++                if isinstance(p, OptionPanel):
++                    self.panels[p.name] = p
++                else:
++                    self.panels[p[0]] = OptionPanel(p[0], title=p[1])
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+         #: with this information.  You should instead use the
+@@ -1295,15 +1321,41 @@ class Command:
+ 
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all the options into the formatter if they exist."""
+-        opts = []
++        if not self.enable_option_panels:
++            opts = []
++            for param in self.get_params(ctx):
++                rv = param.get_help_record(ctx)
++                if rv is not None and not isinstance(param, Argument):
++                    opts.append(rv)
++            if opts:
++                with formatter.section(_("Options")):
++                    formatter.write_dl(opts)
++            return
++
++        panels: dict[str | None, list[tuple[str, str]]] = {None: []}
+         for param in self.get_params(ctx):
++            if isinstance(param, Argument):
++                continue
+             rv = param.get_help_record(ctx)
+-            if rv is not None and not isinstance(param, Argument):
+-                opts.append(rv)
++            if rv is None:
++                continue
++            panel_name = param.panel.name if isinstance(param.panel, OptionPanel) else param.panel
++            if panel_name and panel_name not in self.panels:
++                raise ValueError(f"Option references unknown panel: {panel_name}")
++            panels.setdefault(panel_name, []).append(rv)
+ 
+-        if opts:
+-            with formatter.section(_("Options")):
+-                formatter.write_dl(opts)
++        for name, opts in panels.items():
++            if not opts:
++                continue
++            if name is None:
++                with formatter.section(_("Options")):
++                    formatter.write_dl(opts)
++            else:
++                panel = self.panels[name]
++                with formatter.section(panel.title):
++                    if panel.description:
++                        formatter.write_text(panel.description)
++                    formatter.write_dl(opts)
+ 
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all arguments into the formatter, if at least one is documented.
+@@ -1726,6 +1778,9 @@ class Group(Command):
+     subcommand_metavar: str
+     chain: bool
+     _result_callback: t.Callable[..., t.Any] | None
++    enable_command_sections: bool
++    sections: dict[str, CommandSection]
++    _command_sections: dict[str, str]
+ 
+     def __init__(
+         self,
+@@ -1738,9 +1793,20 @@ class Group(Command):
+         subcommand_metavar: str | None = None,
+         chain: bool = False,
+         result_callback: t.Callable[..., t.Any] | None = None,
++        enable_command_sections: bool = False,
++        sections: cabc.Sequence[CommandSection | tuple[str, str]] | None = None,
+         **kwargs: t.Any,
+     ) -> None:
+         super().__init__(name, **kwargs)
++        self.enable_command_sections = enable_command_sections
++        self.sections = {}
++        self._command_sections = {}
++        if sections:
++            for s in sections:
++                if isinstance(s, CommandSection):
++                    self.sections[s.name] = s
++                else:
++                    self.sections[s[0]] = CommandSection(s[0], title=s[1])
+ 
+         if commands is None:
+             commands = {}
+@@ -1800,7 +1866,7 @@ class Group(Command):
+         info_dict.update(commands=commands, chain=self.chain)
+         return info_dict
+ 
+-    def add_command(self, cmd: Command, name: str | None = None) -> None:
++    def add_command(self, cmd: Command, name: str | None = None, section: str | CommandSection | None = None) -> None:
+         """Registers another :class:`Command` with this group.  If the name
+         is not provided, the name of the command is used.
+         """
+@@ -1809,6 +1875,11 @@ class Group(Command):
+             raise TypeError("Command has no name.")
+         _check_nested_chain(self, name, cmd, register=True)
+         self.commands[name] = cmd
++        if section:
++            s_name = section.name if isinstance(section, CommandSection) else section
++            if s_name not in self.sections:
++                raise ValueError(f"Unknown section: {s_name}")
++            self._command_sections[name] = s_name
+ 
+     @t.overload
+     def command(self, __func: t.Callable[..., t.Any]) -> Command: ...
+@@ -1850,8 +1921,9 @@ class Group(Command):
+             kwargs["cls"] = self.command_class
+ 
+         def decorator(f: t.Callable[..., t.Any]) -> Command:
++            section = kwargs.pop("section", None)
+             cmd: Command = command(*args, **kwargs)(f)
+-            self.add_command(cmd)
++            self.add_command(cmd, section=section)
+             return cmd
+ 
+         if func is not None:
+@@ -1982,26 +2054,38 @@ class Group(Command):
+         commands = []
+         for subcommand in self.list_commands(ctx):
+             cmd = self.get_command(ctx, subcommand)
+-            # What is this, the tool lied about a command.  Ignore it
+-            if cmd is None:
++            if cmd is None or cmd.hidden:
+                 continue
+-            if cmd.hidden:
+-                continue
+-
+             commands.append((subcommand, cmd))
+ 
+-        # allow for 3 times the default spacing
+-        if len(commands):
+-            limit = formatter.width - 6 - max(len(cmd[0]) for cmd in commands)
++        if not commands:
++            return
+ 
+-            rows = []
+-            for subcommand, cmd in commands:
+-                help = cmd.get_short_help_str(limit)
+-                rows.append((subcommand, help))
++        limit = formatter.width - 6 - max(len(cmd[0]) for cmd in commands)
+ 
+-            if rows:
++        if not self.enable_command_sections:
++            rows = [(sub, cmd.get_short_help_str(limit)) for sub, cmd in commands]
++            with formatter.section(_("Commands")):
++                formatter.write_dl(rows)
++            return
++
++        sections: dict[str | None, list[tuple[str, str]]] = {None: []}
++        for sub, cmd in commands:
++            s_name = self._command_sections.get(sub)
++            sections.setdefault(s_name, []).append((sub, cmd.get_short_help_str(limit)))
++
++        for s_name, rows in sections.items():
++            if not rows:
++                continue
++            if s_name is None:
+                 with formatter.section(_("Commands")):
+                     formatter.write_dl(rows)
++            else:
++                sec = self.sections[s_name]
++                with formatter.section(sec.title):
++                    if sec.description:
++                        formatter.write_text(sec.description)
++                    formatter.write_dl(rows)
+ 
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+@@ -2324,6 +2408,7 @@ class Parameter(ABC):
+     )
+     deprecated: bool | str
+     help: str | None
++    panel: str | OptionPanel | None
+ 
+     def __init__(
+         self,
+@@ -2352,7 +2437,9 @@ class Parameter(ABC):
+         | None = None,
+         deprecated: bool | str = False,
+         help: str | None = None,
++        panel: str | OptionPanel | None = None,
+     ) -> None:
++        self.panel = panel
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+         )

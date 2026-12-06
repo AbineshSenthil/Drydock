@@ -1,0 +1,41 @@
+{
+  "task_slug": "click-declarative-constraints",
+  "solution1_reward": 1.0,
+  "solution2_reward": 1.0,
+  "ast_structural_divergence": 0.3966,
+  "solution1_symbols": [
+    "src/click/__init__.py::<module>",
+    "src/click/core.py::Command.__init__",
+    "src/click/core.py::Command.parse_args",
+    "src/click/core.py::Constraint.check",
+    "src/click/core.py::IfParameter.__init__",
+    "src/click/core.py::IfParameter.check",
+    "src/click/core.py::MutuallyExclusive.__init__",
+    "src/click/core.py::MutuallyExclusive.check",
+    "src/click/core.py::Option.__init__",
+    "src/click/core.py::Option.to_info_dict",
+    "src/click/core.py::Parameter.__init__",
+    "src/click/core.py::Parameter.to_info_dict",
+    "src/click/core.py::RequiredTogether.__init__",
+    "src/click/core.py::RequiredTogether.check"
+  ],
+  "solution2_symbols": [
+    "src/click/__init__.py::<module>",
+    "src/click/core.py::Command.__init__",
+    "src/click/core.py::Command.parse_args",
+    "src/click/core.py::Command.to_info_dict",
+    "src/click/core.py::Constraint.check",
+    "src/click/core.py::IfParameter.__init__",
+    "src/click/core.py::IfParameter.check",
+    "src/click/core.py::MutuallyExclusive.__init__",
+    "src/click/core.py::MutuallyExclusive.check",
+    "src/click/core.py::Option.to_info_dict",
+    "src/click/core.py::Parameter.__init__",
+    "src/click/core.py::Parameter.to_info_dict",
+    "src/click/core.py::RequiredTogether.__init__",
+    "src/click/core.py::RequiredTogether.check",
+    "src/click/core.py::_check_constraints"
+  ],
+  "alt_rationale": "The previous implementation failed because it incorrectly checked for parameter presence using `is not None` (which includes defaults) instead of filtering for active user input (COMMANDLINE/ENVIRONMENT). I have updated the constraint logic to strictly check for user-provided sources. I also added t",
+  "passed": true
+}

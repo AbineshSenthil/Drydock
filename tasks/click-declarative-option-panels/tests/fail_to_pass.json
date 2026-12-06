@@ -1,0 +1,13 @@
+[
+  "tests/test_feature_click_declarative_option_panels.py::test_property_panel_option_set_preservation_across_widths",
+  "tests/test_feature_click_declarative_option_panels.py::test_req_01_option_panel_and_command_section_classes",
+  "tests/test_feature_click_declarative_option_panels.py::test_req_02_option_panels_association_and_rendering",
+  "tests/test_feature_click_declarative_option_panels.py::test_req_03_named_command_sections_rendering",
+  "tests/test_feature_click_declarative_option_panels.py::test_req_04_strict_panel_checking_validation",
+  "tests/test_feature_click_declarative_option_panels.py::test_req_05_backward_compat_excludes_arguments_from_options",
+  "tests/test_feature_click_declarative_option_panels.py::test_req_05_backward_compatibility_default_opt_out",
+  "tests/test_feature_click_declarative_option_panels.py::test_req_06_terminal_width_constraints_and_wrapping",
+  "tests/test_feature_click_declarative_option_panels.py::test_req_07_preservation_of_custom_help_formatter",
+  "tests/test_feature_click_declarative_option_panels.py::test_req_08_command_and_group_initialization_parameters",
+  "tests/test_feature_click_declarative_option_panels.py::test_req_08_tuple_shorthand_panels_and_sections"
+]

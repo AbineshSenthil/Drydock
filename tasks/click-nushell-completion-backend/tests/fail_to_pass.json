@@ -1,0 +1,16 @@
+[
+  "tests/test_feature_click_nushell_completion_backend.py::test_nushell_backward_compatibility",
+  "tests/test_feature_click_nushell_completion_backend.py::test_nushell_complete_empty_array_not_none",
+  "tests/test_feature_click_nushell_completion_backend.py::test_nushell_complete_empty_returns_string",
+  "tests/test_feature_click_nushell_completion_backend.py::test_nushell_complete_kill_mutant_return_none",
+  "tests/test_feature_click_nushell_completion_backend.py::test_nushell_complete_method",
+  "tests/test_feature_click_nushell_completion_backend.py::test_nushell_complete_registration_and_api",
+  "tests/test_feature_click_nushell_completion_backend.py::test_nushell_complete_source",
+  "tests/test_feature_click_nushell_completion_backend.py::test_nushell_complete_string_return_type_and_value",
+  "tests/test_feature_click_nushell_completion_backend.py::test_nushell_format_completion_with_help",
+  "tests/test_feature_click_nushell_completion_backend.py::test_nushell_format_completion_without_help",
+  "tests/test_feature_click_nushell_completion_backend.py::test_nushell_get_completion_args",
+  "tests/test_feature_click_nushell_completion_backend.py::test_nushell_get_completion_args_varied_inputs",
+  "tests/test_feature_click_nushell_completion_backend.py::test_nushell_get_completions_exception_handling",
+  "tests/test_feature_click_nushell_completion_backend.py::test_property_nushell_json_escaping_invariants"
+]

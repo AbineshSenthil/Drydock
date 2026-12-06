@@ -1,0 +1,52 @@
+# TaskForge Configuration — pallets/click @ 8.5.1
+adapter = "click"
+repo_path = "../click"
+repo_url = "https://github.com/pallets/click.git"
+base_ref = "8.5.1"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+
+[harbor]
+version = "0.25.0"
+default_verifier_mode = "separate"
+environment_network_mode = "public"
+verifier_network_mode = "public"
+agent_timeout_sec = 900.0
+verifier_timeout_sec = 300.0
+build_timeout_sec = 300.0
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+
+[diversity]
+min_domain_distance = 1.0
+min_symbol_jaccard_distance = 0.70
+min_mechanism_distance = 1.0
+min_surface_jaccard_distance = 0.50
+min_semantic_distance = 0.65
+min_upstream_novelty_distance = 0.75
+min_composite_score = 0.80
+max_rejection_retries = 4
+
+[validation]
+min_mutation_score = 0.85
+target_mutation_score = 0.90
+max_timeout_ratio = 0.15
+max_mutants = 40
+docker_workers = 4
+random_order_seeds = [42, 1337, 9001]
+max_repair_rounds = 3
+max_strengthen_rounds = 2
+max_counterfactual_rounds = 2
+
+[llm]
+provider = "auto"
+# Defaults automatically resolve based on exported API key / .env or Claude CLI
+spec_model = "gemini-3.5-flash-lite"
+solution_model = "gemini-3.5-flash-lite"
+test_model = "gemini-3.5-flash-lite"
+auditor_model = "gemini-3.1-flash-lite-preview"
+repair_model = "gemini-3.5-flash-lite"
+temperature = 0.2
+max_budget_usd = 12.0
+cache_dir = ".taskforge/llm_cache"

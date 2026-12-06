@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "tasks\\click-declarative-option-panels"
+    },
+    "trial_name": "click-declarative-option-panels__4tRNorZ",
+    "trials_dir": "evidence\\v3_live_certification\\click-declarative-option-panels\\harbor_nop\\2026-12-06__23-16-15",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "e03d9fe0-1e33-43e6-9164-19c5c40c0f48"
+}

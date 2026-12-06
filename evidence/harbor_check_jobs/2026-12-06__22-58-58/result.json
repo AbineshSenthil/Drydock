@@ -1,0 +1,44 @@
+{
+    "id": "da0410dd-b081-44de-aba7-751b691dc412",
+    "started_at": "2026-12-06T22:59:02.875552",
+    "updated_at": "2026-12-06T23:04:05.824521",
+    "finished_at": "2026-12-06T23:04:05.824521",
+    "n_total_trials": 8,
+    "stats": {
+        "n_completed_trials": 8,
+        "n_errored_trials": 8,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "terminus-2__gemini-3.5-flash-lite__adhoc": {
+                "n_trials": 0,
+                "n_errors": 8,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {},
+                "exception_stats": {
+                    "DownloadVerifierDirError": [
+                        "check-click-declarative-constrai__npd9c9m",
+                        "check-click-declarative-option-p__eDEBnyv",
+                        "check-click-duration-param-type__XMK9t3e",
+                        "check-click-group-fallback-routi__DqLv4f2",
+                        "check-click-nushell-completion-b__AiTp8nF",
+                        "check-click-response-file-expans__ESz7qAw",
+                        "check-click-scripted-stdin-sessi__s7A8Ksg",
+                        "check-click-terminal-standards__rMdjYaT"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 332703,
+        "n_cache_tokens": 138286,
+        "n_output_tokens": 14349,
+        "cost_usd": 0.09834618
+    }
+}

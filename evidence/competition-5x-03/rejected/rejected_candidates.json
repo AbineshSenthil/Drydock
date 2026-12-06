@@ -1,0 +1,11 @@
+[
+  {
+    "stage": "certification_quarantine",
+    "domain_id": "D6",
+    "task_slug": "click-nushell-completion-backend",
+    "reasons": [
+      "local_oracle_solution"
+    ],
+    "repair_attempts": 8
+  }
+]

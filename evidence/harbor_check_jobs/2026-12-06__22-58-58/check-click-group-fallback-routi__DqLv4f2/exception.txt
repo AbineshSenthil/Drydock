@@ -1,0 +1,45 @@
+Traceback (most recent call last):
+  File "C:\Users\Abinesh S\CTF\taskforge\.venv\Lib\site-packages\harbor\verifier\verifier.py", line 290, in verify
+    await self.environment.download_dir(
+    ...<2 lines>...
+    )
+  File "C:\Users\Abinesh S\CTF\taskforge\.venv\Lib\site-packages\harbor\environments\docker\docker.py", line 1308, in download_dir
+    await self._platform.download_dir(source_dir, target_dir)
+  File "C:\Users\Abinesh S\CTF\taskforge\.venv\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 304, in download_dir
+    await self._download_via_engine_cp(f"{source_dir}/.", target_dir, service)
+  File "C:\Users\Abinesh S\CTF\taskforge\.venv\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 253, in _download_via_engine_cp
+    await self._engine_cp(f"{container}:{container_path}", str(target_path))
+  File "C:\Users\Abinesh S\CTF\taskforge\.venv\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 244, in _engine_cp
+    raise RuntimeError(
+        f"Engine cp failed ({source!r} -> {destination!r}): {output}"
+    )
+RuntimeError: Engine cp failed ('c31fe9d0b6ba:/logs/verifier/.' -> 'C:\\Users\\Abinesh S\\CTF\\taskforge\\evidence\\harbor_check_jobs\\2026-12-06__22-58-58\\check-click-group-fallback-routi__DqLv4f2\\verifier'): Error response from daemon: Could not find the file /logs/verifier/. in container c31fe9d0b6ba
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Abinesh S\CTF\taskforge\.venv\Lib\site-packages\harbor\trial\trial.py", line 609, in run
+    await self._run()
+  File "C:\Users\Abinesh S\CTF\taskforge\.venv\Lib\site-packages\harbor\trial\single_step.py", line 51, in _run
+    await self._run_verifier()
+  File "C:\Users\Abinesh S\CTF\taskforge\.venv\Lib\site-packages\harbor\trial\single_step.py", line 105, in _run_verifier
+    self.result.verifier_result = await self._run_shared_verifier(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+    )
+    ^
+  File "C:\Users\Abinesh S\CTF\taskforge\.venv\Lib\site-packages\harbor\trial\trial.py", line 1011, in _run_shared_verifier
+    return await self._verify_with_timeout(verifier, timeout_sec)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Abinesh S\CTF\taskforge\.venv\Lib\site-packages\harbor\trial\trial.py", line 974, in _verify_with_timeout
+    return await asyncio.wait_for(verifier.verify(), timeout=timeout_sec)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Abinesh S\AppData\Roaming\uv\python\cpython-3.14.3-windows-x86_64-none\Lib\asyncio\tasks.py", line 488, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "C:\Users\Abinesh S\CTF\taskforge\.venv\Lib\site-packages\harbor\verifier\verifier.py", line 295, in verify
+    raise DownloadVerifierDirError(
+        "Failed to download verifier directory from environment"
+    ) from e
+harbor.verifier.verifier.DownloadVerifierDirError: Failed to download verifier directory from environment

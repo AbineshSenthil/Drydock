@@ -1,0 +1,40 @@
+schema_version = "{{ schema_version }}"
+{% if verifier_mode == "separate" %}
+artifacts = ["/app/src/click"]
+{% endif %}
+
+[task]
+name = "taskforge/{{ task_slug }}"
+version = "1.0.0"
+description = "{{ description_escaped }}"
+keywords = [{{ keywords_toml }}]
+
+[metadata]
+repo = "{{ repo_name }}"
+repo_url = "{{ repo_url }}"
+base_tag = "{{ base_tag }}"
+base_commit = "{{ base_commit }}"
+domain_id = "{{ domain_id }}"
+mechanism_class = "{{ mechanism_class }}"
+difficulty = "{{ difficulty }}"
+license = "{{ license }}"
+generator = "taskforge"
+canary_guid = "{{ canary_guid }}"
+
+[agent]
+user = "agent"
+network_mode = "{{ environment_network_mode }}"
+timeout_sec = {{ agent_timeout_sec }}
+
+[verifier]
+environment_mode = "{{ verifier_mode }}"
+network_mode = "{{ verifier_network_mode }}"
+timeout_sec = {{ verifier_timeout_sec }}
+
+[environment]
+build_timeout_sec = {{ build_timeout_sec }}
+network_mode = "{{ environment_network_mode }}"
+cpus = {{ cpus }}
+memory_mb = {{ memory_mb }}
+storage_mb = {{ storage_mb }}
+workdir = "/app"

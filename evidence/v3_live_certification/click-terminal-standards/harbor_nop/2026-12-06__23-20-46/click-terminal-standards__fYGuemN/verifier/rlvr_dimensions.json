@@ -1,0 +1,23 @@
+{
+  "schema": "taskforge-rlvr-v1",
+  "canonical_reward": 0.0,
+  "dimensions": {
+    "p2p_integrity": 1.0,
+    "f2p_fraction": 0.0,
+    "property_invariants": 0.0,
+    "click_import_hygiene": 1.0,
+    "canary_integrity": 1.0,
+    "tamper_free": 1.0
+  },
+  "req_milestone_vector": {
+    "REQ-01": 0.0,
+    "REQ-02": 0.0,
+    "REQ-03": 0.0,
+    "REQ-04": 0.0,
+    "REQ-05": 0.0,
+    "REQ-06": 0.0,
+    "REQ-07": 0.0,
+    "REQ-08": 0.0
+  },
+  "reason": "no_feature_tests_passed"
+}

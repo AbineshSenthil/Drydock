@@ -1,0 +1,127 @@
+{
+  "task_slug": "click-terminal-standards",
+  "generated_at_utc": "2026-12-06T11:18:13.196963+00:00",
+  "judge_model": "gemini-3.1-flash-lite-preview",
+  "cells": [
+    {
+      "req_id": "REQ-01",
+      "fault_summary": "Disable FORCE_COLOR and CLICOLOR_FORCE precedence check.",
+      "target_tests_total": 2,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.8333,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_terminal_standards.py::test_req_01_02_03_resolve_color_default_precedence"
+      ],
+      "duration_sec": 2.176
+    },
+    {
+      "req_id": "REQ-02",
+      "fault_summary": "Disable NO_COLOR precedence check.",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 1,
+      "p2p_failed": 0,
+      "reward": 0.6667,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_terminal_standards.py::test_req_01_02_03_resolve_color_default_precedence",
+        "tests/test_feature_click_terminal_standards.py::test_req_01_08_resolve_color_context_fallback"
+      ],
+      "duration_sec": 2.165
+    },
+    {
+      "req_id": "REQ-03",
+      "fault_summary": "Disable CLICOLOR == '0' precedence check.",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.8333,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_terminal_standards.py::test_req_01_02_03_resolve_color_default_precedence"
+      ],
+      "duration_sec": 2.134
+    },
+    {
+      "req_id": "REQ-04",
+      "fault_summary": "Remove show_throughput attribute initialization in ProgressBar.",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 1,
+      "p2p_failed": 0,
+      "reward": 0.6667,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_terminal_standards.py::test_req_04_05_06_progressbar_throughput_and_zero_safety",
+        "tests/test_feature_click_terminal_standards.py::test_req_08_backward_compatibility"
+      ],
+      "duration_sec": 2.156
+    },
+    {
+      "req_id": "REQ-05",
+      "fault_summary": "Disable appending throughput speed to progress line.",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.8333,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_terminal_standards.py::test_req_04_05_06_progressbar_throughput_and_zero_safety"
+      ],
+      "duration_sec": 2.271
+    },
+    {
+      "req_id": "REQ-06",
+      "fault_summary": "Remove ZeroDivisionError protection in ProgressBar.speed.",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.8333,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_terminal_standards.py::test_req_04_05_06_progressbar_throughput_and_zero_safety"
+      ],
+      "duration_sec": 2.391
+    },
+    {
+      "req_id": "REQ-07",
+      "fault_summary": "Disable max_retries abort logic in prompt.",
+      "target_tests_total": 2,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.8333,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_terminal_standards.py::test_req_07_prompt_max_retries_validation_errors"
+      ],
+      "duration_sec": 2.22
+    },
+    {
+      "req_id": "REQ-08",
+      "fault_summary": "Break backward compatibility by defaulting to True instead of None when no context is present.",
+      "target_tests_total": 2,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 1,
+      "p2p_failed": 0,
+      "reward": 0.6667,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_terminal_standards.py::test_req_01_02_03_resolve_color_default_precedence",
+        "tests/test_feature_click_terminal_standards.py::test_req_01_08_resolve_color_context_fallback"
+      ],
+      "duration_sec": 2.184
+    }
+  ],
+  "req_count": 8,
+  "enforced_count": 8,
+  "isolated_count": 8,
+  "enforcement_rate": 1.0,
+  "passed": true
+}

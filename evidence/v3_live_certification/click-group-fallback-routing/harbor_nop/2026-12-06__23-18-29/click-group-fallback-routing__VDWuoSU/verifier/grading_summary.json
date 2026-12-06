@@ -1,0 +1,29 @@
+{
+  "tampered": false,
+  "timed_out": false,
+  "canary_verified": true,
+  "canary_nodeid": "tests/test_v_362b2a98.py::test_tf_092fc53d334bdac9_check",
+  "p2p_expected_count": 2410,
+  "f2p_expected_count": 11,
+  "p2p_rc": 1,
+  "f2p_rc": 1,
+  "canary_rc": 1,
+  "p2p_passed": 2410,
+  "p2p_failed_nodeids": [],
+  "f2p_passed": 0,
+  "f2p_failed_nodeids": [
+    "tests/test_feature_click_group_fallback_routing.py::test_format_commands_help",
+    "tests/test_feature_click_group_fallback_routing.py::test_group_init_params",
+    "tests/test_feature_click_group_fallback_routing.py::test_property_fallback_routing_and_precedence_invariants",
+    "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_alias",
+    "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_args_passed_to_fallback",
+    "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_fallback",
+    "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_missing_default_raises",
+    "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_priority",
+    "tests/test_feature_click_group_fallback_routing.py::test_shell_complete_aliases",
+    "tests/test_feature_click_group_fallback_routing.py::test_shell_complete_no_fallback_suggestion",
+    "tests/test_feature_click_group_fallback_routing.py::test_to_info_dict_invariant"
+  ],
+  "reason": "no_feature_tests_passed",
+  "reward": 0.0
+}

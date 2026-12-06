@@ -1,0 +1,118 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..61f8c42 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..fa0189c 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -9,6 +9,7 @@ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -62,6 +63,12 @@ class ParamTypeInfoDict(t.TypedDict):
+     name: str
+ 
+ 
++class DurationInfoDict(ParamTypeInfoDict, total=False):
++    min: timedelta
++    max: timedelta
++    units: list[str]
++
++
+ class ParamType(t.Generic[_ValueT_co, _InputT_contra], abc.ABC):
+     """Represents the type of a parameter. Validates and converts values
+     from the command line or Python into the correct type.
+@@ -519,6 +526,70 @@ class DateTimeInfoDict(ParamTypeInfoDict):
+     formats: cabc.Sequence[str]
+ 
+ 
++def _tf_parse_duration(value: t.Any, units: list[str] | None) -> timedelta:
++    import re
++    if isinstance(value, timedelta):
++        return value
++    if not isinstance(value, str):
++        raise ValueError(f"Invalid duration format: {value!r}")
++    val_str = value.strip()
++    if not val_str:
++        raise ValueError(f"Invalid duration format: {value!r}")
++    iso_match = re.fullmatch(r"PT(?:(\d+(?:\.\d+)?)H)?(?:(\d+(?:\.\d+)?)M)?(?:(\d+(?:\.\d+)?)S)?", val_str)
++    if iso_match:
++        h, m, s = iso_match.groups()
++        return timedelta(hours=float(h or 0), minutes=float(m or 0), seconds=float(s or 0))
++    if re.fullmatch(r"(?:(\d+(?:\.\d+)?)([smhdw]))+", val_str):
++        pairs = re.findall(r"(\d+(?:\.\d+)?)([smhdw])", val_str)
++        total = timedelta()
++        for v_str, unit in pairs:
++            if units is not None and unit not in units:
++                raise ValueError(f"Unit '{unit}' is not allowed.")
++            val = float(v_str)
++            if unit == 's': total += timedelta(seconds=val)
++            elif unit == 'm': total += timedelta(minutes=val)
++            elif unit == 'h': total += timedelta(hours=val)
++            elif unit == 'd': total += timedelta(days=val)
++            elif unit == 'w': total += timedelta(weeks=val)
++        return total
++    raise ValueError(f"Invalid duration format: {value!r}")
++
++def _tf_validate_duration(td: timedelta, min: timedelta | None, max: timedelta | None) -> None:
++    if min is not None and td < min:
++        raise ValueError(f"Duration {td} is less than minimum {min} (not in range, min: {min}).")
++    if max is not None and td > max:
++        raise ValueError(f"Duration {td} is greater than maximum {max} (not in range, max: {max}).")
++
++class Duration(ParamType[timedelta]):
++    name = "duration"
++    def __init__(self, min: str | timedelta | None = None, max: str | timedelta | None = None, units: list[str] | None = None) -> None:
++        self.units = units
++        self.min = _tf_parse_duration(min, units) if isinstance(min, str) else min
++        self.max = _tf_parse_duration(max, units) if isinstance(max, str) else max
++
++    def to_info_dict(self) -> DurationInfoDict:
++        info = t.cast("DurationInfoDict", super().to_info_dict())
++        if self.min is not None: info["min"] = self.min
++        if self.max is not None: info["max"] = self.max
++        if self.units is not None: info["units"] = self.units
++        return info
++    def convert(self, value: t.Any, param: Parameter | None, ctx: Context | None) -> timedelta:
++        if isinstance(value, timedelta):
++            td = value
++        else:
++            try:
++                td = _tf_parse_duration(value, self.units)
++            except (ValueError, TypeError) as e:
++                self.fail(str(e), param, ctx)
++        try:
++            _tf_validate_duration(td, self.min, self.max)
++            return td
++        except ValueError as e:
++            self.fail(str(e), param, ctx)
++    def shell_complete(self, ctx: Context, param: Parameter, incomplete: str) -> list[CompletionItem]:
++        from .shell_completion import CompletionItem
++        return [CompletionItem(c) for c in ["10s", "1m", "1h", "1d"] if c.startswith(incomplete)]
++
+ class DateTime(ParamType[datetime]):
+     """The DateTime type converts date strings into `datetime` objects.
+ 
+@@ -1378,6 +1449,9 @@ def convert_type(
+     if guessed is float:
+         return FLOAT
+ 
++    if guessed is timedelta:
++        return Duration()
++
+     if guessed is bool:
+         return BOOL
+ 

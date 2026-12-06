@@ -1,0 +1,30 @@
+[
+  {
+    "stage": "certification_quarantine",
+    "domain_id": "D5",
+    "task_slug": "click-declarative-option-panels",
+    "reasons": [
+      "ast_mutation_testing"
+    ],
+    "repair_attempts": 5
+  },
+  {
+    "stage": "certification_quarantine",
+    "domain_id": "D7",
+    "task_slug": "click-terminal-standards",
+    "reasons": [
+      "traceability_and_spec_sufficiency",
+      "local_oracle_solution"
+    ],
+    "repair_attempts": 12
+  },
+  {
+    "stage": "certification_quarantine",
+    "domain_id": "D8",
+    "task_slug": "click-scripted-stdin-sessions",
+    "reasons": [
+      "ast_mutation_testing"
+    ],
+    "repair_attempts": 14
+  }
+]

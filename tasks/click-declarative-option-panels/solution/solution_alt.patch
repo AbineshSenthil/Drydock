@@ -1,0 +1,188 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..3301b41 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -103,6 +103,45 @@ def _echo_aborted() -> None:
+     """Write the final abort message to standard error."""
+     echo(_("Aborted!"), file=sys.stderr)
+ 
++def _tf_format_options_with_panels(cmd: Command, ctx: Context, formatter: HelpFormatter) -> None:
++    panels = {p.name: p for p in cmd.panels.values()}
++    grouped: dict[str | None, list[tuple[str, str]]] = {}
++    for param in cmd.get_params(ctx):
++        if isinstance(param, Argument): continue
++        rv = param.get_help_record(ctx)
++        if rv is None: continue
++        p_name = param.panel.name if isinstance(param.panel, OptionPanel) else param.panel
++        if p_name and p_name not in panels: raise ValueError(f"Panel {p_name!r} not registered.")
++        grouped.setdefault(p_name, []).append(rv)
++    for p_name, opts in grouped.items():
++        if p_name:
++            panel = panels[p_name]
++            with formatter.section(panel.title):
++                if panel.description: formatter.write_text(panel.description)
++                formatter.write_dl(opts)
++        else:
++            with formatter.section(_("Options")):
++                formatter.write_dl(opts)
++
++def _tf_format_commands_with_sections(group: Group, ctx: Context, formatter: HelpFormatter) -> None:
++    sections = {s.name: s for s in group.sections.values()}
++    grouped: dict[str | None, list[tuple[str, str]]] = {}
++    for name in group.list_commands(ctx):
++        cmd = group.get_command(ctx, name)
++        if cmd is None or cmd.hidden: continue
++        s_name = group._command_sections.get(name)
++        if s_name and s_name not in sections: raise ValueError(f"Section {s_name!r} not registered.")
++        grouped.setdefault(s_name, []).append((name, cmd.get_short_help_str()))
++    for s_name, rows in grouped.items():
++        if s_name:
++            sec = sections[s_name]
++            with formatter.section(sec.title):
++                if sec.description: formatter.write_text(sec.description)
++                formatter.write_dl(rows)
++        else:
++            with formatter.section(_("Commands")):
++                formatter.write_dl(rows)
++
+ 
+ def _format_deprecated_label(deprecated: bool | str) -> str:
+     """Return the parenthesized deprecation label shown in help text."""
+@@ -1037,6 +1076,8 @@ class Command:
+         self,
+         name: str | None,
+         context_settings: cabc.MutableMapping[str, t.Any] | None = None,
++        enable_option_panels: bool = False,
++        panels: t.Sequence[OptionPanel | tuple[str, str]] | None = None,
+         callback: t.Callable[..., t.Any] | None = None,
+         params: list[Parameter] | None = None,
+         help: str | None = None,
+@@ -1076,6 +1117,13 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        self.enable_option_panels = enable_option_panels
++        self.panels: dict[str, OptionPanel] = {}
++        if panels:
++            for p in panels:
++                if isinstance(p, tuple):
++                    p = OptionPanel(p[0], title=p[1])
++                self.panels[p.name] = p
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1295,6 +1343,10 @@ class Command:
+ 
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all the options into the formatter if they exist."""
++        if self.enable_option_panels:
++            _tf_format_options_with_panels(self, ctx, formatter)
++            return
++
+         opts = []
+         for param in self.get_params(ctx):
+             rv = param.get_help_record(ctx)
+@@ -1733,6 +1785,8 @@ class Group(Command):
+         commands: cabc.MutableMapping[str, Command]
+         | cabc.Sequence[Command]
+         | None = None,
++        enable_command_sections: bool = False,
++        sections: t.Sequence[CommandSection | tuple[str, str]] | None = None,
+         invoke_without_command: bool = False,
+         no_args_is_help: bool | None = None,
+         subcommand_metavar: str | None = None,
+@@ -1771,6 +1825,14 @@ class Group(Command):
+ 
+         self.subcommand_metavar = subcommand_metavar
+         self.chain = chain
++        self.enable_command_sections = enable_command_sections
++        self.sections: dict[str, CommandSection] = {}
++        self._command_sections: dict[str, str] = {}
++        if sections:
++            for s in sections:
++                if isinstance(s, tuple):
++                    s = CommandSection(s[0], title=s[1])
++                self.sections[s.name] = s
+         # The result callback that is stored. This can be set or
+         # overridden with the :func:`result_callback` decorator.
+         self._result_callback = result_callback
+@@ -1800,7 +1862,7 @@ class Group(Command):
+         info_dict.update(commands=commands, chain=self.chain)
+         return info_dict
+ 
+-    def add_command(self, cmd: Command, name: str | None = None) -> None:
++    def add_command(self, cmd: Command, name: str | None = None, section: str | CommandSection | None = None) -> None:
+         """Registers another :class:`Command` with this group.  If the name
+         is not provided, the name of the command is used.
+         """
+@@ -1809,6 +1871,11 @@ class Group(Command):
+             raise TypeError("Command has no name.")
+         _check_nested_chain(self, name, cmd, register=True)
+         self.commands[name] = cmd
++        if section:
++            s_name = section.name if isinstance(section, CommandSection) else section
++            if s_name not in self.sections:
++                raise ValueError(f"Section {s_name!r} not registered.")
++            self._command_sections[name] = s_name
+ 
+     @t.overload
+     def command(self, __func: t.Callable[..., t.Any]) -> Command: ...
+@@ -1849,9 +1916,11 @@ class Group(Command):
+         if self.command_class and kwargs.get("cls") is None:
+             kwargs["cls"] = self.command_class
+ 
++        section = kwargs.pop("section", None)
++
+         def decorator(f: t.Callable[..., t.Any]) -> Command:
+             cmd: Command = command(*args, **kwargs)(f)
+-            self.add_command(cmd)
++            self.add_command(cmd, section=section)
+             return cmd
+ 
+         if func is not None:
+@@ -1979,6 +2048,10 @@ class Group(Command):
+         """Extra format methods for multi methods that adds all the commands
+         after the options.
+         """
++        if self.enable_command_sections:
++            _tf_format_commands_with_sections(self, ctx, formatter)
++            return
++
+         commands = []
+         for subcommand in self.list_commands(ctx):
+             cmd = self.get_command(ctx, subcommand)
+@@ -2206,6 +2279,18 @@ def _check_iter(value: cabc.Iterable[V]) -> cabc.Iterator[V]:
+     return iter(value)
+ 
+ 
++class OptionPanel:
++    def __init__(self, name: str, title: str | None = None, description: str | None = None) -> None:
++        self.name = name
++        self.title = title or name.title()
++        self.description = description
++
++class CommandSection:
++    def __init__(self, name: str, title: str | None = None, description: str | None = None) -> None:
++        self.name = name
++        self.title = title or name.title()
++        self.description = description
++
+ class Parameter(ABC):
+     r"""A parameter to a command comes in two versions: they are either
+     :class:`Option`\s or :class:`Argument`\s.  Other subclasses are currently
+@@ -2328,6 +2413,7 @@ class Parameter(ABC):
+     def __init__(
+         self,
+         param_decls: cabc.Sequence[str] | None = None,
++        panel: str | OptionPanel | None = None,
+         type: types.ParamType[t.Any] | t.Any | None = None,
+         required: bool = False,
+         # XXX The default historically embed two concepts:
+@@ -2382,6 +2468,7 @@ class Parameter(ABC):
+         self.envvar = envvar
+         self._custom_shell_complete = shell_complete
+         self.deprecated = deprecated
++        self.panel = panel
+ 
+         if help:
+             help = inspect.cleandoc(help)

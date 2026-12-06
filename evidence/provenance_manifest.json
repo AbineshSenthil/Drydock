@@ -1,0 +1,778 @@
+{
+  "schema_version": "3.0",
+  "generated_at_utc": "2026-12-06T18:47:50.273626+00:00",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "portfolio_merkle_root": "56ce1626299874478698f0c5f599489372a82fc51d2688a04fa27214a4e78e30",
+  "task_count": 8,
+  "tasks": [
+    {
+      "task_slug": "click-declarative-constraints",
+      "task_content_sha256": "7df26895f0f1e4070b11284a83f71e4288688b2d0e1d372b39735b7a27f60060",
+      "file_count": 14,
+      "file_hashes": {
+        "environment/Dockerfile": "ca6edd952aaeded1f4e16f1092e2ed69615d24c2f6c0d691ef131cc260d8cc0e",
+        "instruction.md": "4931bcadeb7b72bd78b179e973e01a51f81c904fc85cf182da57a60852c9a766",
+        "solution/solution.patch": "56500aef7fca0a560400511d1dda34cb6b9c7468354169b5a6a4a6d1f8a36ab6",
+        "solution/solution_alt.patch": "c3be5e13d57402c8e7b748124d86cbb5f2af602adf550043c6bb72255ae0f87d",
+        "solution/solve.sh": "bdef7d552fa76f2b2ef08d74df4e198c85ad87f387002a38e717ee97390b7154",
+        "task.toml": "bdbcc7808f927069a2f4ac908519930270d0d27bc4190b54392f8a5b6f410c23",
+        "tests/_taskforge_nodeid_collector.py": "91bcda529566e7604c7d2346524ad940ca2b247c7415ccb92663dac185b10665",
+        "tests/_taskforge_supervisor.py": "694dc5a5f718e339dd5149a62fd48bab62b0a4df27890ce5e7465af49880ea0a",
+        "tests/Dockerfile": "d2afeb27b6be37d66ca0bb7eefdecd9a45689027bf4f606cb1fa1119e5022f23",
+        "tests/fail_to_pass.json": "a4994750d005c8e7697bef6e56a803b713cf44b59849ce7e95c0acd8f7a1e180",
+        "tests/grade.py": "2e34d05a55d751eb51c3ff6145504db1c3d54520f2c61a8d38c59361c3553a58",
+        "tests/pass_to_pass.json": "391497644d8f6fd1bcd6559beab006290e4200680bd2297ee069fe5ad3e225de",
+        "tests/test.sh": "d7a2d6b5a32dac18fe78386c776dbd66f94588a1dd135b965bdc8ee2e4b0f874",
+        "tests/test_feature_click_declarative_constraints.py": "faf047aba29c0b296c07d3778a67e4ca022b4cd067fe96bf2ffb6f975529b17b"
+      },
+      "latest_task_mtime_utc": "2026-12-06T17:20:37.011322+00:00",
+      "certified_at_utc": "2026-12-06T18:47:50.273626+00:00",
+      "receipts": [
+        {
+          "receipt_type": "harbor_nop",
+          "rel_path": "v3_live_certification/click-declarative-constraints/harbor_nop/2026-12-06__23-16-15/click-declarative-constraints__BvK32Sq/verifier/grading_summary.json",
+          "sha256": "6b305aa522b6b483646a5d3c3a522afdc60257b4ba4391b360675a01c6164997",
+          "generated_at_utc": "2026-12-06T17:46:45+00:00",
+          "reward": 0.0,
+          "canary_verified": true,
+          "passed": true
+        },
+        {
+          "receipt_type": "harbor_oracle_s1",
+          "rel_path": "v3_live_certification/click-declarative-constraints/harbor_oracle_s1/2026-12-06__23-16-59/click-declarative-constraints__XQerZi7/verifier/grading_summary.json",
+          "sha256": "ffd118c1c767e4f0e923f26c79af2878dfdf25f6c1d620438e18a4b4784a5191",
+          "generated_at_utc": "2026-12-06T17:47:26+00:00",
+          "reward": 1.0,
+          "canary_verified": true,
+          "passed": true
+        },
+        {
+          "receipt_type": "harbor_oracle_s2",
+          "rel_path": "v3_live_certification/click-declarative-constraints/harbor_oracle_s2/2026-12-06__23-17-39/click-declarative-constraints__2AbCZQr/verifier/grading_summary.json",
+          "sha256": "c542d40e8005be28fd4672b508cf9cc28478862c8ef5d86f8f3e71cb27523d5f",
+          "generated_at_utc": "2026-12-06T17:48:05+00:00",
+          "reward": 1.0,
+          "canary_verified": true,
+          "passed": true
+        },
+        {
+          "receipt_type": "wrong_twins",
+          "rel_path": "wrong_twins/click-declarative-constraints_wrong_twins.json",
+          "sha256": "5d56b9086a4c5d4df0ea2e24708c38a5882f43a7a18a900b6a7a7580edbf5fd3",
+          "generated_at_utc": "2026-12-06T11:23:22.945010+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        },
+        {
+          "receipt_type": "benchguard",
+          "rel_path": "benchguard/click-declarative-constraints_benchguard.json",
+          "sha256": "d3fbcaa9cce0fab018e8fb57edcd4adfe66c26e8b457b0591adc068aa0e7df91",
+          "generated_at_utc": "2026-12-06T17:21:03.624897+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        },
+        {
+          "receipt_type": "sabotage",
+          "rel_path": "sabotage/click-declarative-constraints_sabotage.json",
+          "sha256": "6b26728fe7aee1c4c07ae9b7c34bb7065bf56ae3917c03d3f6de02ef1a3605cd",
+          "generated_at_utc": "2026-12-06T17:54:17.750892+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        },
+        {
+          "receipt_type": "dual_oracle",
+          "rel_path": "dual_oracle/click-declarative-constraints_dual_oracle.json",
+          "sha256": "f2e8a59080a962b2c7d145bbee8fcdd7f540dcdced2e537b14bb936e49bda429",
+          "generated_at_utc": "2026-12-06T17:54:05.241260+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "task_slug": "click-declarative-option-panels",
+      "task_content_sha256": "d9dc869c35834af7dec71c30489137df7c5a0234792ff1ebffe46c87601f5ba0",
+      "file_count": 14,
+      "file_hashes": {
+        "environment/Dockerfile": "ca6edd952aaeded1f4e16f1092e2ed69615d24c2f6c0d691ef131cc260d8cc0e",
+        "instruction.md": "ec0c12146e743cebc301add48fc33a3715bb8c58b86bb2094573011d15c8f632",
+        "solution/solution.patch": "5eb58921f005ebddc0d4826573b93b72203ec505239645e79044528ddec35ae8",
+        "solution/solution_alt.patch": "3ca7f8c3628d0cd4d3832d0beb6b85705db6733b44d20f249675d8d476771480",
+        "solution/solve.sh": "bdef7d552fa76f2b2ef08d74df4e198c85ad87f387002a38e717ee97390b7154",
+        "task.toml": "b2288c6d405095df454885bd8a0ed940c5c9a41ef47883c63338fe4ae320967e",
+        "tests/_taskforge_nodeid_collector.py": "91bcda529566e7604c7d2346524ad940ca2b247c7415ccb92663dac185b10665",
+        "tests/_taskforge_supervisor.py": "694dc5a5f718e339dd5149a62fd48bab62b0a4df27890ce5e7465af49880ea0a",
+        "tests/Dockerfile": "d2afeb27b6be37d66ca0bb7eefdecd9a45689027bf4f606cb1fa1119e5022f23",
+        "tests/fail_to_pass.json": "901010f97cc3fb6a1abafc033ff53b4ba87ac01c873eda6a9fc412da12126043",
+        "tests/grade.py": "2e34d05a55d751eb51c3ff6145504db1c3d54520f2c61a8d38c59361c3553a58",
+        "tests/pass_to_pass.json": "391497644d8f6fd1bcd6559beab006290e4200680bd2297ee069fe5ad3e225de",
+        "tests/test.sh": "0e189ba4890b5c9c19edf5e14d10aed2a779e30fc9514746cd679d8777957a04",
+        "tests/test_feature_click_declarative_option_panels.py": "b28aeaf527646090522086ce2ce37a801f8f0c9ec20cc07fe9bb22b107b8acaf"
+      },
+      "latest_task_mtime_utc": "2026-12-06T16:54:52.236089+00:00",
+      "certified_at_utc": "2026-12-06T18:47:50.273626+00:00",
+      "receipts": [
+        {
+          "receipt_type": "harbor_nop",
+          "rel_path": "v3_live_certification/click-declarative-option-panels/harbor_nop/2026-12-06__23-16-15/click-declarative-option-panels__4tRNorZ/verifier/grading_summary.json",
+          "sha256": "d3498fa878d51e65aad033f8a670997bc2a8918a8b71c500c1883f490bef40d3",
+          "generated_at_utc": "2026-12-06T17:46:45+00:00",
+          "reward": 0.0,
+          "canary_verified": true,
+          "passed": true
+        },
+        {
+          "receipt_type": "harbor_oracle_s1",
+          "rel_path": "v3_live_certification/click-declarative-option-panels/harbor_oracle_s1/2026-12-06__23-16-59/click-declarative-option-panels__uUZNEP8/verifier/grading_summary.json",
+          "sha256": "cdb978eedaeb6be2b67cb2de507454c45c546a365d2965855e7e5318abe32337",
+          "generated_at_utc": "2026-12-06T17:47:26+00:00",
+          "reward": 1.0,
+          "canary_verified": true,
+          "passed": true
+        },
+        {
+          "receipt_type": "harbor_oracle_s2",
+          "rel_path": "v3_live_certification/click-declarative-option-panels/harbor_oracle_s2/2026-12-06__23-17-39/click-declarative-option-panels__rJF9rE3/verifier/grading_summary.json",
+          "sha256": "3b3788b610a56ddf2a7c695aaf280ebef6bb5d6eacf5b62ee6d5110d88c382d2",
+          "generated_at_utc": "2026-12-06T17:48:05+00:00",
+          "reward": 1.0,
+          "canary_verified": true,
+          "passed": true
+        },
+        {
+          "receipt_type": "wrong_twins",
+          "rel_path": "wrong_twins/click-declarative-option-panels_wrong_twins.json",
+          "sha256": "77ed47747844e1cdea5eabdfd0e128a8260d68c359a04709a3def7daec1b8f6c",
+          "generated_at_utc": "2026-12-06T11:24:14.210314+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        },
+        {
+          "receipt_type": "benchguard",
+          "rel_path": "benchguard/click-declarative-option-panels_benchguard.json",
+          "sha256": "8ec6c7a460e14160115c494450debfdac51ce199c035ad070afbd67b88dfffde",
+          "generated_at_utc": "2026-12-06T17:21:18.150299+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        },
+        {
+          "receipt_type": "sabotage",
+          "rel_path": "sabotage/click-declarative-option-panels_sabotage.json",
+          "sha256": "3b43f2814169114af29658418787f2988472dac7c6f9f81d2c2e0e755c4a1d4a",
+          "generated_at_utc": "2026-12-06T17:54:44.483615+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        },
+        {
+          "receipt_type": "dual_oracle",
+          "rel_path": "dual_oracle/click-declarative-option-panels_dual_oracle.json",
+          "sha256": "ba699c737a7c2267cc0ae56eab6120d4197803bd5d05d352927670e16329c969",
+          "generated_at_utc": "2026-12-06T17:54:32.108096+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "task_slug": "click-duration-param-type",
+      "task_content_sha256": "b7871fd44ef5bb34ece59bdf1ad48e3b0b56b92f55733b7e8496f66f47e1f488",
+      "file_count": 14,
+      "file_hashes": {
+        "environment/Dockerfile": "ca6edd952aaeded1f4e16f1092e2ed69615d24c2f6c0d691ef131cc260d8cc0e",
+        "instruction.md": "e5d3ef56cea8f15aa23464ae34eba700881987d9d2aa2e0587a1409ccb511570",
+        "solution/solution.patch": "691b32711500076c577c369d9c8e539a73624f7bde19093d3fb312b54c9708aa",
+        "solution/solution_alt.patch": "ce087883e0e6e2ae0a1bdb115ee62402961f08e262dcdef9fff9e1fc26cf26b8",
+        "solution/solve.sh": "bdef7d552fa76f2b2ef08d74df4e198c85ad87f387002a38e717ee97390b7154",
+        "task.toml": "5ffa0700be97f9c986370350291d32940caae9969a861d4682afd47481e8438b",
+        "tests/_taskforge_nodeid_collector.py": "91bcda529566e7604c7d2346524ad940ca2b247c7415ccb92663dac185b10665",
+        "tests/_taskforge_supervisor.py": "694dc5a5f718e339dd5149a62fd48bab62b0a4df27890ce5e7465af49880ea0a",
+        "tests/Dockerfile": "d2afeb27b6be37d66ca0bb7eefdecd9a45689027bf4f606cb1fa1119e5022f23",
+        "tests/fail_to_pass.json": "86e7da13d1cd83932af3677ec567b9f99b86a985b984a224f94d889f1659fd99",
+        "tests/grade.py": "2e34d05a55d751eb51c3ff6145504db1c3d54520f2c61a8d38c59361c3553a58",
+        "tests/pass_to_pass.json": "391497644d8f6fd1bcd6559beab006290e4200680bd2297ee069fe5ad3e225de",
+        "tests/test.sh": "fb64d637fca0dd557f46d6e92617892ef33168d51bdf86ac447b2ad5137640e4",
+        "tests/test_feature_click_duration_param_type.py": "ff3285d3417ef6729326be593712e0eeeab95269f9d56d47a6e9d2343080a483"
+      },
+      "latest_task_mtime_utc": "2026-12-06T16:54:52.238604+00:00",
+      "certified_at_utc": "2026-12-06T18:47:50.273626+00:00",
+      "receipts": [
+        {
+          "receipt_type": "harbor_nop",
+          "rel_path": "v3_live_certification/click-duration-param-type/harbor_nop/2026-12-06__23-16-15/click-duration-param-type__tzeCEmY/verifier/grading_summary.json",
+          "sha256": "af40cb203a91750758a497527436b7ba5244356968a76f910d32f4026f3bbf0c",
+          "generated_at_utc": "2026-12-06T17:46:45+00:00",
+          "reward": 0.0,
+          "canary_verified": true,
+          "passed": true
+        },
+        {
+          "receipt_type": "harbor_oracle_s1",
+          "rel_path": "v3_live_certification/click-duration-param-type/harbor_oracle_s1/2026-12-06__23-16-59/click-duration-param-type__rEepwhL/verifier/grading_summary.json",
+          "sha256": "552dd83d327339bca34cc8da92e7e8a99ec778834a1e6568ffc7efbb84a22571",
+          "generated_at_utc": "2026-12-06T17:47:26+00:00",
+          "reward": 1.0,
+          "canary_verified": true,
+          "passed": true
+        },
+        {
+          "receipt_type": "harbor_oracle_s2",
+          "rel_path": "v3_live_certification/click-duration-param-type/harbor_oracle_s2/2026-12-06__23-17-39/click-duration-param-type__XbHHK3C/verifier/grading_summary.json",
+          "sha256": "564e392e0ea5dd3818dd0c4bc8998fa99a843d4d5d12991955df6de6a038e4d7",
+          "generated_at_utc": "2026-12-06T17:48:05+00:00",
+          "reward": 1.0,
+          "canary_verified": true,
+          "passed": true
+        },
+        {
+          "receipt_type": "wrong_twins",
+          "rel_path": "wrong_twins/click-duration-param-type_wrong_twins.json",
+          "sha256": "58ad06db1d74b7d3c12ff4bd2fea5ba289c7daf8a5b9ed32e658e71229457f72",
+          "generated_at_utc": "2026-12-06T11:10:01.554667+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        },
+        {
+          "receipt_type": "benchguard",
+          "rel_path": "benchguard/click-duration-param-type_benchguard.json",
+          "sha256": "dcd68b8c330ad22ce481788bc9d7fa368ec513a173f4571eef0e6839946a8169",
+          "generated_at_utc": "2026-12-06T17:21:26.769126+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        },
+        {
+          "receipt_type": "sabotage",
+          "rel_path": "sabotage/click-duration-param-type_sabotage.json",
+          "sha256": "7ac99c22fb80648734bef6711d98e045a2c7279c4ff03ed3fbd719ee2a3249b0",
+          "generated_at_utc": "2026-12-06T17:55:17.576519+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        },
+        {
+          "receipt_type": "dual_oracle",
+          "rel_path": "dual_oracle/click-duration-param-type_dual_oracle.json",
+          "sha256": "f31993f17d45a9ff9ed4da27b42eae96d72a05b68a6ddb2feddc8bdd251c568e",
+          "generated_at_utc": "2026-12-06T17:55:05.950042+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "task_slug": "click-group-fallback-routing",
+      "task_content_sha256": "e7de2bac3fecc2ce0f35d3c88cda7fbf8aaf3e074c6ce3be34c23032e7017391",
+      "file_count": 14,
+      "file_hashes": {
+        "environment/Dockerfile": "ca6edd952aaeded1f4e16f1092e2ed69615d24c2f6c0d691ef131cc260d8cc0e",
+        "instruction.md": "3655948f2b0075070cad66238948f05bd788ce7d6413b188efaa9803b468cd0a",
+        "solution/solution.patch": "27a146723f899013b345c05b73cca3be8ae85443f808245cc9b82871f1b31994",
+        "solution/solution_alt.patch": "9d08ffe9817a6c1df7fd92ac98f75a735c54136390d9d2b40fd4644394a513ae",
+        "solution/solve.sh": "bdef7d552fa76f2b2ef08d74df4e198c85ad87f387002a38e717ee97390b7154",
+        "task.toml": "b133df86cde78cda11d79e48887a81094d83b205cb43370df6a8d6157b7c2de4",
+        "tests/_taskforge_nodeid_collector.py": "91bcda529566e7604c7d2346524ad940ca2b247c7415ccb92663dac185b10665",
+        "tests/_taskforge_supervisor.py": "694dc5a5f718e339dd5149a62fd48bab62b0a4df27890ce5e7465af49880ea0a",
+        "tests/Dockerfile": "d2afeb27b6be37d66ca0bb7eefdecd9a45689027bf4f606cb1fa1119e5022f23",
+        "tests/fail_to_pass.json": "10c3b9f7ce7e287caca0f8dd1aa24eca63cb014f55e6f2e090020c6caeee4f6c",
+        "tests/grade.py": "2e34d05a55d751eb51c3ff6145504db1c3d54520f2c61a8d38c59361c3553a58",
+        "tests/pass_to_pass.json": "391497644d8f6fd1bcd6559beab006290e4200680bd2297ee069fe5ad3e225de",
+        "tests/test.sh": "6c6695a4168c32aa2c75a2bd7fec42995f6c424c790ee64a7bf37d324dbb6e0a",
+        "tests/test_feature_click_group_fallback_routing.py": "bfc0ac504db9240216ec2434d6308205ecb32c5d36b844d5bcb62d11c1924861"
+      },
+      "latest_task_mtime_utc": "2026-12-06T16:54:52.240616+00:00",
+      "certified_at_utc": "2026-12-06T18:47:50.273626+00:00",
+      "receipts": [
+        {
+          "receipt_type": "harbor_nop",
+          "rel_path": "v3_live_certification/click-group-fallback-routing/harbor_nop/2026-12-06__23-18-29/click-group-fallback-routing__VDWuoSU/verifier/grading_summary.json",
+          "sha256": "0637a8627f6f8a8179f3d7224b56c5c96ebb8454b38cea8f66d93e7c7e1ed83f",
+          "generated_at_utc": "2026-12-06T17:48:57+00:00",
+          "reward": 0.0,
+          "canary_verified": true,
+          "passed": true
+        },
+        {
+          "receipt_type": "harbor_oracle_s1",
+          "rel_path": "v3_live_certification/click-group-fallback-routing/harbor_oracle_s1/2026-12-06__23-19-10/click-group-fallback-routing__6wWKaMt/verifier/grading_summary.json",
+          "sha256": "21141684405168ddf9b64a20b0ddf4bbb710a036fb996ab5e0261c1fc1fb7946",
+          "generated_at_utc": "2026-12-06T17:49:34+00:00",
+          "reward": 1.0,
+          "canary_verified": true,
+          "passed": true
+        },
+        {
+          "receipt_type": "harbor_oracle_s2",
+          "rel_path": "v3_live_certification/click-group-fallback-routing/harbor_oracle_s2/2026-12-06__23-19-49/click-group-fallback-routing__8hhr34G/verifier/grading_summary.json",
+          "sha256": "a3b16f7fb0af7b430cd94b53a2631d845135174e0f931fc7eecab1958ef9d65f",
+          "generated_at_utc": "2026-12-06T17:50:15+00:00",
+          "reward": 1.0,
+          "canary_verified": true,
+          "passed": true
+        },
+        {
+          "receipt_type": "wrong_twins",
+          "rel_path": "wrong_twins/click-group-fallback-routing_wrong_twins.json",
+          "sha256": "4c025fa32968fa3189c180395b0ffc1dcb4817dbd843ad9beb4f904b3d8e3a2a",
+          "generated_at_utc": "2026-12-06T11:12:18.285330+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        },
+        {
+          "receipt_type": "benchguard",
+          "rel_path": "benchguard/click-group-fallback-routing_benchguard.json",
+          "sha256": "70ac1e52522bcdb2bb61a9d54073290f04c1ce7984557055665be7cca14859b0",
+          "generated_at_utc": "2026-12-06T17:21:35.138907+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        },
+        {
+          "receipt_type": "sabotage",
+          "rel_path": "sabotage/click-group-fallback-routing_sabotage.json",
+          "sha256": "04380efc5c63148c1111d644b9677eca39594f5bc3ae029bcc1df0ef038dc36f",
+          "generated_at_utc": "2026-12-06T17:55:47.622338+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        },
+        {
+          "receipt_type": "dual_oracle",
+          "rel_path": "dual_oracle/click-group-fallback-routing_dual_oracle.json",
+          "sha256": "0e9e72e74d241bf553e674fa83bc36347c9edb2653be3d9b39d07693ba1bccb3",
+          "generated_at_utc": "2026-12-06T17:55:35.152848+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "task_slug": "click-nushell-completion-backend",
+      "task_content_sha256": "9d89f6850aeca5a913d7e824726bf732f9e0d01c026e3947845b362604b81a61",
+      "file_count": 14,
+      "file_hashes": {
+        "environment/Dockerfile": "ca6edd952aaeded1f4e16f1092e2ed69615d24c2f6c0d691ef131cc260d8cc0e",
+        "instruction.md": "7d3d563ba862dd5ba6e264fb98e4fe42dc5cecad011deafeb36a084410c87253",
+        "solution/solution.patch": "852c6321795f67adbd20a8b49a1b1c6390134acd345c1d4be8a9f9df6cfa6b61",
+        "solution/solution_alt.patch": "cccf2cd87f7358dd8809ca90a935bf2e977edff5f747393678cc08eaf7e10820",
+        "solution/solve.sh": "bdef7d552fa76f2b2ef08d74df4e198c85ad87f387002a38e717ee97390b7154",
+        "task.toml": "cc65e3265d5a471781eae1b6e5aec1b6526dd030bd65d3652608c2d56e8aed79",
+        "tests/_taskforge_nodeid_collector.py": "91bcda529566e7604c7d2346524ad940ca2b247c7415ccb92663dac185b10665",
+        "tests/_taskforge_supervisor.py": "694dc5a5f718e339dd5149a62fd48bab62b0a4df27890ce5e7465af49880ea0a",
+        "tests/Dockerfile": "d2afeb27b6be37d66ca0bb7eefdecd9a45689027bf4f606cb1fa1119e5022f23",
+        "tests/fail_to_pass.json": "c0a80191431b3d9734822767cd97626fdc671a3c129b56d3411ba53c1733144a",
+        "tests/grade.py": "2e34d05a55d751eb51c3ff6145504db1c3d54520f2c61a8d38c59361c3553a58",
+        "tests/pass_to_pass.json": "391497644d8f6fd1bcd6559beab006290e4200680bd2297ee069fe5ad3e225de",
+        "tests/test.sh": "f6491e3a1e73534418fcb60ac2d744588580fd01a12f36669ade0a5071bec4df",
+        "tests/test_feature_click_nushell_completion_backend.py": "502f8a0003afbff04b1c94fbcaefcd9f977d4696fbc4d75f76caf62362ba853f"
+      },
+      "latest_task_mtime_utc": "2026-12-06T16:54:52.241615+00:00",
+      "certified_at_utc": "2026-12-06T18:47:50.273626+00:00",
+      "receipts": [
+        {
+          "receipt_type": "harbor_nop",
+          "rel_path": "v3_live_certification/click-nushell-completion-backend/harbor_nop/2026-12-06__23-18-29/click-nushell-completion-backend__SLz48Sn/verifier/grading_summary.json",
+          "sha256": "c388f1d11c8d34770058e48cf5993ad6935124562d504d25fa0927414e896c32",
+          "generated_at_utc": "2026-12-06T17:48:57+00:00",
+          "reward": 0.0,
+          "canary_verified": true,
+          "passed": true
+        },
+        {
+          "receipt_type": "harbor_oracle_s1",
+          "rel_path": "v3_live_certification/click-nushell-completion-backend/harbor_oracle_s1/2026-12-06__23-19-09/click-nushell-completion-backend__nx5Gpwt/verifier/grading_summary.json",
+          "sha256": "a27a765c043e535bba0fb78deefdddf35d0ecb568151db59f59ca764dc0f6114",
+          "generated_at_utc": "2026-12-06T17:49:34+00:00",
+          "reward": 1.0,
+          "canary_verified": true,
+          "passed": true
+        },
+        {
+          "receipt_type": "harbor_oracle_s2",
+          "rel_path": "v3_live_certification/click-nushell-completion-backend/harbor_oracle_s2/2026-12-06__23-19-49/click-nushell-completion-backend__b8pTeDe/verifier/grading_summary.json",
+          "sha256": "82282f0c78003b751b2889295f246873eef79f34a0b0130bcd3aff066c3418fd",
+          "generated_at_utc": "2026-12-06T17:50:15+00:00",
+          "reward": 1.0,
+          "canary_verified": true,
+          "passed": true
+        },
+        {
+          "receipt_type": "wrong_twins",
+          "rel_path": "wrong_twins/click-nushell-completion-backend_wrong_twins.json",
+          "sha256": "13cfd2f7005421ce1af6d04448ac21b0cddc889b36af6663c73dfe92c8b85676",
+          "generated_at_utc": "2026-12-06T16:37:39.038955+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        },
+        {
+          "receipt_type": "benchguard",
+          "rel_path": "benchguard/click-nushell-completion-backend_benchguard.json",
+          "sha256": "a53e043ea44d3ac36d57f421548a62b7d0d3405836d2929477d96d1dd3a3b6f1",
+          "generated_at_utc": "2026-12-06T17:21:43.743912+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        },
+        {
+          "receipt_type": "sabotage",
+          "rel_path": "sabotage/click-nushell-completion-backend_sabotage.json",
+          "sha256": "82914b3ea4317d415b0df3e5024f969bb022c863d8edfea2233adc1b3f294c8e",
+          "generated_at_utc": "2026-12-06T17:56:09.111898+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        },
+        {
+          "receipt_type": "dual_oracle",
+          "rel_path": "dual_oracle/click-nushell-completion-backend_dual_oracle.json",
+          "sha256": "bb14ce1200f47d00fec32ad116f5fb187c2178f5fe38bf90c68e8f1e1a76328d",
+          "generated_at_utc": "2026-12-06T17:55:57.890778+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "task_slug": "click-response-file-expansion",
+      "task_content_sha256": "0dc8c33287f007fa1a06b6f4aa87ae3a419b329b24230a3e2997b3d6f74799ca",
+      "file_count": 14,
+      "file_hashes": {
+        "environment/Dockerfile": "ca6edd952aaeded1f4e16f1092e2ed69615d24c2f6c0d691ef131cc260d8cc0e",
+        "instruction.md": "a60fc4b0e07ddaf4531a3bbb66a39775be05141bcb62392b8b4768e47c14ad23",
+        "solution/solution.patch": "a3de397aa1b3f852e8997168f3d65f5decc9cb7c88aaf0480ec2f1845b24df00",
+        "solution/solution_alt.patch": "050e463b895628b000105dc99d9675c07edf4bda8d0ed17ebf7bfa621bbf30af",
+        "solution/solve.sh": "bdef7d552fa76f2b2ef08d74df4e198c85ad87f387002a38e717ee97390b7154",
+        "task.toml": "5ce089cc4575dbf40c3ea553bc7562edcd0cd7d26cf9c38fc017c128083c7a32",
+        "tests/_taskforge_nodeid_collector.py": "91bcda529566e7604c7d2346524ad940ca2b247c7415ccb92663dac185b10665",
+        "tests/_taskforge_supervisor.py": "694dc5a5f718e339dd5149a62fd48bab62b0a4df27890ce5e7465af49880ea0a",
+        "tests/Dockerfile": "d2afeb27b6be37d66ca0bb7eefdecd9a45689027bf4f606cb1fa1119e5022f23",
+        "tests/fail_to_pass.json": "d90247f9a3a7d10331528fd76a5db6f057a4348841b6ec09924869290008e977",
+        "tests/grade.py": "2e34d05a55d751eb51c3ff6145504db1c3d54520f2c61a8d38c59361c3553a58",
+        "tests/pass_to_pass.json": "391497644d8f6fd1bcd6559beab006290e4200680bd2297ee069fe5ad3e225de",
+        "tests/test.sh": "b76dc7b8d8eb06763ac09c602c4ba9e161f9c8cd9597b37f21e78a2bdee4e7af",
+        "tests/test_feature_click_response_file_expansion.py": "b67340111f4e30fa337f2271e9fec6d038bd4ff896af54a176bc777b4a91ad83"
+      },
+      "latest_task_mtime_utc": "2026-12-06T16:54:52.243339+00:00",
+      "certified_at_utc": "2026-12-06T18:47:50.273626+00:00",
+      "receipts": [
+        {
+          "receipt_type": "harbor_nop",
+          "rel_path": "v3_live_certification/click-response-file-expansion/harbor_nop/2026-12-06__23-18-49/click-response-file-expansion__4YkL59h/verifier/grading_summary.json",
+          "sha256": "a23e5ac74194b8810706bceb8874c0fc953310ab6b9177fe45d617f7ebf3ebd7",
+          "generated_at_utc": "2026-12-06T17:49:14+00:00",
+          "reward": 0.0,
+          "canary_verified": true,
+          "passed": true
+        },
+        {
+          "receipt_type": "harbor_oracle_s1",
+          "rel_path": "v3_live_certification/click-response-file-expansion/harbor_oracle_s1/2026-12-06__23-19-29/click-response-file-expansion__w3p3vSr/verifier/grading_summary.json",
+          "sha256": "9f007e3f5fc689a789885a25fb9733b55d35b3ea990fb6e00963458ba2daa479",
+          "generated_at_utc": "2026-12-06T17:49:56+00:00",
+          "reward": 1.0,
+          "canary_verified": true,
+          "passed": true
+        },
+        {
+          "receipt_type": "harbor_oracle_s2",
+          "rel_path": "v3_live_certification/click-response-file-expansion/harbor_oracle_s2/2026-12-06__23-20-10/click-response-file-expansion__yEouXJU/verifier/grading_summary.json",
+          "sha256": "027e0c1f2e4ba2939aac38f5d708b653b89b5b77a31c6159dc28d202d5d0f7df",
+          "generated_at_utc": "2026-12-06T17:50:35+00:00",
+          "reward": 1.0,
+          "canary_verified": true,
+          "passed": true
+        },
+        {
+          "receipt_type": "wrong_twins",
+          "rel_path": "wrong_twins/click-response-file-expansion_wrong_twins.json",
+          "sha256": "19465f9bc468d93ba8d8a75bd8ec19d8a826b8b7ffbb737996cf25a137268945",
+          "generated_at_utc": "2026-12-06T11:14:54.523657+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        },
+        {
+          "receipt_type": "benchguard",
+          "rel_path": "benchguard/click-response-file-expansion_benchguard.json",
+          "sha256": "c0be8b8e207a61c8b343899cf4eb856e5e7d3ebdd03c7a962c9496b80a27115d",
+          "generated_at_utc": "2026-12-06T17:21:53.647666+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        },
+        {
+          "receipt_type": "sabotage",
+          "rel_path": "sabotage/click-response-file-expansion_sabotage.json",
+          "sha256": "9ef40884d41319e68c36afea17e59c3e2a8d064c114af2d349099ecdb5fdcf8c",
+          "generated_at_utc": "2026-12-06T17:56:25.610543+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        },
+        {
+          "receipt_type": "dual_oracle",
+          "rel_path": "dual_oracle/click-response-file-expansion_dual_oracle.json",
+          "sha256": "6a3b0551d7ba06f7633b5edc848690c3803eaf2d709efbaadcce341988cc819e",
+          "generated_at_utc": "2026-12-06T17:56:14.046206+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "task_slug": "click-scripted-stdin-sessions",
+      "task_content_sha256": "287e3dd1e591a3cd978cd6611de12cce11af76c2c1c0f08252f80f34572ce8db",
+      "file_count": 14,
+      "file_hashes": {
+        "environment/Dockerfile": "ca6edd952aaeded1f4e16f1092e2ed69615d24c2f6c0d691ef131cc260d8cc0e",
+        "instruction.md": "32d3df4de92355e0a00910e68d57f4e10d970d5a0f4a9b1eec80a443bdaf9547",
+        "solution/solution.patch": "186cd9c0e11dcaaa762fb9299015e4c9c6ad2fc606d0f20af434aed73de55adc",
+        "solution/solution_alt.patch": "28f9d2782cb9e9933696edd164ad0d93835e687cd907acba4f6a46a9019f8d57",
+        "solution/solve.sh": "bdef7d552fa76f2b2ef08d74df4e198c85ad87f387002a38e717ee97390b7154",
+        "task.toml": "4b697140313bb3a9b3f140b9721ba451d82822cc7af7fc68ed5a6e2e726ecc4f",
+        "tests/_taskforge_nodeid_collector.py": "91bcda529566e7604c7d2346524ad940ca2b247c7415ccb92663dac185b10665",
+        "tests/_taskforge_supervisor.py": "694dc5a5f718e339dd5149a62fd48bab62b0a4df27890ce5e7465af49880ea0a",
+        "tests/Dockerfile": "d2afeb27b6be37d66ca0bb7eefdecd9a45689027bf4f606cb1fa1119e5022f23",
+        "tests/fail_to_pass.json": "c931c8f2833e6c22ffae19f011aaa6c6635d175c428853631f20d618536b0a7b",
+        "tests/grade.py": "2e34d05a55d751eb51c3ff6145504db1c3d54520f2c61a8d38c59361c3553a58",
+        "tests/pass_to_pass.json": "391497644d8f6fd1bcd6559beab006290e4200680bd2297ee069fe5ad3e225de",
+        "tests/test.sh": "aba0e5df6611ea0718d9a26eba2ea15a7a66c3c58ba4d2a793cf2d386d6f6c0d",
+        "tests/test_feature_click_scripted_stdin_sessions.py": "636c52aef663b5d98adacc0ced4bc4bcab2a5dc6d010023d2d9c227c7783b88d"
+      },
+      "latest_task_mtime_utc": "2026-12-06T17:20:38.129120+00:00",
+      "certified_at_utc": "2026-12-06T18:47:50.273626+00:00",
+      "receipts": [
+        {
+          "receipt_type": "harbor_nop",
+          "rel_path": "v3_live_certification/click-scripted-stdin-sessions/harbor_nop/2026-12-06__23-20-38/click-scripted-stdin-sessions__UmxT9pq/verifier/grading_summary.json",
+          "sha256": "8d2bc22c465965228af47c72c0b1033f2d241091d713f1131ab71780eb55baa8",
+          "generated_at_utc": "2026-12-06T17:51:05+00:00",
+          "reward": 0.0,
+          "canary_verified": true,
+          "passed": true
+        },
+        {
+          "receipt_type": "harbor_oracle_s1",
+          "rel_path": "v3_live_certification/click-scripted-stdin-sessions/harbor_oracle_s1/2026-12-06__23-21-19/click-scripted-stdin-sessions__5GZydid/verifier/grading_summary.json",
+          "sha256": "b76952d2ccc7b28d5d9de85746db47bdc167340f8a16318f6671bc8ed1b26a0d",
+          "generated_at_utc": "2026-12-06T17:51:46+00:00",
+          "reward": 1.0,
+          "canary_verified": true,
+          "passed": true
+        },
+        {
+          "receipt_type": "harbor_oracle_s2",
+          "rel_path": "v3_live_certification/click-scripted-stdin-sessions/harbor_oracle_s2/2026-12-06__23-21-58/click-scripted-stdin-sessions__D3roRFG/verifier/grading_summary.json",
+          "sha256": "958b9c7721582680e71133983b6f20cb81dd7130e3e8094f334d750807b22781",
+          "generated_at_utc": "2026-12-06T17:52:23+00:00",
+          "reward": 1.0,
+          "canary_verified": true,
+          "passed": true
+        },
+        {
+          "receipt_type": "wrong_twins",
+          "rel_path": "wrong_twins/click-scripted-stdin-sessions_wrong_twins.json",
+          "sha256": "dfadf677ec128b8836a63ea2b099b1c5c6f284cef771980dc0bbaf52be8e1253",
+          "generated_at_utc": "2026-12-06T11:17:34.408972+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        },
+        {
+          "receipt_type": "benchguard",
+          "rel_path": "benchguard/click-scripted-stdin-sessions_benchguard.json",
+          "sha256": "3221174bacea769d5178236a62e818060ef489b2854f57c05a659d804625a555",
+          "generated_at_utc": "2026-12-06T17:22:00.264014+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        },
+        {
+          "receipt_type": "sabotage",
+          "rel_path": "sabotage/click-scripted-stdin-sessions_sabotage.json",
+          "sha256": "649f0a2a8f114b4dd3d164b2d798313b134683d24eb2de390fcd4cd3173b4526",
+          "generated_at_utc": "2026-12-06T17:56:43.897781+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        },
+        {
+          "receipt_type": "dual_oracle",
+          "rel_path": "dual_oracle/click-scripted-stdin-sessions_dual_oracle.json",
+          "sha256": "f53dc3c5436aaa4dcc477fc621fcbf7adae27418ece1f360d6e3bb5d21e0848f",
+          "generated_at_utc": "2026-12-06T17:56:35.610382+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "task_slug": "click-terminal-standards",
+      "task_content_sha256": "bff659f1fe7e153f3f375a924e3c0aad3ea6d13cc5ccc4ec8c14d8084744128e",
+      "file_count": 14,
+      "file_hashes": {
+        "environment/Dockerfile": "ca6edd952aaeded1f4e16f1092e2ed69615d24c2f6c0d691ef131cc260d8cc0e",
+        "instruction.md": "cb0cb91d5c843a29d79b2d0e66543c2fe1e7664d653995b2340329af42874119",
+        "solution/solution.patch": "29e93728ab94135b0189a17ab3064d4781006696e85224cb3dfd4c8605e90339",
+        "solution/solution_alt.patch": "1dcd521a4adaa8b255fb5dbe871dd3786050fe72123ce41c6997fe2edcd66bcd",
+        "solution/solve.sh": "bdef7d552fa76f2b2ef08d74df4e198c85ad87f387002a38e717ee97390b7154",
+        "task.toml": "c8054c67e4ef290510e10d6464e11422c56a6abcc8801affacacc7c2d43a0881",
+        "tests/_taskforge_nodeid_collector.py": "91bcda529566e7604c7d2346524ad940ca2b247c7415ccb92663dac185b10665",
+        "tests/_taskforge_supervisor.py": "694dc5a5f718e339dd5149a62fd48bab62b0a4df27890ce5e7465af49880ea0a",
+        "tests/Dockerfile": "d2afeb27b6be37d66ca0bb7eefdecd9a45689027bf4f606cb1fa1119e5022f23",
+        "tests/fail_to_pass.json": "b8f1a6e093a2596625b9063dbde5e46d11921f5c8a8d81f7e5662ffd8acb0954",
+        "tests/grade.py": "2e34d05a55d751eb51c3ff6145504db1c3d54520f2c61a8d38c59361c3553a58",
+        "tests/pass_to_pass.json": "391497644d8f6fd1bcd6559beab006290e4200680bd2297ee069fe5ad3e225de",
+        "tests/test.sh": "a29e7c171db4ddf6bcb97ae97180e9614d3a0ccb72bf81a5eed0f576a09fbf5b",
+        "tests/test_feature_click_terminal_standards.py": "37cdde53e0066cdfcaf51b855532943b2bb9c67f21d6df4271d0cd29d2b58bf1"
+      },
+      "latest_task_mtime_utc": "2026-12-06T16:54:52.247860+00:00",
+      "certified_at_utc": "2026-12-06T18:47:50.273626+00:00",
+      "receipts": [
+        {
+          "receipt_type": "harbor_nop",
+          "rel_path": "v3_live_certification/click-terminal-standards/harbor_nop/2026-12-06__23-20-46/click-terminal-standards__fYGuemN/verifier/grading_summary.json",
+          "sha256": "61fe8274e27ee98611bd6fb2d24c652e52b4ef6c8c426718be66ee228112db00",
+          "generated_at_utc": "2026-12-06T17:51:13+00:00",
+          "reward": 0.0,
+          "canary_verified": true,
+          "passed": true
+        },
+        {
+          "receipt_type": "harbor_oracle_s1",
+          "rel_path": "v3_live_certification/click-terminal-standards/harbor_oracle_s1/2026-12-06__23-21-27/click-terminal-standards__rgLsVzy/verifier/grading_summary.json",
+          "sha256": "b3b7a1005b6bf0459ab5c3a72e5e5e1bdbe1edc11b18b2ee0b6ec82f86b3caa5",
+          "generated_at_utc": "2026-12-06T17:51:53+00:00",
+          "reward": 1.0,
+          "canary_verified": true,
+          "passed": true
+        },
+        {
+          "receipt_type": "harbor_oracle_s2",
+          "rel_path": "v3_live_certification/click-terminal-standards/harbor_oracle_s2/2026-12-06__23-22-07/click-terminal-standards__9KTYiHL/verifier/grading_summary.json",
+          "sha256": "3d35e9a30d7ce96307c1a915a23de459be39e2bc9ba90a703394df1dbedc9749",
+          "generated_at_utc": "2026-12-06T17:52:30+00:00",
+          "reward": 1.0,
+          "canary_verified": true,
+          "passed": true
+        },
+        {
+          "receipt_type": "wrong_twins",
+          "rel_path": "wrong_twins/click-terminal-standards_wrong_twins.json",
+          "sha256": "d4963716f34cdf70342330ca03d97b3a846e317515ab7cdaf43c45cfe2567884",
+          "generated_at_utc": "2026-12-06T11:18:13.196963+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        },
+        {
+          "receipt_type": "benchguard",
+          "rel_path": "benchguard/click-terminal-standards_benchguard.json",
+          "sha256": "b1adbf967965c6059133c1a5abc6ddf83762dd5546fe0b61688fd2f0f207db67",
+          "generated_at_utc": "2026-12-06T17:22:08.189929+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        },
+        {
+          "receipt_type": "sabotage",
+          "rel_path": "sabotage/click-terminal-standards_sabotage.json",
+          "sha256": "e4f0e1a17e33977d35f8dedc64f37adf637f2f9b588b13634930a6a695a6c834",
+          "generated_at_utc": "2026-12-06T17:57:04.356411+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        },
+        {
+          "receipt_type": "dual_oracle",
+          "rel_path": "dual_oracle/click-terminal-standards_dual_oracle.json",
+          "sha256": "0b0a8dcc5e827900d8b46c7a6159c53a7001d264931f27ca95081bb973b59b29",
+          "generated_at_utc": "2026-12-06T17:56:56.709374+00:00",
+          "reward": null,
+          "canary_verified": null,
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "global_receipts": [
+    {
+      "receipt_type": "cross_task_matrix",
+      "rel_path": "cross_task_matrix.json",
+      "sha256": "13640913bce2f896cfafe60ac05220a2d60950cbe9a7c77b560b3cf7228eb475",
+      "generated_at_utc": "2026-12-06T17:58:14.973124+00:00",
+      "reward": null,
+      "canary_verified": null,
+      "passed": true
+    },
+    {
+      "receipt_type": "calibration_report",
+      "rel_path": "calibration_report.json",
+      "sha256": "4c6de217f67be19f145a46dae2a4f38f153ac5f73a3b5f804d5e762ef4318ab3",
+      "generated_at_utc": "2026-12-06T18:07:00.366456+00:00",
+      "reward": null,
+      "canary_verified": null,
+      "passed": true
+    },
+    {
+      "receipt_type": "cross_family_audit",
+      "rel_path": "cross_family_audit.json",
+      "sha256": "9bbb8d300f01fcb9612af55824d8d7f84ad297d5660ee625fa3881d5a3bc0887",
+      "generated_at_utc": "2026-12-06T17:22:11.625306+00:00",
+      "reward": null,
+      "canary_verified": null,
+      "passed": true
+    },
+    {
+      "receipt_type": "trajectory_diagnostics",
+      "rel_path": "trajectory_diagnostics.json",
+      "sha256": "664715e066e40b9ce37869c2b723931a3ebca2fc4bb071634df58fdfabdb37be",
+      "generated_at_utc": "2026-12-06T18:07:00.469927+00:00",
+      "reward": null,
+      "canary_verified": null,
+      "passed": true
+    },
+    {
+      "receipt_type": "harbor_audit_controls",
+      "rel_path": "harbor_audit_controls.json",
+      "sha256": "bdf23940f5ce2575fd8f59cc54025c5d03dbfd4e88717974e50b8e2ce3bd4333",
+      "generated_at_utc": "2026-12-06T17:43:35.856468+00:00",
+      "reward": null,
+      "canary_verified": null,
+      "passed": true
+    },
+    {
+      "receipt_type": "repeatability_benchmark",
+      "rel_path": "repeatability_benchmark.json",
+      "sha256": "6f76be022dd093c7b17f632e5a4b8f5583ade9e558328ac322e15f41e62a66f8",
+      "generated_at_utc": "2026-12-06T17:44:00+00:00",
+      "reward": null,
+      "canary_verified": null,
+      "passed": true
+    },
+    {
+      "receipt_type": "portfolio_audit",
+      "rel_path": "portfolio_audit.json",
+      "sha256": "4b75109b0080a54da34a984747c6c32efed51351e2878dc767c0ed05b8943e01",
+      "generated_at_utc": "2026-12-06T18:47:46.038969+00:00",
+      "reward": null,
+      "canary_verified": null,
+      "passed": true
+    }
+  ]
+}

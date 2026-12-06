@@ -1,0 +1,11 @@
+{
+  "bytes_reclaimed": 0,
+  "redundant_trial_dirs_removed": 0,
+  "duplicated_artifact_dirs_removed": 0,
+  "files_path_sanitized": 0,
+  "canonical_report_hashes": {
+    "PORTFOLIO_REPORT.html": "4b4b54a657c7f548cf20eb6411defbb1cbec9ee360f0de96eaa3be60cc177c66",
+    "PORTFOLIO_AUDIT_REPORT.md": "3f7a599bd3fb3567fef310c51aa7216035ef37ebe10a9d0ae107d9797bb5092b",
+    "portfolio_audit.json": "4b75109b0080a54da34a984747c6c32efed51351e2878dc767c0ed05b8943e01"
+  }
+}

@@ -1,0 +1,147 @@
+diff --git a/src/click/_termui_impl.py b/src/click/_termui_impl.py
+index 99ba7f9..6a437ed 100644
+--- a/src/click/_termui_impl.py
++++ b/src/click/_termui_impl.py
+@@ -59,7 +59,9 @@ class ProgressBar(t.Generic[V]):
+         color: bool | None = None,
+         update_min_steps: int = 1,
+         width: int = 30,
++        show_throughput: bool = False,
+     ) -> None:
++        self.show_throughput = show_throughput
+         self.fill_char = fill_char
+         self.empty_char = empty_char
+         self.bar_template = bar_template
+@@ -153,6 +155,17 @@ class ProgressBar(t.Generic[V]):
+         self.file.write(AFTER_BAR)
+         self.file.flush()
+ 
++    @property
++    def speed(self) -> float:
++        elapsed = time.time() - self.start
++        if elapsed <= 0 or self.pos == 0:
++            return 0.0
++        return self.pos / elapsed
++
++    def format_speed(self) -> str:
++        s = self.speed
++        return f"{s:.1f} it/s" if s > 0 else ""
++
+     @property
+     def pct(self) -> float:
+         if self.finished:
+@@ -233,6 +246,8 @@ class ProgressBar(t.Generic[V]):
+             info_bits.append(self.format_pct())
+         if self.show_eta and self.eta_known and not self.finished:
+             info_bits.append(self.format_eta())
++        if self.show_throughput and self.speed > 0:
++            info_bits.append(self.format_speed())
+         if self.item_show_func is not None:
+             item_info = self.item_show_func(self.current_item)
+             if item_info is not None:
+diff --git a/src/click/globals.py b/src/click/globals.py
+index a2f9172..6ffb2a7 100644
+--- a/src/click/globals.py
++++ b/src/click/globals.py
+@@ -1,5 +1,6 @@
+ from __future__ import annotations
+ 
++import os
+ import typing as t
+ from threading import local
+ 
+@@ -51,17 +52,23 @@ def pop_context() -> None:
+     _local.stack.pop()
+ 
+ 
++def _check_env_color() -> bool | None:
++    if (os.environ.get("FORCE_COLOR") not in (None, "", "0")) or \
++       (os.environ.get("CLICOLOR_FORCE") not in (None, "", "0")):
++        return True
++    if "NO_COLOR" in os.environ:
++        return False
++    if os.environ.get("CLICOLOR") == "0":
++        return False
++    return None
++
+ def resolve_color_default(color: bool | None = None) -> bool | None:
+-    """Internal helper to get the default value of the color flag.  If a
+-    value is passed it's returned unchanged, otherwise it's looked up from
+-    the current context.
+-    """
+     if color is not None:
+         return color
+-
++    env_val = _check_env_color()
++    if env_val is not None:
++        return env_val
+     ctx = get_current_context(silent=True)
+-
+-    if ctx is not None:
++    if ctx is not None and ctx.color is not None:
+         return ctx.color
+-
+     return None
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..61943f5 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -176,6 +176,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    max_retries: int | None = None,
+ ) -> V:
+     """Prompts a user for input.  This is a convenience function that can
+     be used to prompt a user for input later.
+@@ -257,20 +258,21 @@ def prompt(
+ 
+         confirmation_prompt = _build_prompt(confirmation_prompt, prompt_suffix)
+ 
++    retries = 0
+     while True:
+         while True:
+             value = prompt_func(prompt)
+             if value:
+                 break
+             elif default is not None:
+-                # Defaults of any type are accepted and round trip through
+-                # value_proc like typed input, so the annotation is only
+-                # accurate for typed input.
+                 value = t.cast("str", default)
+                 break
+         try:
+             result = value_proc(value)
+         except UsageError as e:
++            retries += 1
++            if max_retries is not None and retries >= max_retries:
++                raise Abort()
+             message = _mask_hidden_input(e.message, value) if hide_input else e.message
+             echo(_("Error: {message}").format(message=message), err=err)
+             continue
+@@ -283,6 +285,9 @@ def prompt(
+                 break
+         if value == value2:
+             return result
++        retries += 1
++        if max_retries is not None and retries >= max_retries:
++            raise Abort()
+         echo(_("Error: The two entered values do not match."), err=err)
+ 
+ 
+@@ -457,6 +462,7 @@ def progressbar(
+     file: t.TextIO | None = None,
+     color: bool | None = None,
+     update_min_steps: int = 1,
++    show_throughput: bool = False,
+ ) -> ProgressBar[V]:
+     """This function creates an iterable context manager that can be used
+     to iterate over something while showing a progress bar.  It will
+@@ -596,6 +602,7 @@ def progressbar(
+         width=width,
+         color=color,
+         update_min_steps=update_min_steps,
++        show_throughput=show_throughput,
+     )
+ 
+ 

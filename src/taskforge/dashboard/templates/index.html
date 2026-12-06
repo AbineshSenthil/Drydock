@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Portfolio Overview — TaskForge{% endblock %}
+{% block content %}
+<div class="kpi-grid">
+  <div class="card">
+    <div class="kpi-label">Certified Tasks</div>
+    <div class="kpi-val">{{ certified_count }} / {{ total_tasks }}</div>
+  </div>
+  <div class="card">
+    <div class="kpi-label">Mean Mutation Score</div>
+    <div class="kpi-val" style="color: var(--green);">{{ mean_mutation_pct }}%</div>
+  </div>
+  <div class="card">
+    <div class="kpi-label">Min AST Symbol Distance</div>
+    <div class="kpi-val" style="color: var(--accent);">{{ min_sym_dist }}</div>
+  </div>
+  <div class="card">
+    <div class="kpi-label">Total LLM Cost</div>
+    <div class="kpi-val" style="color: var(--purple);">${{ "%.4f"|format(total_cost_usd) }}</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;">Task Certification Matrix</h2>
+  {% if bundles %}
+  <table>
+    <thead>
+      <tr>
+        <th>Task Slug</th>
+        <th>Domain</th>
+        <th>Mechanism</th>
+        <th>Harbor Lint</th>
+        <th>nop</th>
+        <th>oracle</th>
+        <th>Mutation</th>
+        <th>Traceability</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for b in bundles %}
+      <tr>
+        <td class="mono"><a href="/tasks/{{ b.task_slug }}">{{ b.task_slug }}</a></td>
+        <td><span class="badge badge-info">{{ b.domain_id }}</span></td>
+        <td class="mono">{{ b.mechanism_class }}</td>
+        <td>
+          {% if b.harbor_lint_passed %}<span class="badge badge-pass">PASS</span>
+          {% else %}<span class="badge badge-fail">FAIL</span>{% endif %}
+        </td>
+        <td class="mono">{{ b.harbor_nop_reward }}</td>
+        <td class="mono">{{ b.harbor_oracle_reward }}</td>
+        <td class="mono">{% if b.mutation %}{{ "%.1f"|format(b.mutation.mutation_score * 100) }}%{% else %}N/A{% endif %}</td>
+        <td class="mono">{% if b.traceability %}{{ "%.0f"|format(b.traceability.req_coverage_ratio * 100) }}%{% else %}N/A{% endif %}</td>
+        <td>
+          {% if b.certified %}<span class="badge badge-pass">CERTIFIED</span>
+          {% else %}<span class="badge badge-fail">QUARANTINED</span>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color: var(--muted);">No validation evidence bundles generated yet. Run <code>taskforge generate</code> to populate certified tasks.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;">Pipeline Runs &amp; Live FSM Events</h2>
+  {% if runs %}
+  <table>
+    <thead>
+      <tr>
+        <th>Run ID</th>
+        <th>Profile</th>
+        <th>Base Commit</th>
+        <th>Status</th>
+        <th>Tasks</th>
+        <th>LLM Spend</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in runs %}
+      <tr>
+        <td class="mono">{{ r.run_id }}</td>
+        <td>{{ r.profile }}</td>
+        <td class="mono">{{ r.base_commit[:12] }}</td>
+        <td><span class="badge {% if r.status == 'completed' %}badge-pass{% elif r.status == 'running' %}badge-warn{% else %}badge-fail{% endif %}">{{ r.status|upper }}</span></td>
+        <td>{{ r.tasks|length }} / {{ r.target_count }}</td>
+        <td class="mono">${{ "%.4f"|format(r.cost_ledger.total_usd) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color: var(--muted);">No pipeline runs recorded in SQLite WAL state store yet.</p>
+  {% endif %}
+</div>
+
+{% if events %}
+<div class="card">
+  <h3 style="margin-top:0;">Recent FSM Transitions</h3>
+  <table>
+    <thead>
+      <tr><th>Timestamp (UTC)</th><th>Task</th><th>State</th><th>Message</th></tr>
+    </thead>
+    <tbody>
+      {% for ev in events %}
+      <tr>
+        <td class="mono" style="color: var(--muted);">{{ ev.created_at_utc[:19] }}</td>
+        <td class="mono">{{ ev.task_slug or "portfolio" }}</td>
+        <td><span class="badge badge-info">{{ ev.state }}</span></td>
+        <td>{{ ev.message }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

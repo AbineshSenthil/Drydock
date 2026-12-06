@@ -1,0 +1,14 @@
+[
+  "tests/test_feature_click_duration_param_type.py::test_duration_already_timedelta",
+  "tests/test_feature_click_duration_param_type.py::test_duration_cli_integration",
+  "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict",
+  "tests/test_feature_click_duration_param_type.py::test_duration_fractional_units",
+  "tests/test_feature_click_duration_param_type.py::test_duration_invalid_format",
+  "tests/test_feature_click_duration_param_type.py::test_duration_iso8601_parsing",
+  "tests/test_feature_click_duration_param_type.py::test_duration_range_validation",
+  "tests/test_feature_click_duration_param_type.py::test_duration_shell_completion",
+  "tests/test_feature_click_duration_param_type.py::test_duration_shorthand_parsing",
+  "tests/test_feature_click_duration_param_type.py::test_duration_type_conversion",
+  "tests/test_feature_click_duration_param_type.py::test_duration_unit_restriction",
+  "tests/test_feature_click_duration_param_type.py::test_property_duration_algebraic_additivity_and_commutativity"
+]

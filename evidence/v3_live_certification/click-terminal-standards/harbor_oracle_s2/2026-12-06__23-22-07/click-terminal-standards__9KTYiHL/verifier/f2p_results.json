@@ -1,0 +1,14 @@
+{
+  "collection_errors": [],
+  "exitstatus": 1,
+  "outcomes": {
+    "tests/test_feature_click_terminal_standards.py::test_property_exhaustive_color_precedence_cartesian_truth_table": "passed",
+    "tests/test_feature_click_terminal_standards.py::test_req_01_02_03_resolve_color_default_precedence": "passed",
+    "tests/test_feature_click_terminal_standards.py::test_req_01_08_resolve_color_context_fallback": "passed",
+    "tests/test_feature_click_terminal_standards.py::test_req_04_05_06_progressbar_throughput_and_zero_safety": "passed",
+    "tests/test_feature_click_terminal_standards.py::test_req_07_prompt_max_retries_confirmation_mismatch": "passed",
+    "tests/test_feature_click_terminal_standards.py::test_req_07_prompt_max_retries_validation_errors": "passed",
+    "tests/test_feature_click_terminal_standards.py::test_req_08_backward_compatibility": "passed",
+    "tests/test_v_4844f9d1.py::test_tf_f1d06a8ae3b589ad_check": "failed"
+  }
+}

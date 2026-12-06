@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "tasks\\click-nushell-completion-backend"
+    },
+    "trial_name": "click-nushell-completion-backend__SLz48Sn",
+    "trials_dir": "evidence\\v3_live_certification\\click-nushell-completion-backend\\harbor_nop\\2026-12-06__23-18-29",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "58c7fbef-da07-4bc1-9c6e-cc1da0192b9c"
+}

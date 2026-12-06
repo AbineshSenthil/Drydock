@@ -1,0 +1,25 @@
+{
+  "task_slug": "click-nushell-completion-backend",
+  "solution1_reward": 1.0,
+  "solution2_reward": 1.0,
+  "ast_structural_divergence": 0.619,
+  "solution1_symbols": [
+    "src/click/shell_completion.py::NushellComplete.complete",
+    "src/click/shell_completion.py::NushellComplete.format_completion",
+    "src/click/shell_completion.py::NushellComplete.get_completion_args",
+    "src/click/shell_completion.py::NushellComplete.get_completions",
+    "src/click/shell_completion.py::get_completion_class"
+  ],
+  "solution2_symbols": [
+    "src/click/shell_completion.py::NushellComplete.complete",
+    "src/click/shell_completion.py::NushellComplete.format_completion",
+    "src/click/shell_completion.py::NushellComplete.get_completion_args",
+    "src/click/shell_completion.py::NushellComplete.get_completions",
+    "src/click/shell_completion.py::_collect_nushell_completions",
+    "src/click/shell_completion.py::_parse_nushell_env",
+    "src/click/shell_completion.py::_serialize_nushell_item",
+    "src/click/shell_completion.py::get_completion_class"
+  ],
+  "alt_rationale": "Modular helper decomposition (_serialize_nushell_item + _parse_nushell_env) with zero duplicate classes (remediated after BenchGuard audit).",
+  "passed": true
+}

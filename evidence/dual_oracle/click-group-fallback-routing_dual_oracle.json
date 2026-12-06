@@ -1,0 +1,23 @@
+{
+  "task_slug": "click-group-fallback-routing",
+  "solution1_reward": 1.0,
+  "solution2_reward": 1.0,
+  "ast_structural_divergence": 0.8571,
+  "solution1_symbols": [
+    "src/click/core.py::Group.__init__",
+    "src/click/core.py::Group.format_commands",
+    "src/click/core.py::Group.resolve_command",
+    "src/click/core.py::Group.shell_complete"
+  ],
+  "solution2_symbols": [
+    "src/click/core.py::Group.__init__",
+    "src/click/core.py::Group.format_commands",
+    "src/click/core.py::Group.resolve_command",
+    "src/click/core.py::Group.shell_complete",
+    "src/click/core.py::_tf_format_cmd_name",
+    "src/click/core.py::_tf_get_alias_completions",
+    "src/click/core.py::_tf_resolve_alias"
+  ],
+  "alt_rationale": "Implemented `default_command` and `aliases` in `click.Group` using a modular internal helper strategy. Logic for alias resolution, help formatting, and shell completion is encapsulated in private module-level functions (`_tf_resolve_alias`, `_tf_format_cmd_name`, `_tf_get_alias_completions`) to main",
+  "passed": true
+}

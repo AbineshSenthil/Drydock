@@ -1,0 +1,69 @@
+diff --git a/src/ZodError.ts b/src/ZodError.ts
+index e10e162..89e9ffd 100644
+--- a/src/ZodError.ts
++++ b/src/ZodError.ts
+@@ -98,6 +98,7 @@ export type StringValidation =
+   | "cuid"
+   | "cuid2"
+   | "ulid"
++  | "slug"
+   | "datetime"
+   | "date"
+   | "time"
+diff --git a/src/types.ts b/src/types.ts
+index 334473c..c289ae5 100644
+--- a/src/types.ts
++++ b/src/types.ts
+@@ -597,6 +597,7 @@ export type ZodStringCheck =
+   | { kind: "includes"; value: string; position?: number; message?: string }
+   | { kind: "cuid2"; message?: string }
+   | { kind: "ulid"; message?: string }
++  | { kind: "slug"; message?: string }
+   | { kind: "startsWith"; value: string; message?: string }
+   | { kind: "endsWith"; value: string; message?: string }
+   | { kind: "regex"; regex: RegExp; message?: string }
+@@ -636,6 +637,7 @@ export interface ZodStringDef extends ZodTypeDef {
+ const cuidRegex = /^c[^\s-]{8,}$/i;
+ const cuid2Regex = /^[0-9a-z]+$/;
+ const ulidRegex = /^[0-9A-HJKMNP-TV-Z]{26}$/i;
++const slugRegex = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+ // const uuidRegex =
+ //   /^([a-f0-9]{8}-[a-f0-9]{4}-[1-5][a-f0-9]{3}-[a-f0-9]{4}-[a-f0-9]{12}|00000000-0000-0000-0000-000000000000)$/i;
+ const uuidRegex =
+@@ -916,6 +918,16 @@ export class ZodString extends ZodType<string, ZodStringDef, string> {
+           });
+           status.dirty();
+         }
++      } else if (check.kind === "slug") {
++        if (!slugRegex.test(input.data)) {
++          ctx = this._getOrReturnCtx(input, ctx);
++          addIssueToContext(ctx, {
++            validation: "slug",
++            code: ZodIssueCode.invalid_string,
++            message: check.message,
++          });
++          status.dirty();
++        }
+       } else if (check.kind === "url") {
+         try {
+           new URL(input.data);
+@@ -1127,6 +1139,9 @@ export class ZodString extends ZodType<string, ZodStringDef, string> {
+   ulid(message?: errorUtil.ErrMessage) {
+     return this._addCheck({ kind: "ulid", ...errorUtil.errToObj(message) });
+   }
++  slug(message?: errorUtil.ErrMessage) {
++    return this._addCheck({ kind: "slug", ...errorUtil.errToObj(message) });
++  }
+   base64(message?: errorUtil.ErrMessage) {
+     return this._addCheck({ kind: "base64", ...errorUtil.errToObj(message) });
+   }
+@@ -1339,6 +1354,9 @@ export class ZodString extends ZodType<string, ZodStringDef, string> {
+   get isULID() {
+     return !!this._def.checks.find((ch) => ch.kind === "ulid");
+   }
++  get isSlug() {
++    return !!this._def.checks.find((ch) => ch.kind === "slug");
++  }
+   get isIP() {
+     return !!this._def.checks.find((ch) => ch.kind === "ip");
+   }

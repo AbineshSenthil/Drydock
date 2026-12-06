@@ -1,0 +1,37 @@
+schema_version = "1.4"
+artifacts = ["/app/src"]
+
+[task]
+name = "taskforge/zod-slug-refinement"
+version = "1.0.0"
+description = "Add URL-safe lowercase kebab-case ZodString.slug() refinement and isSlug getter in colinhacks/zod v3.24.2."
+keywords = ["typescript", "zod", "validation", "polyglot-proof"]
+
+[metadata]
+repo = "colinhacks/zod"
+repo_url = "https://github.com/colinhacks/zod.git"
+base_tag = "v3.24.2"
+base_commit = "e30870369d5b8f31ff4d0130d4439fd997deb523"
+domain_id = "Z1"
+mechanism_class = "TYPE_CONVERSION"
+difficulty = "medium"
+license = "MIT"
+generator = "taskforge"
+
+[agent]
+user = "agent"
+network_mode = "public"
+timeout_sec = 600.0
+
+[verifier]
+environment_mode = "separate"
+network_mode = "public"
+timeout_sec = 300.0
+
+[environment]
+build_timeout_sec = 300.0
+network_mode = "public"
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+workdir = "/app"

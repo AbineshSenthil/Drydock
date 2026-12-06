@@ -1,0 +1,96 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..039b965 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -360,6 +360,9 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        enable_response_files: bool = False,
++        response_file_prefix: str = "@",
++        max_response_file_depth: int = 5,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -516,6 +519,9 @@ class Context:
+         # and both fall back to their default value.
+         self._param_default_explicit = {}
+         self._exit_stack = ExitStack()
++        self.enable_response_files = enable_response_files
++        self.response_file_prefix = response_file_prefix
++        self.max_response_file_depth = max_response_file_depth
+ 
+     @property
+     def protected_args(self) -> list[str]:
+@@ -939,23 +945,37 @@ class Context:
+         self._parameter_source[name] = source
+ 
+     def get_parameter_source(self, name: str) -> ParameterSource | None:
+-        """Get the source of a parameter. This indicates the location
+-        from which the value of the parameter was obtained.
+-
+-        This can be useful for determining when a user specified a value
+-        on the command line that is the same as the default value. It
+-        will be :attr:`~click.core.ParameterSource.DEFAULT` only if the
+-        value was actually taken from the default.
+-
+-        :param name: The name of the parameter.
+-        :rtype: ParameterSource
+-
+-        .. versionchanged:: 8.0
+-            Returns ``None`` if the parameter was not provided from any
+-            source.
+-        """
+         return self._parameter_source.get(name)
+ 
++    def expand_response_files(self, args: t.Iterable[str], current_depth: int = 0) -> list[str]:
++        if not self.enable_response_files:
++            return list(args)
++        return _tf_expand_response_files(args, self, current_depth)
++
++
++def _tf_expand_response_files(args: t.Iterable[str], ctx: Context, depth: int) -> list[str]:
++    if depth > ctx.max_response_file_depth:
++        raise UsageError("Maximum response file recursion depth exceeded.", ctx)
++    import shlex
++    result = []
++    args_list = list(args)
++    for i, arg in enumerate(args_list):
++        if arg == "--":
++            result.extend(args_list[i:])
++            break
++        if arg.startswith(ctx.response_file_prefix):
++            path = arg[len(ctx.response_file_prefix) :]
++            try:
++                with open(path, encoding="utf-8") as f:
++                    content = [line for line in f if not line.strip().startswith("#")]
++                    expanded = shlex.split("".join(content))
++                    result.extend(_tf_expand_response_files(expanded, ctx, depth + 1))
++            except OSError as e:
++                raise UsageError(f"Could not read response file {path!r}: {e}", ctx)
++        else:
++            result.append(arg)
++    return result
++
+ 
+ class Command:
+     """Commands are the basic building block of command line interfaces in
+diff --git a/src/click/parser.py b/src/click/parser.py
+index 4fcbf7c..3d9dca2 100644
+--- a/src/click/parser.py
++++ b/src/click/parser.py
+@@ -298,12 +298,8 @@ class _OptionParser:
+     def parse_args(
+         self, args: list[str]
+     ) -> tuple[dict[str, t.Any], list[str], list[CoreParameter]]:
+-        """Parses positional arguments and returns ``(values, args, order)``
+-        for the parsed options and arguments as well as the leftover
+-        arguments if there are any.  The order is a list of objects as they
+-        appear on the command line.  If arguments appear multiple times they
+-        will be memorized multiple times as well.
+-        """
++        if self.ctx and self.ctx.enable_response_files:
++            args = self.ctx.expand_response_files(args)
+         state = _ParsingState(args)
+         try:
+             self._process_args_for_options(state)

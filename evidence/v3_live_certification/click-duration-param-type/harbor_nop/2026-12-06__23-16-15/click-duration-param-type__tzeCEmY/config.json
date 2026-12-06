@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "tasks\\click-duration-param-type"
+    },
+    "trial_name": "click-duration-param-type__tzeCEmY",
+    "trials_dir": "evidence\\v3_live_certification\\click-duration-param-type\\harbor_nop\\2026-12-06__23-16-15",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "24a84aba-4c0f-4889-86fd-9222e843ba02"
+}

@@ -1,0 +1,12 @@
+{
+  "canary_mode": "in_session_randomized_process2",
+  "canary_nodeid": "tests/test_v_2cda5c79.py::test_tf_14c0906b3523f644_check",
+  "f2p_rc": 1,
+  "f2p_timed_out": false,
+  "outcomes": {
+    "tests/test_v_2cda5c79.py::test_tf_14c0906b3523f644_check": "failed"
+  },
+  "p2p_timed_out": false,
+  "status": "failed",
+  "tamper_reasons": []
+}

@@ -1,0 +1,177 @@
+diff --git a/src/click/_termui_impl.py b/src/click/_termui_impl.py
+index 99ba7f9..47d27be 100644
+--- a/src/click/_termui_impl.py
++++ b/src/click/_termui_impl.py
+@@ -53,6 +53,7 @@ class ProgressBar(t.Generic[V]):
+         show_eta: bool = True,
+         show_percent: bool | None = None,
+         show_pos: bool = False,
++        show_throughput: bool = False,
+         item_show_func: t.Callable[[V | None], str | None] | None = None,
+         label: str | None = None,
+         file: t.TextIO | None = None,
+@@ -68,6 +69,7 @@ class ProgressBar(t.Generic[V]):
+         self.show_eta = show_eta
+         self.show_percent = show_percent
+         self.show_pos = show_pos
++        self.show_throughput = show_throughput
+         self.item_show_func = item_show_func
+         self.label: str = label or ""
+ 
+@@ -165,6 +167,19 @@ class ProgressBar(t.Generic[V]):
+             return 0.0
+         return sum(self.avg) / float(len(self.avg))
+ 
++    @property
++    def speed(self) -> float:
++        elapsed = time.time() - self.start
++        if elapsed <= 0 or self.pos == 0:
++            return 0.0
++        return self.pos / elapsed
++
++    def format_speed(self) -> str:
++        s = self.speed
++        if s == 0.0:
++            return ""
++        return f"{s:.1f} it/s"
++
+     @property
+     def eta(self) -> float:
+         if self.length is not None and not self.finished:
+@@ -231,6 +246,8 @@ class ProgressBar(t.Generic[V]):
+             info_bits.append(self.format_pos())
+         if show_percent:
+             info_bits.append(self.format_pct())
++        if self.show_throughput and self.speed > 0:
++            info_bits.append(self.format_speed())
+         if self.show_eta and self.eta_known and not self.finished:
+             info_bits.append(self.format_eta())
+         if self.item_show_func is not None:
+diff --git a/src/click/globals.py b/src/click/globals.py
+index a2f9172..f328966 100644
+--- a/src/click/globals.py
++++ b/src/click/globals.py
+@@ -1,5 +1,6 @@
+ from __future__ import annotations
+ 
++import os
+ import typing as t
+ from threading import local
+ 
+@@ -54,14 +55,25 @@ def pop_context() -> None:
+ def resolve_color_default(color: bool | None = None) -> bool | None:
+     """Internal helper to get the default value of the color flag.  If a
+     value is passed it's returned unchanged, otherwise it's looked up from
+-    the current context.
++    the current context or environment variables.
+     """
+     if color is not None:
+         return color
+ 
++    if os.environ.get("FORCE_COLOR") not in ("", "0", None) or os.environ.get("CLICOLOR_FORCE") not in ("", "0", None):
++        return True
++
++    if "NO_COLOR" in os.environ:
++        return False
++
++    clicolor = os.environ.get("CLICOLOR")
++    if clicolor is not None:
++        if clicolor == "0":
++            return False
++
+     ctx = get_current_context(silent=True)
+ 
+-    if ctx is not None:
++    if ctx is not None and ctx.color is not None:
+         return ctx.color
+ 
+     return None
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..65a9ac8 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -147,6 +147,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    max_retries: int | None = None,
+ ) -> str: ...
+ 
+ 
+@@ -162,6 +163,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    max_retries: int | None = None,
+ ) -> V: ...
+ 
+ 
+@@ -176,6 +178,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    max_retries: int | None = None,
+ ) -> V:
+     """Prompts a user for input.  This is a convenience function that can
+     be used to prompt a user for input later.
+@@ -257,6 +260,7 @@ def prompt(
+ 
+         confirmation_prompt = _build_prompt(confirmation_prompt, prompt_suffix)
+ 
++    retries = 0
+     while True:
+         while True:
+             value = prompt_func(prompt)
+@@ -273,6 +277,9 @@ def prompt(
+         except UsageError as e:
+             message = _mask_hidden_input(e.message, value) if hide_input else e.message
+             echo(_("Error: {message}").format(message=message), err=err)
++            retries += 1
++            if max_retries is not None and retries >= max_retries:
++                raise Abort() from None
+             continue
+         if not confirmation_prompt:
+             return result
+@@ -284,6 +291,10 @@ def prompt(
+         if value == value2:
+             return result
+         echo(_("Error: The two entered values do not match."), err=err)
++        retries += 1
++        if max_retries is not None and retries >= max_retries:
++            raise Abort() from None
++        continue
+ 
+ 
+ def confirm(
+@@ -408,6 +419,7 @@ def progressbar(
+     show_eta: bool = True,
+     show_percent: bool | None = None,
+     show_pos: bool = False,
++    show_throughput: bool = False,
+     fill_char: str = "#",
+     empty_char: str = "-",
+     bar_template: str = "%(label)s  [%(bar)s]  %(info)s",
+@@ -428,6 +440,7 @@ def progressbar(
+     show_eta: bool = True,
+     show_percent: bool | None = None,
+     show_pos: bool = False,
++    show_throughput: bool = False,
+     item_show_func: t.Callable[[V | None], str | None] | None = None,
+     fill_char: str = "#",
+     empty_char: str = "-",
+@@ -448,6 +461,7 @@ def progressbar(
+     show_eta: bool = True,
+     show_percent: bool | None = None,
+     show_pos: bool = False,
++    show_throughput: bool = False,
+     item_show_func: t.Callable[[V | None], str | None] | None = None,
+     fill_char: str = "#",
+     empty_char: str = "-",
+@@ -586,6 +600,7 @@ def progressbar(
+         show_eta=show_eta,
+         show_percent=show_percent,
+         show_pos=show_pos,
++        show_throughput=show_throughput,
+         item_show_func=item_show_func,
+         fill_char=fill_char,
+         empty_char=empty_char,

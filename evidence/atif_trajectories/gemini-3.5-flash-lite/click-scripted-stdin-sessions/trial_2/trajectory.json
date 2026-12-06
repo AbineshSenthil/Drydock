@@ -1,0 +1,77 @@
+{
+  "schema_version": "ATIF-v1.8",
+  "session_id": "tf3-gemini-3.5-flash-lite-click-scripted-stdin-sessions-tr2",
+  "agent": {
+    "name": "taskforge-blind-solver",
+    "version": "3.0.0",
+    "model_name": "gemini-3.5-flash-lite"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-06T17:44:48.474914+00:00",
+      "source": "user",
+      "message": "Solve Click 8.5.1 task `click-scripted-stdin-sessions` strictly according to instruction.md (5622 chars)."
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-06T17:44:44.795749+00:00",
+      "source": "agent",
+      "model_name": "gemini-3.5-flash-lite",
+      "message": "Turn 1: Synthesized SolutionEditPlan targeting ['src/click/testing.py'].",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_edit_t1",
+          "function_name": "apply_edit_plan",
+          "arguments": {
+            "changed_files": [
+              "src/click/testing.py"
+            ],
+            "diff_lines": 253
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_edit_t1",
+            "content": "apply_ok=True; p2p_self_check_ok=True"
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-06T17:44:44.795749+00:00",
+      "source": "agent",
+      "model_name": "gemini-3.5-flash-lite",
+      "message": "Turn 1: Executed baseline Click P2P regression self-check (zero hidden F2P leakage).",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_verify_t1",
+          "function_name": "run_p2p_regression_check",
+          "arguments": {
+            "p2p_ok": true
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_verify_t1",
+            "content": "P2P baseline PASSED"
+          }
+        ]
+      }
+    }
+  ],
+  "notes": "TaskForge v3 blind multi-turn calibration rollout for click-scripted-stdin-sessions; final_reward=0.3077",
+  "final_metrics": {
+    "total_cost_usd": 0.002593,
+    "total_steps": 3,
+    "extra": {
+      "task_slug": "click-scripted-stdin-sessions",
+      "final_reward": 0.307692
+    }
+  }
+}

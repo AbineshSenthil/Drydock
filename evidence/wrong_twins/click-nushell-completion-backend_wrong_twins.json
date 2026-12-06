@@ -1,0 +1,128 @@
+{
+  "task_slug": "click-nushell-completion-backend",
+  "generated_at_utc": "2026-12-06T16:37:39.038955+00:00",
+  "judge_model": "gemini-3.5-flash-lite",
+  "cells": [
+    {
+      "req_id": "REQ-01",
+      "fault_summary": "Make NushellComplete.source() return an empty string instead of generating a valid script.",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.9231,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_nushell_completion_backend.py::test_nushell_complete_source"
+      ],
+      "duration_sec": 2.183
+    },
+    {
+      "req_id": "REQ-02",
+      "fault_summary": "Make format_completion return a raw string instead of a JSON-serialized object.",
+      "target_tests_total": 7,
+      "target_tests_failed": 3,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.7692,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_nushell_completion_backend.py::test_nushell_complete_method",
+        "tests/test_feature_click_nushell_completion_backend.py::test_nushell_format_completion_with_help",
+        "tests/test_feature_click_nushell_completion_backend.py::test_nushell_format_completion_without_help"
+      ],
+      "duration_sec": 2.301
+    },
+    {
+      "req_id": "REQ-03",
+      "fault_summary": "Hardcode the completion variable name instead of using the complete_var placeholder.",
+      "target_tests_total": 2,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.9231,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_nushell_completion_backend.py::test_nushell_complete_source"
+      ],
+      "duration_sec": 2.19
+    },
+    {
+      "req_id": "REQ-04",
+      "fault_summary": "Include description even when item.help is None or empty.",
+      "target_tests_total": 2,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 1,
+      "p2p_failed": 0,
+      "reward": 0.8462,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_nushell_completion_backend.py::test_nushell_complete_method",
+        "tests/test_feature_click_nushell_completion_backend.py::test_nushell_format_completion_without_help"
+      ],
+      "duration_sec": 2.172
+    },
+    {
+      "req_id": "REQ-05",
+      "fault_summary": "Omit COMP_CWORD from the environment variables passed in the generated Nushell script.",
+      "target_tests_total": 3,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.9231,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_nushell_completion_backend.py::test_nushell_complete_source"
+      ],
+      "duration_sec": 2.303
+    },
+    {
+      "req_id": "REQ-06",
+      "fault_summary": "Remove the try-except wrapper from NushellComplete.get_completions.",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.9231,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_nushell_completion_backend.py::test_nushell_get_completions_exception_handling"
+      ],
+      "duration_sec": 2.273
+    },
+    {
+      "req_id": "REQ-07",
+      "fault_summary": "Modify base ShellComplete.get_completions to handle nushell directly instead of overriding it in NushellComplete.",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.9231,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_nushell_completion_backend.py::test_nushell_backward_compatibility"
+      ],
+      "duration_sec": 2.215
+    },
+    {
+      "req_id": "REQ-08",
+      "fault_summary": "Register NushellComplete under 'nu' instead of 'nushell' in _available_shells.",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 1,
+      "p2p_failed": 0,
+      "reward": 0.8462,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_nushell_completion_backend.py::test_nushell_complete_empty_returns_string",
+        "tests/test_feature_click_nushell_completion_backend.py::test_nushell_complete_registration_and_api"
+      ],
+      "duration_sec": 2.179
+    }
+  ],
+  "req_count": 8,
+  "enforced_count": 8,
+  "isolated_count": 8,
+  "enforcement_rate": 1.0,
+  "passed": true
+}

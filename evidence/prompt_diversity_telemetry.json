@@ -1,0 +1,70 @@
+{
+  "supported_issue_registers": [
+    "ecosystem_compat",
+    "library_integration",
+    "maintainer_rfc",
+    "user_feature_request"
+  ],
+  "task_count": 8,
+  "mean_shannon_entropy_bits": 7.3012,
+  "mean_pairwise_structural_distance": 0.9926,
+  "mean_pairwise_lexical_distance": 0.8096,
+  "tasks": [
+    {
+      "task_slug": "click-declarative-constraints",
+      "word_count": 693,
+      "unique_vocab": 313,
+      "shannon_entropy_bits": 7.6886,
+      "heading_count": 13
+    },
+    {
+      "task_slug": "click-declarative-option-panels",
+      "word_count": 650,
+      "unique_vocab": 215,
+      "shannon_entropy_bits": 7.0717,
+      "heading_count": 11
+    },
+    {
+      "task_slug": "click-duration-param-type",
+      "word_count": 365,
+      "unique_vocab": 195,
+      "shannon_entropy_bits": 7.1472,
+      "heading_count": 13
+    },
+    {
+      "task_slug": "click-group-fallback-routing",
+      "word_count": 732,
+      "unique_vocab": 274,
+      "shannon_entropy_bits": 7.2452,
+      "heading_count": 13
+    },
+    {
+      "task_slug": "click-nushell-completion-backend",
+      "word_count": 356,
+      "unique_vocab": 204,
+      "shannon_entropy_bits": 7.1223,
+      "heading_count": 9
+    },
+    {
+      "task_slug": "click-response-file-expansion",
+      "word_count": 517,
+      "unique_vocab": 263,
+      "shannon_entropy_bits": 7.4544,
+      "heading_count": 13
+    },
+    {
+      "task_slug": "click-scripted-stdin-sessions",
+      "word_count": 586,
+      "unique_vocab": 273,
+      "shannon_entropy_bits": 7.4627,
+      "heading_count": 13
+    },
+    {
+      "task_slug": "click-terminal-standards",
+      "word_count": 480,
+      "unique_vocab": 224,
+      "shannon_entropy_bits": 7.2173,
+      "heading_count": 7
+    }
+  ]
+}

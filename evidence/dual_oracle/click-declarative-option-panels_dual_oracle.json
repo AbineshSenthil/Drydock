@@ -1,0 +1,32 @@
+{
+  "task_slug": "click-declarative-option-panels",
+  "solution1_reward": 1.0,
+  "solution2_reward": 1.0,
+  "ast_structural_divergence": 0.7419,
+  "solution1_symbols": [
+    "src/click/core.py::Command.__init__",
+    "src/click/core.py::Command.format_options",
+    "src/click/core.py::CommandSection.__init__",
+    "src/click/core.py::Group.__init__",
+    "src/click/core.py::Group.add_command",
+    "src/click/core.py::Group.command",
+    "src/click/core.py::Group.format_commands",
+    "src/click/core.py::OptionPanel.__init__",
+    "src/click/core.py::Parameter.__init__"
+  ],
+  "solution2_symbols": [
+    "src/click/core.py::Command.__init__",
+    "src/click/core.py::Command.format_options",
+    "src/click/core.py::CommandSection.__init__",
+    "src/click/core.py::Group.__init__",
+    "src/click/core.py::Group.add_command",
+    "src/click/core.py::Group.command",
+    "src/click/core.py::Group.format_commands",
+    "src/click/core.py::OptionPanel.__init__",
+    "src/click/core.py::Parameter.__init__",
+    "src/click/core.py::_tf_format_commands_with_sections",
+    "src/click/core.py::_tf_format_options_with_panels"
+  ],
+  "alt_rationale": "Fix NameError by replacing collections.defaultdict with standard dict and setdefault in _tf_format_options_with_panels and _tf_format_commands_with_sections.",
+  "passed": true
+}

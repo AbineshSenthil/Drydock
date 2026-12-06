@@ -1,0 +1,43 @@
+FROM {{ base_image }}
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_NO_CACHE_DIR=1
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd -m -u 1000 -s /bin/bash agent
+
+WORKDIR /app
+
+RUN git init /app \
+    && git -C /app config core.autocrlf false \
+    && git -C /app config core.eol lf \
+    && git -C /app remote add origin "{{ repo_url }}" \
+    && git -C /app fetch --depth 1 origin "{{ base_commit }}" \
+    && git -C /app checkout --detach FETCH_HEAD \
+    && test "$(git -C /app rev-parse HEAD)" = "{{ base_commit }}" \
+    && rm -rf /app/.git \
+    && git init -q /app \
+    && git -C /app config core.autocrlf false \
+    && git -C /app config core.eol lf \
+    && git -C /app config user.email "baseline@taskforge.local" \
+    && git -C /app config user.name "TaskForge Baseline" \
+    && git -C /app add -A \
+    && git -C /app commit -q -m "click {{ base_tag }} clean baseline" \
+    && pip install --no-cache-dir \
+        flit-core==3.12.0 \
+        pytest==9.0.2 \
+        pytest-randomly==4.0.1 \
+        pytest-xdist==3.8.0 \
+    && pip install --no-cache-dir --no-build-isolation --no-deps -e /app
+{% if verifier_mode == "shared" %}
+RUN (cd /app && find tests pyproject.toml -type f | LC_ALL=C sort | xargs sha256sum > /etc/taskforge_baseline.sha256) \
+    && (find /usr/local/lib -name "*.pth" -type f | LC_ALL=C sort | xargs -r sha256sum >> /etc/taskforge_baseline.sha256) \
+    && chmod 0444 /etc/taskforge_baseline.sha256
+{% endif %}
+RUN chown -R agent:agent /app
+
+USER agent

@@ -1,0 +1,8 @@
+{
+    "jobs_dir": "evidence\\polyglot_trials\\jsoncpp-json-pointer-exists\\harbor_oracle",
+    "tasks": [
+        {
+            "path": "examples\\generalization_proof\\jsoncpp-json-pointer-exists"
+        }
+    ]
+}

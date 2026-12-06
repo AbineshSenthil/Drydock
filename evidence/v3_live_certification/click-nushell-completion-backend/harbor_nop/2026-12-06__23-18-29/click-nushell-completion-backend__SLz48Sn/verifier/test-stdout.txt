@@ -1,0 +1,309 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+....................................sssssssssssssssssssss............... [ 64%]
+...ss................................................................... [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+.......s................................................................ [ 76%]
+...................................FFF...FFF...FFF...FFF...FFF.......... [ 79%]
+.....FFF...FFF...FFF.................................................... [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+=================================== FAILURES ===================================
+_______________________ test_echo_via_pager[test0-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Plain string argument'
+E   assert '' == 'just text\n'
+E     
+E     - just text
+_______________________ test_echo_via_pager[test0- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Plain string argument'
+E   assert '' == 'just text\n'
+E     
+E     - just text
+______________________ test_echo_via_pager[test0- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Plain string argument'
+E   assert '' == 'just text\n'
+E     
+E     - just text
+_______________________ test_echo_via_pager[test1-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Iterable argument'
+E   assert '' == 'iterable\n'
+E     
+E     - iterable
+_______________________ test_echo_via_pager[test1- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Iterable argument'
+E   assert '' == 'iterable\n'
+E     
+E     - iterable
+______________________ test_echo_via_pager[test1- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Iterable argument'
+E   assert '' == 'iterable\n'
+E     
+E     - iterable
+_______________________ test_echo_via_pager[test2-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Generator function argument'
+E   assert '' == 'abcabc\n'
+E     
+E     - abcabc
+_______________________ test_echo_via_pager[test2- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Generator function argument'
+E   assert '' == 'abcabc\n'
+E     
+E     - abcabc
+______________________ test_echo_via_pager[test2- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Generator function argument'
+E   assert '' == 'abcabc\n'
+E     
+E     - abcabc
+_______________________ test_echo_via_pager[test3-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'String generator argument'
+E   assert '' == 'abcabc\n'
+E     
+E     - abcabc
+_______________________ test_echo_via_pager[test3- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'String generator argument'
+E   assert '' == 'abcabc\n'
+E     
+E     - abcabc
+______________________ test_echo_via_pager[test3- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'String generator argument'
+E   assert '' == 'abcabc\n'
+E     
+E     - abcabc
+_______________________ test_echo_via_pager[test4-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Number generator expression argument'
+E   assert '' == '012345\n'
+E     
+E     - 012345
+_______________________ test_echo_via_pager[test4- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Number generator expression argument'
+E   assert '' == '012345\n'
+E     
+E     - 012345
+______________________ test_echo_via_pager[test4- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Number generator expression argument'
+E   assert '' == '012345\n'
+E     
+E     - 012345
+_______________________ test_echo_via_pager[test7-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Keyboard interrupt should not terminate the pager'
+E   assert '' == 'output_befor...ard_interrupt'
+E     
+E     - output_before_keyboard_interrupt
+_______________________ test_echo_via_pager[test7- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Keyboard interrupt should not terminate the pager'
+E   assert '' == 'output_befor...ard_interrupt'
+E     
+E     - output_before_keyboard_interrupt
+______________________ test_echo_via_pager[test7- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Keyboard interrupt should not terminate the pager'
+E   assert '' == 'output_befor...ard_interrupt'
+E     
+E     - output_before_keyboard_interrupt
+_______________________ test_echo_via_pager[test8-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Writing to stdout during generator execution'
+E   assert '' == 'testtest\n'
+E     
+E     - testtest
+_______________________ test_echo_via_pager[test8- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Writing to stdout during generator execution'
+E   assert '' == 'testtest\n'
+E     
+E     - testtest
+______________________ test_echo_via_pager[test8- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Writing to stdout during generator execution'
+E   assert '' == 'testtest\n'
+E     
+E     - testtest
+_______________________ test_echo_via_pager[test9-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Writing to stderr during generator execution'
+E   assert '' == 'testtest\n'
+E     
+E     - testtest
+_______________________ test_echo_via_pager[test9- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Writing to stderr during generator execution'
+E   assert '' == 'testtest\n'
+E     
+E     - testtest
+______________________ test_echo_via_pager[test9- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Writing to stderr during generator execution'
+E   assert '' == 'testtest\n'
+E     
+E     - testtest
+=========================== short test summary info ============================
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less ]
+24 failed, 2410 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.24s
+FFFFFFFFFFFFFFF                                                          [100%]
+=================================== FAILURES ===================================
+__________________ test_nushell_complete_registration_and_api __________________
+tests/test_feature_click_nushell_completion_backend.py:9: in test_nushell_complete_registration_and_api
+    from click.shell_completion import NushellComplete, _available_shells, get_completion_class
+E   ImportError: cannot import name 'NushellComplete' from 'click.shell_completion' (/app/src/click/shell_completion.py)
+_________________________ test_nushell_complete_source _________________________
+tests/test_feature_click_nushell_completion_backend.py:30: in test_nushell_complete_source
+    from click.shell_completion import NushellComplete
+E   ImportError: cannot import name 'NushellComplete' from 'click.shell_completion' (/app/src/click/shell_completion.py)
+___________________ test_nushell_format_completion_with_help ___________________
+tests/test_feature_click_nushell_completion_backend.py:53: in test_nushell_format_completion_with_help
+    from click.shell_completion import NushellComplete, CompletionItem
+E   ImportError: cannot import name 'NushellComplete' from 'click.shell_completion' (/app/src/click/shell_completion.py)
+_________________ test_nushell_format_completion_without_help __________________
+tests/test_feature_click_nushell_completion_backend.py:71: in test_nushell_format_completion_without_help
+    from click.shell_completion import NushellComplete, CompletionItem
+E   ImportError: cannot import name 'NushellComplete' from 'click.shell_completion' (/app/src/click/shell_completion.py)
+_________________________ test_nushell_complete_method _________________________
+tests/test_feature_click_nushell_completion_backend.py:92: in test_nushell_complete_method
+    from click.shell_completion import NushellComplete, CompletionItem
+E   ImportError: cannot import name 'NushellComplete' from 'click.shell_completion' (/app/src/click/shell_completion.py)
+__________________ test_nushell_complete_empty_returns_string __________________
+tests/test_feature_click_nushell_completion_backend.py:116: in test_nushell_complete_empty_returns_string
+    from click.shell_completion import NushellComplete, get_completion_class
+E   ImportError: cannot import name 'NushellComplete' from 'click.shell_completion' (/app/src/click/shell_completion.py)
+__________________ test_nushell_complete_empty_array_not_none __________________
+tests/test_feature_click_nushell_completion_backend.py:136: in test_nushell_complete_empty_array_not_none
+    from click.shell_completion import NushellComplete
+E   ImportError: cannot import name 'NushellComplete' from 'click.shell_completion' (/app/src/click/shell_completion.py)
+_______________________ test_nushell_get_completion_args _______________________
+tests/test_feature_click_nushell_completion_backend.py:155: in test_nushell_get_completion_args
+    from click.shell_completion import NushellComplete
+E   ImportError: cannot import name 'NushellComplete' from 'click.shell_completion' (/app/src/click/shell_completion.py)
+________________ test_nushell_get_completion_args_varied_inputs ________________
+tests/test_feature_click_nushell_completion_backend.py:180: in test_nushell_get_completion_args_varied_inputs
+    from click.shell_completion import NushellComplete
+E   ImportError: cannot import name 'NushellComplete' from 'click.shell_completion' (/app/src/click/shell_completion.py)
+_______________ test_nushell_get_completions_exception_handling ________________
+tests/test_feature_click_nushell_completion_backend.py:206: in test_nushell_get_completions_exception_handling
+    from click.shell_completion import NushellComplete
+E   ImportError: cannot import name 'NushellComplete' from 'click.shell_completion' (/app/src/click/shell_completion.py)
+_____________________ test_nushell_backward_compatibility ______________________
+tests/test_feature_click_nushell_completion_backend.py:229: in test_nushell_backward_compatibility
+    from click.shell_completion import BashComplete, ShellComplete, NushellComplete, get_completion_class
+E   ImportError: cannot import name 'NushellComplete' from 'click.shell_completion' (/app/src/click/shell_completion.py)
+______________ test_nushell_complete_string_return_type_and_value ______________
+tests/test_feature_click_nushell_completion_backend.py:270: in test_nushell_complete_string_return_type_and_value
+    from click.shell_completion import NushellComplete
+E   ImportError: cannot import name 'NushellComplete' from 'click.shell_completion' (/app/src/click/shell_completion.py)
+________________ test_nushell_complete_kill_mutant_return_none _________________
+tests/test_feature_click_nushell_completion_backend.py:290: in test_nushell_complete_kill_mutant_return_none
+    from click.shell_completion import NushellComplete
+E   ImportError: cannot import name 'NushellComplete' from 'click.shell_completion' (/app/src/click/shell_completion.py)
+________________ test_property_nushell_json_escaping_invariants ________________
+tests/test_feature_click_nushell_completion_backend.py:311: in test_property_nushell_json_escaping_invariants
+    from click.shell_completion import CompletionItem, NushellComplete
+E   ImportError: cannot import name 'NushellComplete' from 'click.shell_completion' (/app/src/click/shell_completion.py)
+________________________ test_tf_2140d97ad09d5fbd_check ________________________
+tests/test_v_9109de40.py:6: in test_tf_2140d97ad09d5fbd_check
+    assert 1 == 2
+E   assert 1 == 2
+=========================== short test summary info ============================
+FAILED tests/test_feature_click_nushell_completion_backend.py::test_nushell_complete_registration_and_api
+FAILED tests/test_feature_click_nushell_completion_backend.py::test_nushell_complete_source
+FAILED tests/test_feature_click_nushell_completion_backend.py::test_nushell_format_completion_with_help
+FAILED tests/test_feature_click_nushell_completion_backend.py::test_nushell_format_completion_without_help
+FAILED tests/test_feature_click_nushell_completion_backend.py::test_nushell_complete_method
+FAILED tests/test_feature_click_nushell_completion_backend.py::test_nushell_complete_empty_returns_string
+FAILED tests/test_feature_click_nushell_completion_backend.py::test_nushell_complete_empty_array_not_none
+FAILED tests/test_feature_click_nushell_completion_backend.py::test_nushell_get_completion_args
+FAILED tests/test_feature_click_nushell_completion_backend.py::test_nushell_get_completion_args_varied_inputs
+FAILED tests/test_feature_click_nushell_completion_backend.py::test_nushell_get_completions_exception_handling
+FAILED tests/test_feature_click_nushell_completion_backend.py::test_nushell_backward_compatibility
+FAILED tests/test_feature_click_nushell_completion_backend.py::test_nushell_complete_string_return_type_and_value
+FAILED tests/test_feature_click_nushell_completion_backend.py::test_nushell_complete_kill_mutant_return_none
+FAILED tests/test_feature_click_nushell_completion_backend.py::test_property_nushell_json_escaping_invariants
+FAILED tests/test_v_9109de40.py::test_tf_2140d97ad09d5fbd_check - assert 1 == 2
+15 failed in 0.15s

@@ -1,0 +1,952 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-04T13:07:28.069070+00:00",
+  "task_slug": "click-declarative-constraints",
+  "domain_id": "D1",
+  "mechanism_class": "CONSTRAINT_VALIDATION",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "harbor_version": "0.25.0",
+  "verifier_mode": "separate",
+  "gates": [
+    {
+      "gate_name": "patch_git_apply_check",
+      "passed": true,
+      "duration_sec": 0.05,
+      "summary": "git apply --check passed",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "python_security_ast",
+      "passed": true,
+      "duration_sec": 0.0007,
+      "summary": "No forbidden network, dynamic-exec, or credential patterns",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "python_security_ast",
+      "passed": true,
+      "duration_sec": 0.0975,
+      "summary": "No forbidden network, dynamic-exec, or credential patterns",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "click_unix_allowed_imports",
+      "passed": true,
+      "duration_sec": 0.0171,
+      "summary": "All eager module imports obey Click's 26-module Unix allow-list",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "click_ruff_check",
+      "passed": true,
+      "duration_sec": 0.0366,
+      "summary": "click_ruff_check passed",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "click_mypy_strict",
+      "passed": true,
+      "duration_sec": 1.7452,
+      "summary": "click_mypy_strict passed",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "click_pyright_verifytypes",
+      "passed": true,
+      "duration_sec": 1.3179,
+      "summary": "click_pyright_verifytypes passed",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "feature_test_hygiene",
+      "passed": true,
+      "duration_sec": 0.0009,
+      "summary": "Feature test hygiene passed (6 test functions)",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "python_security_ast",
+      "passed": true,
+      "duration_sec": 0.0008,
+      "summary": "No forbidden network, dynamic-exec, or credential patterns",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "traceability_and_spec_sufficiency",
+      "passed": true,
+      "duration_sec": 0.1,
+      "summary": "coverage=100%, sufficiency=0.800",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "package_lf_only",
+      "passed": true,
+      "duration_sec": 0.0014,
+      "summary": "All package files are strictly LF",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "harbor_package_purity",
+      "passed": true,
+      "duration_sec": 0.0008,
+      "summary": "Harbor task package structure is 100% pure",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "harbor_lint",
+      "passed": true,
+      "duration_sec": 0.1753,
+      "summary": "harbor lint --select ALL passed with 0 findings",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "harbor_nop_baseline",
+      "passed": true,
+      "duration_sec": 37.99,
+      "summary": "nop reward=0.0 (reason=no_feature_tests_passed)",
+      "diagnostics": [],
+      "artifacts": {
+        "output_dir": "evidence\\competition-5x-03\\click-declarative-constraints\\harbor_nop"
+      }
+    },
+    {
+      "gate_name": "harbor_oracle_solution",
+      "passed": true,
+      "duration_sec": 31.802,
+      "summary": "oracle reward=1.0 (reason=all_tests_passed)",
+      "diagnostics": [],
+      "artifacts": {
+        "output_dir": "evidence\\competition-5x-03\\click-declarative-constraints\\harbor_oracle"
+      }
+    },
+    {
+      "gate_name": "random_order_independence",
+      "passed": true,
+      "duration_sec": 2.557,
+      "summary": "Passed 3/3 pytest-randomly seeds ([42, 1337, 9001])",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "random_order_independence",
+      "passed": true,
+      "duration_sec": 2.395,
+      "summary": "Passed 3/3 pytest-randomly seeds ([42, 1337, 9001])",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "harbor_nop_baseline",
+      "passed": true,
+      "duration_sec": 31.249,
+      "summary": "nop reward=0.0 (reason=no_feature_tests_passed)",
+      "diagnostics": [],
+      "artifacts": {
+        "output_dir": "evidence\\competition-5x-03\\click-declarative-constraints\\harbor_nop"
+      }
+    },
+    {
+      "gate_name": "harbor_oracle_solution",
+      "passed": true,
+      "duration_sec": 31.669,
+      "summary": "oracle reward=1.0 (reason=all_tests_passed)",
+      "diagnostics": [],
+      "artifacts": {
+        "output_dir": "evidence\\competition-5x-03\\click-declarative-constraints\\harbor_oracle"
+      }
+    },
+    {
+      "gate_name": "ast_mutation_testing",
+      "passed": false,
+      "duration_sec": 41.316,
+      "summary": "mutation_score=75.0% (30/40)",
+      "diagnostics": [],
+      "artifacts": {}
+    }
+  ],
+  "harbor_lint_passed": true,
+  "harbor_nop_reward": 0.0,
+  "harbor_oracle_reward": 1.0,
+  "p2p_total_count": 2410,
+  "f2p_total_count": 20,
+  "random_order_seeds_passed": [
+    42,
+    1337,
+    9001
+  ],
+  "traceability": {
+    "mappings": [
+      {
+        "req_id": "REQ-01",
+        "instruction_anchors": [
+          "L24: ### REQ-01: Command Constructor & Lifecycle Integration"
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_declarative_constraints.py::test_command_constraints_param_and_base_class"
+        ],
+        "assertion_count": 2,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-02",
+        "instruction_anchors": [
+          "L29: ### REQ-02: Mutually Exclusive Constraint"
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_declarative_constraints.py::test_mutually_exclusive_constraint"
+        ],
+        "assertion_count": 3,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-03",
+        "instruction_anchors": [
+          "L35: ### REQ-03: ParameterSource Respect & Default Handling"
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_declarative_constraints.py::test_mutually_exclusive_constraint"
+        ],
+        "assertion_count": 3,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-04",
+        "instruction_anchors": [
+          "L40: ### REQ-04: Resilient Parsing Bypass"
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_declarative_constraints.py::test_resilient_parsing_bypass"
+        ],
+        "assertion_count": 1,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-05",
+        "instruction_anchors": [
+          "L45: ### REQ-05: Required Together Constraint"
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_declarative_constraints.py::test_required_together_constraint"
+        ],
+        "assertion_count": 1,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-06",
+        "instruction_anchors": [
+          "L51: ### REQ-06: Conditional Requirements (`IfParameter`)"
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_declarative_constraints.py::test_if_parameter_constraint"
+        ],
+        "assertion_count": 1,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-07",
+        "instruction_anchors": [
+          "L56: ### REQ-07: Option Information Dictionary & Backward Compatibility"
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_declarative_constraints.py::test_option_constraint_id_and_to_info_dict"
+        ],
+        "assertion_count": 3,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-08",
+        "instruction_anchors": [
+          "L61: ### REQ-08: Constraint Base Class Interface"
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_declarative_constraints.py::test_command_constraints_param_and_base_class"
+        ],
+        "assertion_count": 2,
+        "status": "COVERED"
+      }
+    ],
+    "req_coverage_ratio": 1.0,
+    "orphan_test_node_ids": [],
+    "leaked_tokens_in_instruction": [],
+    "counterfactual_findings": [
+      {
+        "severity": "WARNING",
+        "test_node_id": "test_mutually_exclusive_constraint",
+        "implicit_assumption": "The test assumes that Constraint.check is a public API intended for manual invocation within a command callback, rather than an internal lifecycle method.",
+        "recommended_spec_clarification": "Explicitly define whether Constraint.check is intended to be a public API for manual invocation or if it is strictly an internal method called by the Command lifecycle."
+      },
+      {
+        "severity": "WARNING",
+        "test_node_id": "test_required_together_constraint",
+        "implicit_assumption": "The test assumes that Constraint.check is a public API intended for manual invocation within a command callback, rather than an internal lifecycle method.",
+        "recommended_spec_clarification": "Explicitly define whether Constraint.check is intended to be a public API for manual invocation or if it is strictly an internal method called by the Command lifecycle."
+      },
+      {
+        "severity": "WARNING",
+        "test_node_id": "test_if_parameter_constraint",
+        "implicit_assumption": "The test assumes that Constraint.check is a public API intended for manual invocation within a command callback, rather than an internal lifecycle method.",
+        "recommended_spec_clarification": "Explicitly define whether Constraint.check is intended to be a public API for manual invocation or if it is strictly an internal method called by the Command lifecycle."
+      },
+      {
+        "severity": "WARNING",
+        "test_node_id": "test_mutually_exclusive_constraint",
+        "implicit_assumption": "The test assumes that any non-zero exit code or any UsageError is acceptable, whereas the spec explicitly mandates an exit code of 2.",
+        "recommended_spec_clarification": "Clarify that the UsageError raised by constraints must specifically result in a process exit code of 2."
+      }
+    ],
+    "spec_sufficiency_score": 0.8,
+    "passed": true
+  },
+  "mutation": {
+    "total_generated": 122,
+    "equivalent_skipped": 82,
+    "infra_errors": 0,
+    "evaluated": 40,
+    "killed": 30,
+    "timeout_killed": 0,
+    "survived": 10,
+    "mutation_score": 0.75,
+    "timeout_ratio": 0.0,
+    "strengthen_rounds_used": 4,
+    "mutants": [
+      {
+        "mutant_id": "core:L193:BRANCH_NEGATE:918aa3d4",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/core.py",
+        "line_number": 193,
+        "original_snippet": "[MutuallyExclusive.check] if ctx.resilient_parsing:\n    return",
+        "mutated_snippet": "if not ctx.resilient_parsing:\n    return",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_mutually_exclusive_constraint"
+        ],
+        "duration_sec": 1.057
+      },
+      {
+        "mutant_id": "core:L199:BOOL_OP_SWAP:941ef5be",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/core.py",
+        "line_number": 199,
+        "original_snippet": "[MutuallyExclusive.check] source is not None and source < ParameterSource.DEFAULT_MAP",
+        "mutated_snippet": "source is not None or source < ParameterSource.DEFAULT_MAP",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_mutually_exclusive_constraint"
+        ],
+        "duration_sec": 1.051
+      },
+      {
+        "mutant_id": "core:L199:BRANCH_NEGATE:65433f38",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/core.py",
+        "line_number": 199,
+        "original_snippet": "[MutuallyExclusive.check] if source is not None and source < ParameterSource.DEFAULT_MAP:\n    provided.append(name)",
+        "mutated_snippet": "if not (source is not None and source < ParameterSource.DEFAULT_MAP):\n    provided.append(name)",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_mutually_exclusive_constraint"
+        ],
+        "duration_sec": 1.028
+      },
+      {
+        "mutant_id": "core:L199:COMP_OP_FLIP:1a8c263a",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/core.py",
+        "line_number": 199,
+        "original_snippet": "[MutuallyExclusive.check] source is not None",
+        "mutated_snippet": "source is None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_mutually_exclusive_constraint"
+        ],
+        "duration_sec": 1.04
+      },
+      {
+        "mutant_id": "core:L199:COMP_OP_FLIP:876b353b",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/core.py",
+        "line_number": 199,
+        "original_snippet": "[MutuallyExclusive.check] source < ParameterSource.DEFAULT_MAP",
+        "mutated_snippet": "source <= ParameterSource.DEFAULT_MAP",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_mutually_exclusive_default_map_precedence"
+        ],
+        "duration_sec": 1.02
+      },
+      {
+        "mutant_id": "core:L202:BOUNDARY_SHIFT:c3dc311b",
+        "operator": "BOUNDARY_SHIFT",
+        "file_path": "src/click/core.py",
+        "line_number": 202,
+        "original_snippet": "[MutuallyExclusive.check] 1",
+        "mutated_snippet": "2",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_mutually_exclusive_constraint"
+        ],
+        "duration_sec": 1.077
+      },
+      {
+        "mutant_id": "core:L202:BRANCH_NEGATE:62536b1c",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/core.py",
+        "line_number": 202,
+        "original_snippet": "[MutuallyExclusive.check] if len(provided) > 1:\n    hint = ' / '.join((f\"'{p}'\" for p in provided))\n    raise UsageError(_('Parameters {hint",
+        "mutated_snippet": "if not len(provided) > 1:\n    hint = ' / '.join((f\"'{p}'\" for p in provided))\n    raise UsageError(_('Parameters {hint} ",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_mutually_exclusive_constraint"
+        ],
+        "duration_sec": 1.071
+      },
+      {
+        "mutant_id": "core:L202:COMP_OP_FLIP:fe3ca71f",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/core.py",
+        "line_number": 202,
+        "original_snippet": "[MutuallyExclusive.check] len(provided) > 1",
+        "mutated_snippet": "len(provided) >= 1",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_mutually_exclusive_constraint"
+        ],
+        "duration_sec": 1.064
+      },
+      {
+        "mutant_id": "core:L204:CALL_ARG_DROP:5f258514",
+        "operator": "CALL_ARG_DROP",
+        "file_path": "src/click/core.py",
+        "line_number": 204,
+        "original_snippet": "[MutuallyExclusive.check] UsageError(_('Parameters {hint} are mutually exclusive.').format(hint=hint), ctx=ctx)",
+        "mutated_snippet": "UsageError(_('Parameters {hint} are mutually exclusive.').format(hint=hint))",
+        "mapped_req_ids": [],
+        "status": "SURVIVED",
+        "killing_tests": [],
+        "duration_sec": 1.079
+      },
+      {
+        "mutant_id": "core:L204:RAISE_SUPPRESS:85619f7d",
+        "operator": "RAISE_SUPPRESS",
+        "file_path": "src/click/core.py",
+        "line_number": 204,
+        "original_snippet": "[MutuallyExclusive.check] raise UsageError(_('Parameters {hint} are mutually exclusive.').format(hint=hint), ctx=ctx)",
+        "mutated_snippet": "pass",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_mutually_exclusive_constraint"
+        ],
+        "duration_sec": 1.07
+      },
+      {
+        "mutant_id": "core:L205:CALL_ARG_DROP:588e68dc",
+        "operator": "CALL_ARG_DROP",
+        "file_path": "src/click/core.py",
+        "line_number": 205,
+        "original_snippet": "[MutuallyExclusive.check] _('Parameters {hint} are mutually exclusive.').format(hint=hint)",
+        "mutated_snippet": "_('Parameters {hint} are mutually exclusive.').format()",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_mutually_exclusive_constraint"
+        ],
+        "duration_sec": 1.01
+      },
+      {
+        "mutant_id": "core:L217:BRANCH_NEGATE:94018afe",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/core.py",
+        "line_number": 217,
+        "original_snippet": "[RequiredTogether.check] if ctx.resilient_parsing:\n    return",
+        "mutated_snippet": "if not ctx.resilient_parsing:\n    return",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_required_together_constraint"
+        ],
+        "duration_sec": 0.932
+      },
+      {
+        "mutant_id": "core:L224:BOOL_OP_SWAP:06be1973",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/core.py",
+        "line_number": 224,
+        "original_snippet": "[RequiredTogether.check] source is not None and source < ParameterSource.DEFAULT_MAP",
+        "mutated_snippet": "source is not None or source < ParameterSource.DEFAULT_MAP",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_required_together_logic_boundary"
+        ],
+        "duration_sec": 1.072
+      },
+      {
+        "mutant_id": "core:L224:BOOL_OP_SWAP:4c89e17f",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/core.py",
+        "line_number": 224,
+        "original_snippet": "[RequiredTogether.check] val is not None and val != ()",
+        "mutated_snippet": "val is not None or val != ()",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_required_together_logic_boundary"
+        ],
+        "duration_sec": 0.996
+      },
+      {
+        "mutant_id": "core:L224:BOOL_OP_SWAP:85dfdcad",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/core.py",
+        "line_number": 224,
+        "original_snippet": "[RequiredTogether.check] source is not None and source < ParameterSource.DEFAULT_MAP or (val is not None and val != ())",
+        "mutated_snippet": "(source is not None and source < ParameterSource.DEFAULT_MAP) and (val is not None and val != ())",
+        "mapped_req_ids": [],
+        "status": "SURVIVED",
+        "killing_tests": [],
+        "duration_sec": 1.088
+      },
+      {
+        "mutant_id": "core:L224:BRANCH_NEGATE:9fd8cd0c",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/core.py",
+        "line_number": 224,
+        "original_snippet": "[RequiredTogether.check] if source is not None and source < ParameterSource.DEFAULT_MAP or (val is not None and val != ()):\n    has_any = Tr",
+        "mutated_snippet": "if not (source is not None and source < ParameterSource.DEFAULT_MAP or (val is not None and val != ())):\n    has_any = T",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_required_together_logic_boundary"
+        ],
+        "duration_sec": 1.056
+      },
+      {
+        "mutant_id": "core:L224:COMP_OP_FLIP:0fcffe0e",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/core.py",
+        "line_number": 224,
+        "original_snippet": "[RequiredTogether.check] val is not None",
+        "mutated_snippet": "val is None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_required_together_logic_boundary"
+        ],
+        "duration_sec": 0.97
+      },
+      {
+        "mutant_id": "core:L224:COMP_OP_FLIP:2fad94db",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/core.py",
+        "line_number": 224,
+        "original_snippet": "[RequiredTogether.check] source is not None",
+        "mutated_snippet": "source is None",
+        "mapped_req_ids": [],
+        "status": "SURVIVED",
+        "killing_tests": [],
+        "duration_sec": 1.039
+      },
+      {
+        "mutant_id": "core:L224:COMP_OP_FLIP:7565964a",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/core.py",
+        "line_number": 224,
+        "original_snippet": "[RequiredTogether.check] source < ParameterSource.DEFAULT_MAP",
+        "mutated_snippet": "source <= ParameterSource.DEFAULT_MAP",
+        "mapped_req_ids": [],
+        "status": "SURVIVED",
+        "killing_tests": [],
+        "duration_sec": 1.063
+      },
+      {
+        "mutant_id": "core:L224:COMP_OP_FLIP:ed11014e",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/core.py",
+        "line_number": 224,
+        "original_snippet": "[RequiredTogether.check] val != ()",
+        "mutated_snippet": "val == ()",
+        "mapped_req_ids": [],
+        "status": "SURVIVED",
+        "killing_tests": [],
+        "duration_sec": 0.996
+      },
+      {
+        "mutant_id": "core:L228:BRANCH_NEGATE:70f1abe8",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/core.py",
+        "line_number": 228,
+        "original_snippet": "[RequiredTogether.check] if has_any:\n    missing = []\n    for name in self.parameters:\n        source = ctx.get_parameter_source(name)\n     ",
+        "mutated_snippet": "if not has_any:\n    missing = []\n    for name in self.parameters:\n        source = ctx.get_parameter_source(name)\n      ",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_required_together_constraint"
+        ],
+        "duration_sec": 1.06
+      },
+      {
+        "mutant_id": "core:L233:BOOL_OP_SWAP:797e4bf3",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/core.py",
+        "line_number": 233,
+        "original_snippet": "[RequiredTogether.check] source is not None and source < ParameterSource.DEFAULT_MAP",
+        "mutated_snippet": "source is not None or source < ParameterSource.DEFAULT_MAP",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_required_together_constraint"
+        ],
+        "duration_sec": 1.079
+      },
+      {
+        "mutant_id": "core:L233:BOOL_OP_SWAP:cd2cfdc8",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/core.py",
+        "line_number": 233,
+        "original_snippet": "[RequiredTogether.check] source is not None and source < ParameterSource.DEFAULT_MAP or (val is not None and val != ())",
+        "mutated_snippet": "(source is not None and source < ParameterSource.DEFAULT_MAP) and (val is not None and val != ())",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_required_together_default_interaction"
+        ],
+        "duration_sec": 1.071
+      },
+      {
+        "mutant_id": "core:L233:BOOL_OP_SWAP:ef6deee4",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/core.py",
+        "line_number": 233,
+        "original_snippet": "[RequiredTogether.check] val is not None and val != ()",
+        "mutated_snippet": "val is not None or val != ()",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_required_together_constraint"
+        ],
+        "duration_sec": 0.992
+      },
+      {
+        "mutant_id": "core:L233:BRANCH_NEGATE:fb290f7d",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/core.py",
+        "line_number": 233,
+        "original_snippet": "[RequiredTogether.check] if not (source is not None and source < ParameterSource.DEFAULT_MAP or (val is not None and val != ())):\n    missin",
+        "mutated_snippet": "if not not (source is not None and source < ParameterSource.DEFAULT_MAP or (val is not None and val != ())):\n    missing",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_required_together_logic_boundary"
+        ],
+        "duration_sec": 0.97
+      },
+      {
+        "mutant_id": "core:L233:COMP_OP_FLIP:f02fa449",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/core.py",
+        "line_number": 233,
+        "original_snippet": "[RequiredTogether.check] source < ParameterSource.DEFAULT_MAP",
+        "mutated_snippet": "source <= ParameterSource.DEFAULT_MAP",
+        "mapped_req_ids": [],
+        "status": "SURVIVED",
+        "killing_tests": [],
+        "duration_sec": 0.948
+      },
+      {
+        "mutant_id": "core:L233:COMP_OP_FLIP:ffac1dda",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/core.py",
+        "line_number": 233,
+        "original_snippet": "[RequiredTogether.check] source is not None",
+        "mutated_snippet": "source is None",
+        "mapped_req_ids": [],
+        "status": "SURVIVED",
+        "killing_tests": [],
+        "duration_sec": 1.088
+      },
+      {
+        "mutant_id": "core:L235:BRANCH_NEGATE:9bf4db81",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/core.py",
+        "line_number": 235,
+        "original_snippet": "[RequiredTogether.check] if missing:\n    hint = ' / '.join((f\"'{p}'\" for p in missing))\n    raise UsageError(_('Parameters {hint} are requir",
+        "mutated_snippet": "if not missing:\n    hint = ' / '.join((f\"'{p}'\" for p in missing))\n    raise UsageError(_('Parameters {hint} are require",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_required_together_constraint"
+        ],
+        "duration_sec": 1.106
+      },
+      {
+        "mutant_id": "core:L237:CALL_ARG_DROP:59236394",
+        "operator": "CALL_ARG_DROP",
+        "file_path": "src/click/core.py",
+        "line_number": 237,
+        "original_snippet": "[RequiredTogether.check] UsageError(_('Parameters {hint} are required together.').format(hint=hint), ctx=ctx)",
+        "mutated_snippet": "UsageError(_('Parameters {hint} are required together.').format(hint=hint))",
+        "mapped_req_ids": [],
+        "status": "SURVIVED",
+        "killing_tests": [],
+        "duration_sec": 1.074
+      },
+      {
+        "mutant_id": "core:L237:RAISE_SUPPRESS:7ebdecf2",
+        "operator": "RAISE_SUPPRESS",
+        "file_path": "src/click/core.py",
+        "line_number": 237,
+        "original_snippet": "[RequiredTogether.check] raise UsageError(_('Parameters {hint} are required together.').format(hint=hint), ctx=ctx)",
+        "mutated_snippet": "pass",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_required_together_constraint"
+        ],
+        "duration_sec": 1.037
+      },
+      {
+        "mutant_id": "core:L238:CALL_ARG_DROP:03b90d22",
+        "operator": "CALL_ARG_DROP",
+        "file_path": "src/click/core.py",
+        "line_number": 238,
+        "original_snippet": "[RequiredTogether.check] _('Parameters {hint} are required together.').format(hint=hint)",
+        "mutated_snippet": "_('Parameters {hint} are required together.').format()",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_required_together_constraint"
+        ],
+        "duration_sec": 0.998
+      },
+      {
+        "mutant_id": "core:L257:BRANCH_NEGATE:e7bee108",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/core.py",
+        "line_number": 257,
+        "original_snippet": "[IfParameter.check] if ctx.resilient_parsing:\n    return",
+        "mutated_snippet": "if not ctx.resilient_parsing:\n    return",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_if_parameter_constraint"
+        ],
+        "duration_sec": 0.97
+      },
+      {
+        "mutant_id": "core:L262:BRANCH_NEGATE:568ab0ad",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/core.py",
+        "line_number": 262,
+        "original_snippet": "[IfParameter.check] if callable(self.is_value):\n    matched = bool(self.is_value(val))\nelse:\n    matched = val == self.is_value",
+        "mutated_snippet": "if not callable(self.is_value):\n    matched = bool(self.is_value(val))\nelse:\n    matched = val == self.is_value",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_if_parameter_constraint"
+        ],
+        "duration_sec": 0.951
+      },
+      {
+        "mutant_id": "core:L272:BOOL_OP_SWAP:0b8eea2b",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/core.py",
+        "line_number": 272,
+        "original_snippet": "[IfParameter.check] source is not None and source < ParameterSource.DEFAULT_MAP or (p_val is not None and p_val != ())",
+        "mutated_snippet": "(source is not None and source < ParameterSource.DEFAULT_MAP) and (p_val is not None and p_val != ())",
+        "mapped_req_ids": [],
+        "status": "SURVIVED",
+        "killing_tests": [],
+        "duration_sec": 1.007
+      },
+      {
+        "mutant_id": "core:L272:BOOL_OP_SWAP:557f5d35",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/core.py",
+        "line_number": 272,
+        "original_snippet": "[IfParameter.check] source is not None and source < ParameterSource.DEFAULT_MAP",
+        "mutated_snippet": "source is not None or source < ParameterSource.DEFAULT_MAP",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_if_parameter_constraint"
+        ],
+        "duration_sec": 1.104
+      },
+      {
+        "mutant_id": "core:L272:BOOL_OP_SWAP:cc8b66fc",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/core.py",
+        "line_number": 272,
+        "original_snippet": "[IfParameter.check] p_val is not None and p_val != ()",
+        "mutated_snippet": "p_val is not None or p_val != ()",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_if_parameter_constraint"
+        ],
+        "duration_sec": 0.956
+      },
+      {
+        "mutant_id": "core:L276:CALL_ARG_DROP:b77eb4fb",
+        "operator": "CALL_ARG_DROP",
+        "file_path": "src/click/core.py",
+        "line_number": 276,
+        "original_snippet": "[IfParameter.check] UsageError(_(\"Parameter '{parameter}' set to {value!r} requires {hint}.\").format(parameter=self.parameter, value=val, hi",
+        "mutated_snippet": "UsageError(_(\"Parameter '{parameter}' set to {value!r} requires {hint}.\").format(parameter=self.parameter, value=val, hi",
+        "mapped_req_ids": [],
+        "status": "SURVIVED",
+        "killing_tests": [],
+        "duration_sec": 1.017
+      },
+      {
+        "mutant_id": "core:L276:RAISE_SUPPRESS:0b4a5c08",
+        "operator": "RAISE_SUPPRESS",
+        "file_path": "src/click/core.py",
+        "line_number": 276,
+        "original_snippet": "[IfParameter.check] raise UsageError(_(\"Parameter '{parameter}' set to {value!r} requires {hint}.\").format(parameter=self.parameter, value=v",
+        "mutated_snippet": "pass",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_if_parameter_constraint"
+        ],
+        "duration_sec": 0.956
+      },
+      {
+        "mutant_id": "core:L277:CALL_ARG_DROP:7b904f24",
+        "operator": "CALL_ARG_DROP",
+        "file_path": "src/click/core.py",
+        "line_number": 277,
+        "original_snippet": "[IfParameter.check] _(\"Parameter '{parameter}' set to {value!r} requires {hint}.\").format(parameter=self.parameter, value=val, hint=hint)",
+        "mutated_snippet": "_(\"Parameter '{parameter}' set to {value!r} requires {hint}.\").format(parameter=self.parameter, value=val)",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_if_parameter_constraint"
+        ],
+        "duration_sec": 1.081
+      },
+      {
+        "mutant_id": "core:L3320:DEFAULT_MUTATE:f6d3f848",
+        "operator": "DEFAULT_MUTATE",
+        "file_path": "src/click/core.py",
+        "line_number": 3320,
+        "original_snippet": "[Option] def to_info_dict(self, include_constraints: bool=False) -> dict[str, t.Any]:\n    \"\"\"\n        .. versionchanged:: 8.5.0\n            ",
+        "mutated_snippet": "def to_info_dict(self, include_constraints: bool=True) -> dict[str, t.Any]:\n    \"\"\"\n        .. versionchanged:: 8.5.0\n  ",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_declarative_constraints.py::test_to_info_dict_include_constraints_default"
+        ],
+        "duration_sec": 1.072
+      }
+    ],
+    "passed": false
+  },
+  "sabotage": null,
+  "orthogonality_pre": {
+    "evaluation_phase": "pre_synthesis",
+    "domain_distance": 1.0,
+    "symbol_jaccard_distance": 1.0,
+    "mechanism_distance": 1.0,
+    "surface_jaccard_distance": 1.0,
+    "semantic_distance": 1.0,
+    "upstream_novelty_distance": 0.831,
+    "composite_score": 0.9747,
+    "passed": true,
+    "rejection_reasons": []
+  },
+  "orthogonality_post": {
+    "evaluation_phase": "post_synthesis",
+    "domain_distance": 1.0,
+    "symbol_jaccard_distance": 1.0,
+    "mechanism_distance": 1.0,
+    "surface_jaccard_distance": 1.0,
+    "semantic_distance": 1.0,
+    "upstream_novelty_distance": 0.831,
+    "composite_score": 0.9747,
+    "passed": true,
+    "rejection_reasons": []
+  },
+  "file_sha256_manifest": {
+    "environment/Dockerfile": "d975a3888992027673b06a926ee62a2ed9e3daf06e7da8604579229bb314ad0a",
+    "instruction.md": "c2044e00cd771cef001cc5645f3c1995cfe5ec5b1a43f32894876125be91459b",
+    "solution/solution.patch": "79406b7e9e86cce123f8803da8ab19d0d0ffe81199495cf6088ce9d943eed3f6",
+    "solution/solve.sh": "8b6ce8d11279fe31c011ad239bfd2184d6e297686b61d52194d8637bd2d84344",
+    "task.toml": "6d0ff86e8ead05711e0789a8cc7e175988e042ebafa8746a96f7a0408bd43be4",
+    "tests/_taskforge_nodeid_collector.py": "989bedc6934bc5a10f68743193ac98ad657b781b137fbb612ad59f905e03a2cc",
+    "tests/Dockerfile": "85b276049fae40ee39a90e47606cb07a154da5ced6a5ddaa921f1deea9920cad",
+    "tests/fail_to_pass.json": "5a498f0358317dac8d2d329c6bdc7adb15856e792ed89205818a193362e5217c",
+    "tests/grade.py": "0f597e1e2e8db494ef9de30519470336676a651254afc21f1cea6dcf996ca231",
+    "tests/pass_to_pass.json": "391497644d8f6fd1bcd6559beab006290e4200680bd2297ee069fe5ad3e225de",
+    "tests/test.sh": "c7a7feabe2a06c3d743470b2c62ee5d20a30a48977e3184dcf3989d2c0e443c5",
+    "tests/test_feature_click_declarative_constraints.py": "f24d22f3b58d7a308aa7ffd0732a589d751f49cc3d8758f083cb70d4425a0ad7"
+  },
+  "repair_history": [
+    {
+      "attempt_index": 1,
+      "timestamp_utc": "2026-12-04T12:59:10.859071+00:00",
+      "failure_code": "COUNTERFACTUAL_BLOCKER",
+      "target_component": "contract",
+      "diagnostic_summary": "Applied 2 spec clarification(s) (round 1)",
+      "resolved": true
+    },
+    {
+      "attempt_index": 2,
+      "timestamp_utc": "2026-12-04T13:02:50.521219+00:00",
+      "failure_code": "LOW_MUTATION_SCORE",
+      "target_component": "tests",
+      "diagnostic_summary": "Mutation score 0.45 < 0.85; strengthened tests (round 1)",
+      "resolved": true
+    },
+    {
+      "attempt_index": 3,
+      "timestamp_utc": "2026-12-04T13:03:57.907477+00:00",
+      "failure_code": "LOW_MUTATION_SCORE",
+      "target_component": "tests",
+      "diagnostic_summary": "Mutation score 0.57 < 0.85; strengthened tests (round 2)",
+      "resolved": true
+    },
+    {
+      "attempt_index": 4,
+      "timestamp_utc": "2026-12-04T13:05:12.456273+00:00",
+      "failure_code": "LOW_MUTATION_SCORE",
+      "target_component": "tests",
+      "diagnostic_summary": "Mutation score 0.70 < 0.85; strengthened tests (round 3)",
+      "resolved": true
+    },
+    {
+      "attempt_index": 5,
+      "timestamp_utc": "2026-12-04T13:06:06.625860+00:00",
+      "failure_code": "LOW_MUTATION_SCORE",
+      "target_component": "tests",
+      "diagnostic_summary": "Mutation score 0.72 < 0.85; strengthened tests (round 4)",
+      "resolved": true
+    }
+  ],
+  "total_llm_cost_usd": 0.018614,
+  "total_wall_time_sec": 555.584,
+  "certified": false
+}

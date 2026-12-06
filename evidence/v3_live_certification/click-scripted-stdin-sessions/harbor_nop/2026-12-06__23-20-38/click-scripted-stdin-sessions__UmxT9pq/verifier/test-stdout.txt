@@ -1,0 +1,317 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+....................................sssssssssssssssssssss............... [ 64%]
+...ss................................................................... [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+.......s................................................................ [ 76%]
+...................................FFF...FFF...FFF...FFF...FFF.......... [ 79%]
+.....FFF...FFF...FFF.................................................... [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+=================================== FAILURES ===================================
+_______________________ test_echo_via_pager[test0-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Plain string argument'
+E   assert '' == 'just text\n'
+E     
+E     - just text
+_______________________ test_echo_via_pager[test0- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Plain string argument'
+E   assert '' == 'just text\n'
+E     
+E     - just text
+______________________ test_echo_via_pager[test0- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Plain string argument'
+E   assert '' == 'just text\n'
+E     
+E     - just text
+_______________________ test_echo_via_pager[test1-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Iterable argument'
+E   assert '' == 'iterable\n'
+E     
+E     - iterable
+_______________________ test_echo_via_pager[test1- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Iterable argument'
+E   assert '' == 'iterable\n'
+E     
+E     - iterable
+______________________ test_echo_via_pager[test1- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Iterable argument'
+E   assert '' == 'iterable\n'
+E     
+E     - iterable
+_______________________ test_echo_via_pager[test2-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Generator function argument'
+E   assert '' == 'abcabc\n'
+E     
+E     - abcabc
+_______________________ test_echo_via_pager[test2- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Generator function argument'
+E   assert '' == 'abcabc\n'
+E     
+E     - abcabc
+______________________ test_echo_via_pager[test2- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Generator function argument'
+E   assert '' == 'abcabc\n'
+E     
+E     - abcabc
+_______________________ test_echo_via_pager[test3-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'String generator argument'
+E   assert '' == 'abcabc\n'
+E     
+E     - abcabc
+_______________________ test_echo_via_pager[test3- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'String generator argument'
+E   assert '' == 'abcabc\n'
+E     
+E     - abcabc
+______________________ test_echo_via_pager[test3- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'String generator argument'
+E   assert '' == 'abcabc\n'
+E     
+E     - abcabc
+_______________________ test_echo_via_pager[test4-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Number generator expression argument'
+E   assert '' == '012345\n'
+E     
+E     - 012345
+_______________________ test_echo_via_pager[test4- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Number generator expression argument'
+E   assert '' == '012345\n'
+E     
+E     - 012345
+______________________ test_echo_via_pager[test4- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Number generator expression argument'
+E   assert '' == '012345\n'
+E     
+E     - 012345
+_______________________ test_echo_via_pager[test7-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Keyboard interrupt should not terminate the pager'
+E   assert '' == 'output_befor...ard_interrupt'
+E     
+E     - output_before_keyboard_interrupt
+_______________________ test_echo_via_pager[test7- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Keyboard interrupt should not terminate the pager'
+E   assert '' == 'output_befor...ard_interrupt'
+E     
+E     - output_before_keyboard_interrupt
+______________________ test_echo_via_pager[test7- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Keyboard interrupt should not terminate the pager'
+E   assert '' == 'output_befor...ard_interrupt'
+E     
+E     - output_before_keyboard_interrupt
+_______________________ test_echo_via_pager[test8-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Writing to stdout during generator execution'
+E   assert '' == 'testtest\n'
+E     
+E     - testtest
+_______________________ test_echo_via_pager[test8- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Writing to stdout during generator execution'
+E   assert '' == 'testtest\n'
+E     
+E     - testtest
+______________________ test_echo_via_pager[test8- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Writing to stdout during generator execution'
+E   assert '' == 'testtest\n'
+E     
+E     - testtest
+_______________________ test_echo_via_pager[test9-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Writing to stderr during generator execution'
+E   assert '' == 'testtest\n'
+E     
+E     - testtest
+_______________________ test_echo_via_pager[test9- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Writing to stderr during generator execution'
+E   assert '' == 'testtest\n'
+E     
+E     - testtest
+______________________ test_echo_via_pager[test9- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Writing to stderr during generator execution'
+E   assert '' == 'testtest\n'
+E     
+E     - testtest
+=========================== short test summary info ============================
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less ]
+24 failed, 2410 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.62s
+FFFFFFFFFFFFFF                                                           [100%]
+=================================== FAILURES ===================================
+___________________ test_cli_runner_invoke_script_parameter ____________________
+tests/test_feature_click_scripted_stdin_sessions.py:15: in test_cli_runner_invoke_script_parameter
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'script'")>.exit_code
+___________________ test_dynamic_scripted_stdin_interception ___________________
+tests/test_feature_click_scripted_stdin_sessions.py:38: in test_dynamic_scripted_stdin_interception
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'script'")>.exit_code
+_________________ test_unmatched_script_prompt_error_handling __________________
+tests/test_feature_click_scripted_stdin_sessions.py:55: in test_unmatched_script_prompt_error_handling
+    with pytest.raises(RuntimeError) as exc_info:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'RuntimeError'>
+______________________ test_result_assert_output_contains ______________________
+tests/test_feature_click_scripted_stdin_sessions.py:72: in test_result_assert_output_contains
+    res_chain = result.assert_output_contains("Click testing")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'assert_output_contains'
+_________________________ test_result_assert_exit_code _________________________
+tests/test_feature_click_scripted_stdin_sessions.py:91: in test_result_assert_exit_code
+    res_chain = result.assert_exit_code(5)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'assert_exit_code'
+_______________________ test_stream_ownership_invariants _______________________
+tests/test_feature_click_scripted_stdin_sessions.py:110: in test_stream_ownership_invariants
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'script'")>.exit_code
+__________________________ test_tty_mode_integration ___________________________
+tests/test_feature_click_scripted_stdin_sessions.py:129: in test_tty_mode_integration
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'isatty'")>.exit_code
+_________________________ test_backward_compatibility __________________________
+tests/test_feature_click_scripted_stdin_sessions.py:154: in test_backward_compatibility
+    result.assert_output_contains("Echo: old_input")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'assert_output_contains'
+______________________ test_result_assert_output_matches _______________________
+tests/test_feature_click_scripted_stdin_sessions.py:171: in test_result_assert_output_matches
+    res_chain = result.assert_output_matches(r"User ID:\s+\d+")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'assert_output_matches'
+____________________ test_scripted_stream_advanced_coverage ____________________
+tests/test_feature_click_scripted_stdin_sessions.py:191: in test_scripted_stream_advanced_coverage
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'script'")>.exit_code
+___________________ test_callable_matcher_and_stderr_prompt ____________________
+tests/test_feature_click_scripted_stdin_sessions.py:214: in test_callable_matcher_and_stderr_prompt
+    result.assert_exit_code(0).assert_output_contains("ANS=yes_value")
+    ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'assert_exit_code'
+____________________ test_scripted_binary_stream_io_methods ____________________
+tests/test_feature_click_scripted_stdin_sessions.py:280: in test_scripted_binary_stream_io_methods
+    res.assert_exit_code(0).assert_output_contains("STREAM_OK")
+    ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'assert_exit_code'
+_________ test_property_scripted_session_multiturn_and_eof_invariants __________
+tests/test_feature_click_scripted_stdin_sessions.py:318: in test_property_scripted_session_multiturn_and_eof_invariants
+    res.assert_exit_code(0).assert_output_contains("JOINED=" + "|".join(answers))
+    ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'assert_exit_code'
+________________________ test_tf_1b15e0c28c5c0a1d_check ________________________
+tests/test_v_82a40218.py:6: in test_tf_1b15e0c28c5c0a1d_check
+    assert 1 == 2
+E   assert 1 == 2
+=========================== short test summary info ============================
+FAILED tests/test_feature_click_scripted_stdin_sessions.py::test_cli_runner_invoke_script_parameter
+FAILED tests/test_feature_click_scripted_stdin_sessions.py::test_dynamic_scripted_stdin_interception
+FAILED tests/test_feature_click_scripted_stdin_sessions.py::test_unmatched_script_prompt_error_handling
+FAILED tests/test_feature_click_scripted_stdin_sessions.py::test_result_assert_output_contains
+FAILED tests/test_feature_click_scripted_stdin_sessions.py::test_result_assert_exit_code
+FAILED tests/test_feature_click_scripted_stdin_sessions.py::test_stream_ownership_invariants
+FAILED tests/test_feature_click_scripted_stdin_sessions.py::test_tty_mode_integration
+FAILED tests/test_feature_click_scripted_stdin_sessions.py::test_backward_compatibility
+FAILED tests/test_feature_click_scripted_stdin_sessions.py::test_result_assert_output_matches
+FAILED tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_stream_advanced_coverage
+FAILED tests/test_feature_click_scripted_stdin_sessions.py::test_callable_matcher_and_stderr_prompt
+FAILED tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_binary_stream_io_methods
+FAILED tests/test_feature_click_scripted_stdin_sessions.py::test_property_scripted_session_multiturn_and_eof_invariants
+FAILED tests/test_v_82a40218.py::test_tf_1b15e0c28c5c0a1d_check - assert 1 == 2
+14 failed in 0.10s

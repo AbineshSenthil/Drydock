@@ -1,0 +1,14 @@
+[
+  "tests/test_feature_click_response_file_expansion.py::test_property_inline_vs_response_file_metamorphic_equivalence",
+  "tests/test_feature_click_response_file_expansion.py::test_req_01_context_settings_and_prefix",
+  "tests/test_feature_click_response_file_expansion.py::test_req_02_shell_style_quoting",
+  "tests/test_feature_click_response_file_expansion.py::test_req_03_token_stream_insertion_order",
+  "tests/test_feature_click_response_file_expansion.py::test_req_04_recursion_depth_protection",
+  "tests/test_feature_click_response_file_expansion.py::test_req_05_option_termination_marker",
+  "tests/test_feature_click_response_file_expansion.py::test_req_06_file_error_handling",
+  "tests/test_feature_click_response_file_expansion.py::test_req_07_comment_stripping",
+  "tests/test_feature_click_response_file_expansion.py::test_req_08_backward_compatibility",
+  "tests/test_feature_click_response_file_expansion.py::test_req_recursion_depth_exact_boundary",
+  "tests/test_feature_click_response_file_expansion.py::test_req_return_list_and_parser_no_context",
+  "tests/test_feature_click_response_file_expansion.py::test_req_utf8_encoding_open"
+]

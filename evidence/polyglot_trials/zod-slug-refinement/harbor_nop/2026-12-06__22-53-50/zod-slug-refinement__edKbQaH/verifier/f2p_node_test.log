@@ -1,0 +1,92 @@
+TAP version 13
+# Subtest: [REQ-02] accepts valid lowercase kebab-case slugs
+not ok 1 - [REQ-02] accepts valid lowercase kebab-case slugs
+  ---
+  duration_ms: 1.070913
+  type: 'test'
+  location: '/app/src/__tests__/test_feature_zod_slug.test.ts:2:934'
+  failureType: 'testCodeFailure'
+  error: 'import__.z.string(...).slug is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/app/src/__tests__/test_feature_zod_slug.test.ts:6:38)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: [REQ-02] [REQ-03] rejects uppercase, spaces, underscores, leading/trailing/double hyphens
+not ok 2 - [REQ-02] [REQ-03] rejects uppercase, spaces, underscores, leading/trailing/double hyphens
+  ---
+  duration_ms: 0.163467
+  type: 'test'
+  location: '/app/src/__tests__/test_feature_zod_slug.test.ts:2:1308'
+  failureType: 'testCodeFailure'
+  error: 'import__.z.string(...).slug is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/app/src/__tests__/test_feature_zod_slug.test.ts:14:38)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: [REQ-04] exposes isSlug getter
+not ok 3 - [REQ-04] exposes isSlug getter
+  ---
+  duration_ms: 1.406995
+  type: 'test'
+  location: '/app/src/__tests__/test_feature_zod_slug.test.ts:2:1944'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/app/src/__tests__/test_feature_zod_slug.test.ts:27:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: [REQ-05] composes cleanly with trim/toLowerCase and preserves existing checks
+not ok 4 - [REQ-05] composes cleanly with trim/toLowerCase and preserves existing checks
+  ---
+  duration_ms: 0.148277
+  type: 'test'
+  location: '/app/src/__tests__/test_feature_zod_slug.test.ts:2:2143'
+  failureType: 'testCodeFailure'
+  error: 'import__.z.string(...).trim(...).toLowerCase(...).slug is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/app/src/__tests__/test_feature_zod_slug.test.ts:32:59)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 325.039749

@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "tasks\\click-group-fallback-routing"
+    },
+    "trial_name": "click-group-fallback-routing__VDWuoSU",
+    "trials_dir": "evidence\\v3_live_certification\\click-group-fallback-routing\\harbor_nop\\2026-12-06__23-18-29",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "eecc1970-e65c-4b33-9978-87f7ac58ec5b"
+}

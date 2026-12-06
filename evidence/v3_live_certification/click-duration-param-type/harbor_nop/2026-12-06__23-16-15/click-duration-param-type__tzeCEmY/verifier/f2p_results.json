@@ -1,0 +1,19 @@
+{
+  "collection_errors": [],
+  "exitstatus": 1,
+  "outcomes": {
+    "tests/test_feature_click_duration_param_type.py::test_duration_already_timedelta": "failed",
+    "tests/test_feature_click_duration_param_type.py::test_duration_cli_integration": "failed",
+    "tests/test_feature_click_duration_param_type.py::test_duration_constructor_and_info_dict": "failed",
+    "tests/test_feature_click_duration_param_type.py::test_duration_fractional_units": "failed",
+    "tests/test_feature_click_duration_param_type.py::test_duration_invalid_format": "failed",
+    "tests/test_feature_click_duration_param_type.py::test_duration_iso8601_parsing": "failed",
+    "tests/test_feature_click_duration_param_type.py::test_duration_range_validation": "failed",
+    "tests/test_feature_click_duration_param_type.py::test_duration_shell_completion": "failed",
+    "tests/test_feature_click_duration_param_type.py::test_duration_shorthand_parsing": "failed",
+    "tests/test_feature_click_duration_param_type.py::test_duration_type_conversion": "failed",
+    "tests/test_feature_click_duration_param_type.py::test_duration_unit_restriction": "failed",
+    "tests/test_feature_click_duration_param_type.py::test_property_duration_algebraic_additivity_and_commutativity": "failed",
+    "tests/test_v_2cda5c79.py::test_tf_14c0906b3523f644_check": "failed"
+  }
+}

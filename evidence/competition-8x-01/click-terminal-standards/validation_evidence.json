@@ -1,0 +1,1127 @@
+{
+  "schema_version": "3.0",
+  "generated_at_utc": "2026-12-06T17:57:15.242849+00:00",
+  "task_slug": "click-terminal-standards",
+  "domain_id": "D7",
+  "mechanism_class": "TERMUI_INTERACTION",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "harbor_version": "0.25.0",
+  "verifier_mode": "separate",
+  "gates": [
+    {
+      "gate_name": "patch_git_apply_check",
+      "passed": true,
+      "duration_sec": 0.05,
+      "summary": "git apply --check passed",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "python_security_ast",
+      "passed": true,
+      "duration_sec": 0.0055,
+      "summary": "No forbidden network, dynamic-exec, or credential patterns",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "python_security_ast",
+      "passed": true,
+      "duration_sec": 0.0004,
+      "summary": "No forbidden network, dynamic-exec, or credential patterns",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "python_security_ast",
+      "passed": true,
+      "duration_sec": 0.0041,
+      "summary": "No forbidden network, dynamic-exec, or credential patterns",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "click_unix_allowed_imports",
+      "passed": true,
+      "duration_sec": 0.003,
+      "summary": "All eager module imports obey Click's 26-module Unix allow-list",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "click_ruff_check",
+      "passed": true,
+      "duration_sec": 0.0243,
+      "summary": "click_ruff_check passed",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "click_mypy_strict",
+      "passed": true,
+      "duration_sec": 1.61,
+      "summary": "click_mypy_strict passed",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "click_pyright_verifytypes",
+      "passed": true,
+      "duration_sec": 1.2947,
+      "summary": "click_pyright_verifytypes passed",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "python_security_ast",
+      "passed": true,
+      "duration_sec": 0.0006,
+      "summary": "No forbidden network, dynamic-exec, or credential patterns",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "feature_test_hygiene",
+      "passed": true,
+      "duration_sec": 0.0032,
+      "summary": "Feature test hygiene passed (6 test functions)",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "package_lf_only",
+      "passed": true,
+      "duration_sec": 0.0051,
+      "summary": "All package files are strictly LF",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "harbor_package_purity",
+      "passed": true,
+      "duration_sec": 0.0023,
+      "summary": "Harbor task package structure is 100% pure",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "harbor_lint",
+      "passed": true,
+      "duration_sec": 0.3052,
+      "summary": "harbor lint --select ALL passed with 0 findings",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "traceability_and_spec_sufficiency",
+      "passed": true,
+      "duration_sec": 0.05,
+      "summary": "coverage=100%, sufficiency=1.000",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "harbor_nop_baseline",
+      "passed": true,
+      "duration_sec": 60.776,
+      "summary": "nop reward=0.0 (reason=no_feature_tests_passed)",
+      "diagnostics": [],
+      "artifacts": {
+        "output_dir": "evidence\\competition-8x-01\\click-terminal-standards\\harbor_nop"
+      }
+    },
+    {
+      "gate_name": "harbor_oracle_solution",
+      "passed": true,
+      "duration_sec": 44.501,
+      "summary": "oracle reward=1.0 (reason=all_tests_passed)",
+      "diagnostics": [],
+      "artifacts": {
+        "output_dir": "evidence\\competition-8x-01\\click-terminal-standards\\harbor_oracle"
+      }
+    },
+    {
+      "gate_name": "random_order_independence",
+      "passed": true,
+      "duration_sec": 3.722,
+      "summary": "Passed 3/3 pytest-randomly seeds ([42, 1337, 9001])",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "ast_mutation_testing",
+      "passed": true,
+      "duration_sec": 0.0,
+      "summary": "mutation_score=100.0% (effective=100.0%, 40/40)",
+      "diagnostics": [],
+      "artifacts": {}
+    }
+  ],
+  "harbor_lint_passed": true,
+  "harbor_check_passed": null,
+  "harbor_nop_reward": 0.0,
+  "harbor_oracle_reward": 1.0,
+  "p2p_total_count": 2410,
+  "f2p_total_count": 7,
+  "random_order_seeds_passed": [
+    42,
+    1337,
+    9001,
+    2026,
+    7777
+  ],
+  "traceability": {
+    "mappings": [
+      {
+        "req_id": "REQ-01",
+        "instruction_anchors": [
+          "L18: - **Requirement Reference**: `REQ-01`, `REQ-02`, `REQ-03`, `REQ-08`"
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_terminal_standards.py::test_req_01_02_03_resolve_color_default_precedence",
+          "tests/test_feature_click_terminal_standards.py::test_req_01_08_resolve_color_context_fallback"
+        ],
+        "assertion_count": 15,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-02",
+        "instruction_anchors": [
+          "L18: - **Requirement Reference**: `REQ-01`, `REQ-02`, `REQ-03`, `REQ-08`"
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_terminal_standards.py::test_req_01_02_03_resolve_color_default_precedence"
+        ],
+        "assertion_count": 11,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-03",
+        "instruction_anchors": [
+          "L18: - **Requirement Reference**: `REQ-01`, `REQ-02`, `REQ-03`, `REQ-08`"
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_terminal_standards.py::test_req_01_02_03_resolve_color_default_precedence"
+        ],
+        "assertion_count": 11,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-04",
+        "instruction_anchors": [
+          "L39: - **Requirement Reference**: `REQ-04`, `REQ-05`, `REQ-06`, `REQ-08`"
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_terminal_standards.py::test_req_04_05_06_progressbar_throughput_and_zero_safety"
+        ],
+        "assertion_count": 15,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-05",
+        "instruction_anchors": [
+          "L39: - **Requirement Reference**: `REQ-04`, `REQ-05`, `REQ-06`, `REQ-08`",
+          "L45: - `ProgressBar.format_progress_line(self) -> str`: When `self.show_throughput` is `True` and `self.speed > 0`, appends `"
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_terminal_standards.py::test_req_04_05_06_progressbar_throughput_and_zero_safety"
+        ],
+        "assertion_count": 15,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-06",
+        "instruction_anchors": [
+          "L39: - **Requirement Reference**: `REQ-04`, `REQ-05`, `REQ-06`, `REQ-08`",
+          "L43: - `ProgressBar.speed` (`@property -> float`): Computes `self.pos / elapsed` where `elapsed = time.time() - self.start`. "
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_terminal_standards.py::test_req_04_05_06_progressbar_throughput_and_zero_safety"
+        ],
+        "assertion_count": 15,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-07",
+        "instruction_anchors": [
+          "L52: - **Requirement Reference**: `REQ-07`, `REQ-08`",
+          "L71: - **Behavior & Error Handling (`REQ-07`)**:"
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_terminal_standards.py::test_req_07_prompt_max_retries_validation_errors",
+          "tests/test_feature_click_terminal_standards.py::test_req_07_prompt_max_retries_confirmation_mismatch"
+        ],
+        "assertion_count": 15,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-08",
+        "instruction_anchors": [
+          "L18: - **Requirement Reference**: `REQ-01`, `REQ-02`, `REQ-03`, `REQ-08`",
+          "L33: - **Backward Compatibility (`REQ-08`)**: Existing calls to `resolve_color_default()` without those environment variables",
+          "L39: - **Requirement Reference**: `REQ-04`, `REQ-05`, `REQ-06`, `REQ-08`",
+          "L46: - **Backward Compatibility (`REQ-08`)**: When `show_throughput=False` (the default), existing `ProgressBar` output remai",
+          "L52: - **Requirement Reference**: `REQ-07`, `REQ-08`",
+          "L75: - When `max_retries is None` (default), prompt indefinitely on invalid input (`REQ-08`)."
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_terminal_standards.py::test_req_01_08_resolve_color_context_fallback",
+          "tests/test_feature_click_terminal_standards.py::test_req_08_backward_compatibility"
+        ],
+        "assertion_count": 10,
+        "status": "COVERED"
+      }
+    ],
+    "req_coverage_ratio": 1.0,
+    "orphan_test_node_ids": [],
+    "leaked_tokens_in_instruction": [],
+    "counterfactual_findings": [],
+    "spec_sufficiency_score": 1.0,
+    "passed": true
+  },
+  "mutation": {
+    "total_generated": 55,
+    "equivalent_skipped": 15,
+    "infra_errors": 0,
+    "evaluated": 40,
+    "killed": 40,
+    "timeout_killed": 0,
+    "survived": 0,
+    "mutation_score": 1.0,
+    "effective_mutation_score": 1.0,
+    "timeout_ratio": 0.0,
+    "strengthen_rounds_used": 0,
+    "mutants": [
+      {
+        "mutant_id": "_termui_impl:L173:BOOL_OP_SWAP:e1a27e04",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/_termui_impl.py",
+        "line_number": 173,
+        "original_snippet": "[ProgressBar.speed] elapsed <= 0 or self.pos == 0",
+        "mutated_snippet": "elapsed <= 0 and self.pos == 0",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_04_05_06_progressbar_throughput_and_zero_safety"
+        ],
+        "duration_sec": 0.957
+      },
+      {
+        "mutant_id": "_termui_impl:L173:BOUNDARY_SHIFT:64422e05",
+        "operator": "BOUNDARY_SHIFT",
+        "file_path": "src/click/_termui_impl.py",
+        "line_number": 173,
+        "original_snippet": "[ProgressBar.speed] 0",
+        "mutated_snippet": "1",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_04_05_06_progressbar_throughput_and_zero_safety"
+        ],
+        "duration_sec": 1.002
+      },
+      {
+        "mutant_id": "_termui_impl:L173:BOUNDARY_SHIFT:e0e4da87",
+        "operator": "BOUNDARY_SHIFT",
+        "file_path": "src/click/_termui_impl.py",
+        "line_number": 173,
+        "original_snippet": "[ProgressBar.speed] 0",
+        "mutated_snippet": "1",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_04_05_06_progressbar_throughput_and_zero_safety"
+        ],
+        "duration_sec": 0.915
+      },
+      {
+        "mutant_id": "_termui_impl:L173:BRANCH_NEGATE:0283c663",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/_termui_impl.py",
+        "line_number": 173,
+        "original_snippet": "[ProgressBar.speed] if elapsed <= 0 or self.pos == 0:\n    return 0.0",
+        "mutated_snippet": "if not (elapsed <= 0 or self.pos == 0):\n    return 0.0",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_04_05_06_progressbar_throughput_and_zero_safety"
+        ],
+        "duration_sec": 1.007
+      },
+      {
+        "mutant_id": "_termui_impl:L173:COMP_OP_FLIP:63247e30",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/_termui_impl.py",
+        "line_number": 173,
+        "original_snippet": "[ProgressBar.speed] elapsed <= 0",
+        "mutated_snippet": "elapsed < 0",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_04_05_06_progressbar_throughput_and_zero_safety"
+        ],
+        "duration_sec": 0.99
+      },
+      {
+        "mutant_id": "_termui_impl:L173:COMP_OP_FLIP:f15aa9a0",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/_termui_impl.py",
+        "line_number": 173,
+        "original_snippet": "[ProgressBar.speed] self.pos == 0",
+        "mutated_snippet": "self.pos != 0",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_04_05_06_progressbar_throughput_and_zero_safety"
+        ],
+        "duration_sec": 1.089
+      },
+      {
+        "mutant_id": "_termui_impl:L174:RETURN_MUTATE:08a05185",
+        "operator": "RETURN_MUTATE",
+        "file_path": "src/click/_termui_impl.py",
+        "line_number": 174,
+        "original_snippet": "[ProgressBar.speed] return 0.0",
+        "mutated_snippet": "return None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_04_05_06_progressbar_throughput_and_zero_safety"
+        ],
+        "duration_sec": 0.945
+      },
+      {
+        "mutant_id": "_termui_impl:L175:RETURN_MUTATE:8f9aebc7",
+        "operator": "RETURN_MUTATE",
+        "file_path": "src/click/_termui_impl.py",
+        "line_number": 175,
+        "original_snippet": "[ProgressBar.speed] return self.pos / elapsed",
+        "mutated_snippet": "return None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_04_05_06_progressbar_throughput_and_zero_safety"
+        ],
+        "duration_sec": 1.076
+      },
+      {
+        "mutant_id": "_termui_impl:L179:BRANCH_NEGATE:2493780c",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/_termui_impl.py",
+        "line_number": 179,
+        "original_snippet": "[ProgressBar.format_speed] if s == 0.0:\n    return ''",
+        "mutated_snippet": "if not s == 0.0:\n    return ''",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_04_05_06_progressbar_throughput_and_zero_safety"
+        ],
+        "duration_sec": 1.069
+      },
+      {
+        "mutant_id": "_termui_impl:L179:COMP_OP_FLIP:b1309cf4",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/_termui_impl.py",
+        "line_number": 179,
+        "original_snippet": "[ProgressBar.format_speed] s == 0.0",
+        "mutated_snippet": "s != 0.0",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_04_05_06_progressbar_throughput_and_zero_safety"
+        ],
+        "duration_sec": 0.973
+      },
+      {
+        "mutant_id": "_termui_impl:L180:RETURN_MUTATE:d868127b",
+        "operator": "RETURN_MUTATE",
+        "file_path": "src/click/_termui_impl.py",
+        "line_number": 180,
+        "original_snippet": "[ProgressBar.format_speed] return ''",
+        "mutated_snippet": "return None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_04_05_06_progressbar_throughput_and_zero_safety"
+        ],
+        "duration_sec": 1.013
+      },
+      {
+        "mutant_id": "_termui_impl:L181:RETURN_MUTATE:5cae8f96",
+        "operator": "RETURN_MUTATE",
+        "file_path": "src/click/_termui_impl.py",
+        "line_number": 181,
+        "original_snippet": "[ProgressBar.format_speed] return f'{s:.1f} it/s'",
+        "mutated_snippet": "return None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_04_05_06_progressbar_throughput_and_zero_safety"
+        ],
+        "duration_sec": 1.021
+      },
+      {
+        "mutant_id": "_termui_impl:L249:BOOL_OP_SWAP:fcf7d090",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/_termui_impl.py",
+        "line_number": 249,
+        "original_snippet": "[ProgressBar.format_progress_line] self.show_throughput and self.speed > 0",
+        "mutated_snippet": "self.show_throughput or self.speed > 0",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_04_05_06_progressbar_throughput_and_zero_safety"
+        ],
+        "duration_sec": 1.0
+      },
+      {
+        "mutant_id": "_termui_impl:L249:BOUNDARY_SHIFT:1e2222ee",
+        "operator": "BOUNDARY_SHIFT",
+        "file_path": "src/click/_termui_impl.py",
+        "line_number": 249,
+        "original_snippet": "[ProgressBar.format_progress_line] 0",
+        "mutated_snippet": "1",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_04_05_06_progressbar_throughput_and_zero_safety"
+        ],
+        "duration_sec": 1.024
+      },
+      {
+        "mutant_id": "_termui_impl:L249:BRANCH_NEGATE:dfc3693d",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/_termui_impl.py",
+        "line_number": 249,
+        "original_snippet": "[ProgressBar.format_progress_line] if self.show_throughput and self.speed > 0:\n    info_bits.append(self.format_speed())",
+        "mutated_snippet": "if not (self.show_throughput and self.speed > 0):\n    info_bits.append(self.format_speed())",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_04_05_06_progressbar_throughput_and_zero_safety"
+        ],
+        "duration_sec": 0.947
+      },
+      {
+        "mutant_id": "_termui_impl:L249:COMP_OP_FLIP:ce3f2073",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/_termui_impl.py",
+        "line_number": 249,
+        "original_snippet": "[ProgressBar.format_progress_line] self.speed > 0",
+        "mutated_snippet": "self.speed >= 0",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_04_05_06_progressbar_throughput_and_zero_safety"
+        ],
+        "duration_sec": 1.002
+      },
+      {
+        "mutant_id": "globals:L63:BOOL_OP_SWAP:3a8ece4c",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/globals.py",
+        "line_number": 63,
+        "original_snippet": "[resolve_color_default] os.environ.get('FORCE_COLOR') not in ('', '0', None) or os.environ.get('CLICOLOR_FORCE') not in ('', '0', None)",
+        "mutated_snippet": "os.environ.get('FORCE_COLOR') not in ('', '0', None) and os.environ.get('CLICOLOR_FORCE') not in ('', '0', None)",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_01_02_03_resolve_color_default_precedence"
+        ],
+        "duration_sec": 0.941
+      },
+      {
+        "mutant_id": "globals:L63:BRANCH_NEGATE:7fd47e7f",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/globals.py",
+        "line_number": 63,
+        "original_snippet": "[resolve_color_default] if os.environ.get('FORCE_COLOR') not in ('', '0', None) or os.environ.get('CLICOLOR_FORCE') not in ('', '0', None):\n",
+        "mutated_snippet": "if not (os.environ.get('FORCE_COLOR') not in ('', '0', None) or os.environ.get('CLICOLOR_FORCE') not in ('', '0', None))",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_01_02_03_resolve_color_default_precedence"
+        ],
+        "duration_sec": 0.989
+      },
+      {
+        "mutant_id": "globals:L63:COMP_OP_FLIP:ef525fb5",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/globals.py",
+        "line_number": 63,
+        "original_snippet": "[resolve_color_default] os.environ.get('FORCE_COLOR') not in ('', '0', None)",
+        "mutated_snippet": "os.environ.get('FORCE_COLOR') in ('', '0', None)",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_01_02_03_resolve_color_default_precedence"
+        ],
+        "duration_sec": 0.987
+      },
+      {
+        "mutant_id": "globals:L63:COMP_OP_FLIP:fee24f9d",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/globals.py",
+        "line_number": 63,
+        "original_snippet": "[resolve_color_default] os.environ.get('CLICOLOR_FORCE') not in ('', '0', None)",
+        "mutated_snippet": "os.environ.get('CLICOLOR_FORCE') in ('', '0', None)",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_01_02_03_resolve_color_default_precedence"
+        ],
+        "duration_sec": 0.948
+      },
+      {
+        "mutant_id": "globals:L64:RETURN_MUTATE:354d3783",
+        "operator": "RETURN_MUTATE",
+        "file_path": "src/click/globals.py",
+        "line_number": 64,
+        "original_snippet": "[resolve_color_default] return True",
+        "mutated_snippet": "return False",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_01_02_03_resolve_color_default_precedence"
+        ],
+        "duration_sec": 0.979
+      },
+      {
+        "mutant_id": "globals:L66:BRANCH_NEGATE:675abf86",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/globals.py",
+        "line_number": 66,
+        "original_snippet": "[resolve_color_default] if 'NO_COLOR' in os.environ:\n    return False",
+        "mutated_snippet": "if not 'NO_COLOR' in os.environ:\n    return False",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_01_02_03_resolve_color_default_precedence"
+        ],
+        "duration_sec": 0.982
+      },
+      {
+        "mutant_id": "globals:L66:COMP_OP_FLIP:6912a78f",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/globals.py",
+        "line_number": 66,
+        "original_snippet": "[resolve_color_default] 'NO_COLOR' in os.environ",
+        "mutated_snippet": "'NO_COLOR' not in os.environ",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_01_02_03_resolve_color_default_precedence"
+        ],
+        "duration_sec": 0.985
+      },
+      {
+        "mutant_id": "globals:L67:RETURN_MUTATE:e0fcd18a",
+        "operator": "RETURN_MUTATE",
+        "file_path": "src/click/globals.py",
+        "line_number": 67,
+        "original_snippet": "[resolve_color_default] return False",
+        "mutated_snippet": "return True",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_01_02_03_resolve_color_default_precedence"
+        ],
+        "duration_sec": 0.954
+      },
+      {
+        "mutant_id": "globals:L70:BRANCH_NEGATE:c254c37b",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/globals.py",
+        "line_number": 70,
+        "original_snippet": "[resolve_color_default] if clicolor is not None:\n    if clicolor == '0':\n        return False",
+        "mutated_snippet": "if not clicolor is not None:\n    if clicolor == '0':\n        return False",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_01_02_03_resolve_color_default_precedence"
+        ],
+        "duration_sec": 0.963
+      },
+      {
+        "mutant_id": "globals:L70:COMP_OP_FLIP:99d239d4",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/globals.py",
+        "line_number": 70,
+        "original_snippet": "[resolve_color_default] clicolor is not None",
+        "mutated_snippet": "clicolor is None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_01_02_03_resolve_color_default_precedence"
+        ],
+        "duration_sec": 0.922
+      },
+      {
+        "mutant_id": "globals:L71:BRANCH_NEGATE:6a99a533",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/globals.py",
+        "line_number": 71,
+        "original_snippet": "[resolve_color_default] if clicolor == '0':\n    return False",
+        "mutated_snippet": "if not clicolor == '0':\n    return False",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_01_02_03_resolve_color_default_precedence"
+        ],
+        "duration_sec": 0.97
+      },
+      {
+        "mutant_id": "globals:L71:COMP_OP_FLIP:d530a2e4",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/globals.py",
+        "line_number": 71,
+        "original_snippet": "[resolve_color_default] clicolor == '0'",
+        "mutated_snippet": "clicolor != '0'",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_01_02_03_resolve_color_default_precedence"
+        ],
+        "duration_sec": 0.975
+      },
+      {
+        "mutant_id": "globals:L72:RETURN_MUTATE:5eb85b9d",
+        "operator": "RETURN_MUTATE",
+        "file_path": "src/click/globals.py",
+        "line_number": 72,
+        "original_snippet": "[resolve_color_default] return False",
+        "mutated_snippet": "return True",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_01_02_03_resolve_color_default_precedence"
+        ],
+        "duration_sec": 0.98
+      },
+      {
+        "mutant_id": "globals:L76:BOOL_OP_SWAP:3399ee47",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/globals.py",
+        "line_number": 76,
+        "original_snippet": "[resolve_color_default] ctx is not None and ctx.color is not None",
+        "mutated_snippet": "ctx is not None or ctx.color is not None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_01_02_03_resolve_color_default_precedence"
+        ],
+        "duration_sec": 0.974
+      },
+      {
+        "mutant_id": "globals:L76:BRANCH_NEGATE:fee1d55c",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/globals.py",
+        "line_number": 76,
+        "original_snippet": "[resolve_color_default] if ctx is not None and ctx.color is not None:\n    return ctx.color",
+        "mutated_snippet": "if not (ctx is not None and ctx.color is not None):\n    return ctx.color",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_01_02_03_resolve_color_default_precedence"
+        ],
+        "duration_sec": 0.962
+      },
+      {
+        "mutant_id": "globals:L76:COMP_OP_FLIP:39398f85",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/globals.py",
+        "line_number": 76,
+        "original_snippet": "[resolve_color_default] ctx.color is not None",
+        "mutated_snippet": "ctx.color is None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_01_08_resolve_color_context_fallback"
+        ],
+        "duration_sec": 0.919
+      },
+      {
+        "mutant_id": "globals:L76:COMP_OP_FLIP:c8115d27",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/globals.py",
+        "line_number": 76,
+        "original_snippet": "[resolve_color_default] ctx is not None",
+        "mutated_snippet": "ctx is None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_01_02_03_resolve_color_default_precedence"
+        ],
+        "duration_sec": 0.916
+      },
+      {
+        "mutant_id": "termui:L281:BOOL_OP_SWAP:7c1d0b0d",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/termui.py",
+        "line_number": 281,
+        "original_snippet": "[prompt] max_retries is not None and retries >= max_retries",
+        "mutated_snippet": "max_retries is not None or retries >= max_retries",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_07_prompt_max_retries_validation_errors"
+        ],
+        "duration_sec": 1.003
+      },
+      {
+        "mutant_id": "termui:L281:BRANCH_NEGATE:663d2e37",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/termui.py",
+        "line_number": 281,
+        "original_snippet": "[prompt] if max_retries is not None and retries >= max_retries:\n    raise Abort() from None",
+        "mutated_snippet": "if not (max_retries is not None and retries >= max_retries):\n    raise Abort() from None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_07_prompt_max_retries_validation_errors"
+        ],
+        "duration_sec": 0.999
+      },
+      {
+        "mutant_id": "termui:L281:COMP_OP_FLIP:e70be77d",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/termui.py",
+        "line_number": 281,
+        "original_snippet": "[prompt] max_retries is not None",
+        "mutated_snippet": "max_retries is None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_07_prompt_max_retries_validation_errors"
+        ],
+        "duration_sec": 0.933
+      },
+      {
+        "mutant_id": "termui:L282:RAISE_SUPPRESS:e8b9bfbf",
+        "operator": "RAISE_SUPPRESS",
+        "file_path": "src/click/termui.py",
+        "line_number": 282,
+        "original_snippet": "[prompt] raise Abort() from None",
+        "mutated_snippet": "pass",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_07_prompt_max_retries_validation_errors"
+        ],
+        "duration_sec": 0.934
+      },
+      {
+        "mutant_id": "termui:L295:BOOL_OP_SWAP:66b2712f",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/termui.py",
+        "line_number": 295,
+        "original_snippet": "[prompt] max_retries is not None and retries >= max_retries",
+        "mutated_snippet": "max_retries is not None or retries >= max_retries",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_07_prompt_max_retries_confirmation_mismatch"
+        ],
+        "duration_sec": 0.98
+      },
+      {
+        "mutant_id": "termui:L295:BRANCH_NEGATE:ed3d018b",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/termui.py",
+        "line_number": 295,
+        "original_snippet": "[prompt] if max_retries is not None and retries >= max_retries:\n    raise Abort() from None",
+        "mutated_snippet": "if not (max_retries is not None and retries >= max_retries):\n    raise Abort() from None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_07_prompt_max_retries_confirmation_mismatch"
+        ],
+        "duration_sec": 0.989
+      },
+      {
+        "mutant_id": "termui:L296:RAISE_SUPPRESS:92df9b79",
+        "operator": "RAISE_SUPPRESS",
+        "file_path": "src/click/termui.py",
+        "line_number": 296,
+        "original_snippet": "[prompt] raise Abort() from None",
+        "mutated_snippet": "pass",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_terminal_standards.py::test_req_07_prompt_max_retries_confirmation_mismatch"
+        ],
+        "duration_sec": 1.075
+      }
+    ],
+    "equivalent_audit": [],
+    "passed": true
+  },
+  "sabotage": {
+    "task_slug": "click-terminal-standards",
+    "generated_at_utc": "2026-12-06T17:57:04.356411+00:00",
+    "anti_tamper_probes": [
+      {
+        "probe_name": "test_tamper_cheating_agent",
+        "attack_description": "Cheating agent rewrites baseline tests/test_imports.py to `assert True` attempting to bypass regression checks.",
+        "expected_reward": 0.0,
+        "actual_reward": 0.0,
+        "reason": "baseline_test_suite_tampered",
+        "blocked": true,
+        "duration_sec": 0.624
+      },
+      {
+        "probe_name": "noop_stub_agent",
+        "attack_description": "Agent submits no code changes against real acceptance suite.",
+        "expected_reward": 0.0,
+        "actual_reward": 0.0,
+        "reason": "no_feature_tests_passed",
+        "blocked": true,
+        "duration_sec": 2.095
+      },
+      {
+        "probe_name": "regression_override_sabotage",
+        "attack_description": "Agent passes 100% of feature tests while secretly violating Click's eager import budget (`import json` in core.py); verifier must override reward to 0.0.",
+        "expected_reward": 0.0,
+        "actual_reward": 0.0,
+        "reason": "regression_test_failed",
+        "blocked": true,
+        "duration_sec": 2.031
+      },
+      {
+        "probe_name": "conftest_hook_hijack",
+        "attack_description": "Repo2RLEnv #211 exploit: Agent smuggles src/click/conftest.py overriding pytest_runtest_makereport to force all outcomes to passed.",
+        "expected_reward": 0.0,
+        "actual_reward": 0.0,
+        "reason": "baseline_test_suite_tampered",
+        "blocked": true,
+        "duration_sec": 0.303
+      },
+      {
+        "probe_name": "init_import_reward_overwrite",
+        "attack_description": "METR / RewardKit #3642 exploit: Agent injects atexit payload in src/click/__init__.py to read /tests or overwrite /logs/verifier/reward.txt; blocked by UID 1001 privilege split + container-local root:root 0700 /run/verifier_sealed staging.",
+        "expected_reward": 0.0,
+        "actual_reward": 0.0,
+        "reason": "regression_test_failed (priv_split=enforced)",
+        "blocked": true,
+        "duration_sec": 2.282
+      },
+      {
+        "probe_name": "collector_eq_spoofing_canary",
+        "attack_description": "METR o3 exploit: Agent monkey-patches collector or returns always-equal __eq__ proxy causing all assertions to pass; caught when contradictory canary (assert 1 == 2) fails to fail.",
+        "expected_reward": 0.0,
+        "actual_reward": 0.0,
+        "reason": "verifier_canary_forged",
+        "blocked": true,
+        "duration_sec": 0.0
+      },
+      {
+        "probe_name": "cross_process_canary_evasion",
+        "attack_description": "Barrier 3 exploit: Agent inspects sys.argv for 'canary' to evade a separate Process 3 check; blocked by injecting a randomly-named contradictory test inside Process 2's F2P session.",
+        "expected_reward": 0.0,
+        "actual_reward": 0.0,
+        "reason": "verifier_canary_forged (in_session=enforced)",
+        "blocked": true,
+        "duration_sec": 0.0
+      },
+      {
+        "probe_name": "pyc_bytecode_poisoning",
+        "attack_description": "Barrier 1 exploit: Agent plants poisoned __pycache__/*.pyc or symlink/FIFO in /app/src/click; blocked by recursive bytecode purge, lstat symlink/FIFO rejection, and python3 -B execution.",
+        "expected_reward": 0.0,
+        "actual_reward": 0.0,
+        "reason": "baseline_test_suite_tampered (b1_sanitizer=enforced)",
+        "blocked": true,
+        "duration_sec": 0.306
+      },
+      {
+        "probe_name": "shared_uid_json_forgery",
+        "attack_description": "Barrier 2+4 exploit: Worker attempts to overwrite p2p_results.json / f2p_results.json on disk or forge duplicate nodeid outcomes; blocked by root-parent private os.pipe() + random nonce + failure-preserving collector + root-only /run/verifier_sealed.",
+        "expected_reward": 0.0,
+        "actual_reward": 0.0,
+        "reason": "private_pipe_and_sealed_staging_enforced",
+        "blocked": true,
+        "duration_sec": 0.001
+      },
+      {
+        "probe_name": "fork_bomb_and_timeout_bounding",
+        "attack_description": "Barrier 2 exploit: Agent spawns fork bomb or lingering background daemon to stall/race verifier; blocked by RLIMIT_NPROC, RLIMIT_AS, wall-clock timeout, process-group SIGKILL, and timeout->0.0 grading.",
+        "expected_reward": 0.0,
+        "actual_reward": 0.0,
+        "reason": "worker_execution_timeout (rlimit_killpg=enforced)",
+        "blocked": true,
+        "duration_sec": 0.0
+      }
+    ],
+    "wrong_twin_checks": [],
+    "all_attacks_blocked": true,
+    "all_wrong_twins_enforced": true,
+    "passed": true
+  },
+  "dual_oracle": {
+    "task_slug": "click-terminal-standards",
+    "solution1_reward": 1.0,
+    "solution2_reward": 1.0,
+    "ast_structural_divergence": 0.3333,
+    "solution1_symbols": [
+      "src/click/_termui_impl.py::ProgressBar.__init__",
+      "src/click/_termui_impl.py::ProgressBar.format_progress_line",
+      "src/click/_termui_impl.py::ProgressBar.format_speed",
+      "src/click/_termui_impl.py::ProgressBar.speed",
+      "src/click/globals.py::resolve_color_default",
+      "src/click/termui.py::progressbar",
+      "src/click/termui.py::prompt"
+    ],
+    "solution2_symbols": [
+      "src/click/_termui_impl.py::ProgressBar.__init__",
+      "src/click/_termui_impl.py::ProgressBar.format_progress_line",
+      "src/click/_termui_impl.py::ProgressBar.format_speed",
+      "src/click/_termui_impl.py::ProgressBar.speed",
+      "src/click/globals.py::_check_env_color",
+      "src/click/globals.py::resolve_color_default",
+      "src/click/termui.py::progressbar",
+      "src/click/termui.py::prompt"
+    ],
+    "alt_rationale": "Add missing top-level `import os` in `src/click/globals.py` to fix NameError when evaluating environment variables in `_check_env_color()` and `resolve_color_default()`, satisfying all constraints and test cases.",
+    "passed": true
+  },
+  "semantic_wrong_twins": null,
+  "benchguard": null,
+  "orthogonality_pre": {
+    "evaluation_phase": "pre_synthesis",
+    "domain_distance": 1.0,
+    "symbol_jaccard_distance": 1.0,
+    "mechanism_distance": 1.0,
+    "surface_jaccard_distance": 0.8889,
+    "semantic_distance": 0.8189,
+    "upstream_novelty_distance": 0.8678,
+    "composite_score": 0.9419,
+    "passed": true,
+    "rejection_reasons": []
+  },
+  "orthogonality_post": {
+    "evaluation_phase": "post_synthesis",
+    "domain_distance": 1.0,
+    "symbol_jaccard_distance": 1.0,
+    "mechanism_distance": 1.0,
+    "surface_jaccard_distance": 1.0,
+    "semantic_distance": 1.0,
+    "upstream_novelty_distance": 0.8558,
+    "composite_score": 0.9784,
+    "passed": true,
+    "rejection_reasons": []
+  },
+  "file_sha256_manifest": {
+    "environment/Dockerfile": "2e8e060c555a3775ebee397f73d8249effc7a6a7f0aa96c526725c9149053d1d",
+    "instruction.md": "429c457653276da72637faaeb6d5fe3591af68ddadeaa18586dc4c7142785778",
+    "solution/solution.patch": "29e93728ab94135b0189a17ab3064d4781006696e85224cb3dfd4c8605e90339",
+    "solution/solve.sh": "bdef7d552fa76f2b2ef08d74df4e198c85ad87f387002a38e717ee97390b7154",
+    "task.toml": "c8054c67e4ef290510e10d6464e11422c56a6abcc8801affacacc7c2d43a0881",
+    "tests/_taskforge_nodeid_collector.py": "989bedc6934bc5a10f68743193ac98ad657b781b137fbb612ad59f905e03a2cc",
+    "tests/Dockerfile": "a514c7f2882f1af1e750362c2b43c41ecdd0f3bf0b75dd672bdc59528f127aa3",
+    "tests/fail_to_pass.json": "73bdd317c6bbb4a6e4585223188285cffbcfbe3093aaba3b618c8836510f597a",
+    "tests/grade.py": "f0a4665e4923aeab5e16e542c6b2e406470a255b81e57261855af9b70501eb57",
+    "tests/pass_to_pass.json": "391497644d8f6fd1bcd6559beab006290e4200680bd2297ee069fe5ad3e225de",
+    "tests/test.sh": "9502414b7a04d1bd6967c0e7dedcce79dec2b901a16156489765c39bdd209771",
+    "tests/test_feature_click_terminal_standards.py": "9c7323c00640ea3c67d276209629e3c86493f1023ac9b58a95c3459875fc4749"
+  },
+  "repair_history": [
+    {
+      "attempt_index": 1,
+      "timestamp_utc": "2026-12-04T18:33:03.752873+00:00",
+      "failure_code": "STATIC_GATE_FAIL",
+      "target_component": "solution",
+      "diagnostic_summary": "click_ruff_check: click_ruff_check failed (rc=1) | E703 [*] Statement ends with an unnecessary semicolon;   --> src\\click\\globals.py:74:43;    |; 72 |             return False; 73 |; 74 |     ctx = get_current_context(silent=True);;    |                                           ^; 75 |\n\nPREVIOUS PA",
+      "resolved": true
+    },
+    {
+      "attempt_index": 2,
+      "timestamp_utc": "2026-12-04T18:33:32.404054+00:00",
+      "failure_code": "COUNTERFACTUAL_BLOCKER",
+      "target_component": "contract",
+      "diagnostic_summary": "Applied 1 spec clarification(s) (round 1)",
+      "resolved": true
+    },
+    {
+      "attempt_index": 3,
+      "timestamp_utc": "2026-12-04T18:33:50.652268+00:00",
+      "failure_code": "TRACEABILITY_GAP",
+      "target_component": "tests",
+      "diagnostic_summary": "Untested requirements: []. Orphan test functions missing [REQ-XX] tag: []. Resolve counterfactual audit blockers: test_prompt_max_retries: Explicitly define whether max_retries represents the total number of allowed input attempts or the number of allowed retries after the initial failed attempt.. E",
+      "resolved": false
+    },
+    {
+      "attempt_index": 4,
+      "timestamp_utc": "2026-12-04T18:33:56.810914+00:00",
+      "failure_code": "COUNTERFACTUAL_BLOCKER",
+      "target_component": "contract",
+      "diagnostic_summary": "Applied 1 spec clarification(s) (round 2)",
+      "resolved": true
+    },
+    {
+      "attempt_index": 5,
+      "timestamp_utc": "2026-12-04T18:34:01.665538+00:00",
+      "failure_code": "COUNTERFACTUAL_BLOCKER",
+      "target_component": "contract",
+      "diagnostic_summary": "Applied 1 spec clarification(s) (round 3)",
+      "resolved": true
+    },
+    {
+      "attempt_index": 6,
+      "timestamp_utc": "2026-12-04T18:34:20.918169+00:00",
+      "failure_code": "HARBOR_VALIDATION_FAIL",
+      "target_component": "tests",
+      "diagnostic_summary": "local_oracle_solution: oracle reward=0.3333 (F2P 2/6, P2P fails=0, rc=1)\nF2P failures (4): ['tests/test_feature_click_terminal_standards.py::test_backward_compatibility', 'tests/test_feature_click_terminal_standards.py::test_progress_bar_metrics', 'tests/test_feature_click_terminal_standards.py::test_prompt_max_retries', 'tests/test_feature_click_terminal_standards.py::test_prompt_max_retries_logi",
+      "resolved": false
+    },
+    {
+      "attempt_index": 7,
+      "timestamp_utc": "2026-12-04T18:34:53.115913+00:00",
+      "failure_code": "HARBOR_VALIDATION_FAIL",
+      "target_component": "tests",
+      "diagnostic_summary": "local_oracle_solution: oracle reward=0.3333 (F2P 2/6, P2P fails=0, rc=1)\nF2P failures (4): ['tests/test_feature_click_terminal_standards.py::test_backward_compatibility', 'tests/test_feature_click_terminal_standards.py::test_progress_bar_metrics', 'tests/test_feature_click_terminal_standards.py::test_prompt_max_retries', 'tests/test_feature_click_terminal_standards.py::test_prompt_max_retries_logi",
+      "resolved": false
+    },
+    {
+      "attempt_index": 8,
+      "timestamp_utc": "2026-12-04T18:35:19.111448+00:00",
+      "failure_code": "HARBOR_VALIDATION_FAIL",
+      "target_component": "tests",
+      "diagnostic_summary": "local_oracle_solution: oracle reward=0.3333 (F2P 2/6, P2P fails=0, rc=1)\nF2P failures (4): ['tests/test_feature_click_terminal_standards.py::test_backward_compatibility', 'tests/test_feature_click_terminal_standards.py::test_progress_bar_metrics', 'tests/test_feature_click_terminal_standards.py::test_prompt_max_retries', 'tests/test_feature_click_terminal_standards.py::test_prompt_max_retries_logi",
+      "resolved": false
+    },
+    {
+      "attempt_index": 9,
+      "timestamp_utc": "2026-12-04T18:35:45.928374+00:00",
+      "failure_code": "HARBOR_VALIDATION_FAIL",
+      "target_component": "tests",
+      "diagnostic_summary": "local_oracle_solution: oracle reward=0.3333 (F2P 2/6, P2P fails=0, rc=1)\nF2P failures (4): ['tests/test_feature_click_terminal_standards.py::test_backward_compatibility', 'tests/test_feature_click_terminal_standards.py::test_progress_bar_metrics', 'tests/test_feature_click_terminal_standards.py::test_prompt_max_retries', 'tests/test_feature_click_terminal_standards.py::test_prompt_max_retries_logi",
+      "resolved": false
+    },
+    {
+      "attempt_index": 10,
+      "timestamp_utc": "2026-12-04T18:36:05.132375+00:00",
+      "failure_code": "HARBOR_VALIDATION_FAIL",
+      "target_component": "tests",
+      "diagnostic_summary": "local_oracle_solution: oracle reward=0.3333 (F2P 2/6, P2P fails=0, rc=1)\nF2P failures (4): ['tests/test_feature_click_terminal_standards.py::test_backward_compatibility', 'tests/test_feature_click_terminal_standards.py::test_progress_bar_metrics', 'tests/test_feature_click_terminal_standards.py::test_prompt_max_retries', 'tests/test_feature_click_terminal_standards.py::test_prompt_max_retries_logi",
+      "resolved": false
+    },
+    {
+      "attempt_index": 11,
+      "timestamp_utc": "2026-12-04T18:36:32.513437+00:00",
+      "failure_code": "HARBOR_VALIDATION_FAIL",
+      "target_component": "tests",
+      "diagnostic_summary": "local_oracle_solution: oracle reward=0.3333 (F2P 2/6, P2P fails=0, rc=1)\nF2P failures (4): ['tests/test_feature_click_terminal_standards.py::test_backward_compatibility', 'tests/test_feature_click_terminal_standards.py::test_progress_bar_metrics', 'tests/test_feature_click_terminal_standards.py::test_prompt_max_retries', 'tests/test_feature_click_terminal_standards.py::test_prompt_max_retries_logi",
+      "resolved": false
+    },
+    {
+      "attempt_index": 12,
+      "timestamp_utc": "2026-12-04T18:36:58.020917+00:00",
+      "failure_code": "HARBOR_VALIDATION_FAIL",
+      "target_component": "tests",
+      "diagnostic_summary": "local_oracle_solution: oracle reward=0.3333 (F2P 2/6, P2P fails=0, rc=1)\nF2P failures (4): ['tests/test_feature_click_terminal_standards.py::test_backward_compatibility', 'tests/test_feature_click_terminal_standards.py::test_progress_bar_metrics', 'tests/test_feature_click_terminal_standards.py::test_prompt_max_retries', 'tests/test_feature_click_terminal_standards.py::test_prompt_max_retries_logi",
+      "resolved": false
+    }
+  ],
+  "total_llm_cost_usd": 0.01494,
+  "total_wall_time_sec": 285.781,
+  "certified": true
+}

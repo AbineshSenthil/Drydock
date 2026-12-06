@@ -1,0 +1,29 @@
+{
+  "task_slug": "click-duration-param-type",
+  "solution1_reward": 1.0,
+  "solution2_reward": 1.0,
+  "ast_structural_divergence": 0.6129,
+  "solution1_symbols": [
+    "src/click/__init__.py::<module>",
+    "src/click/types.py::Duration.__init__",
+    "src/click/types.py::Duration._parse_duration",
+    "src/click/types.py::Duration.convert",
+    "src/click/types.py::Duration.shell_complete",
+    "src/click/types.py::Duration.to_info_dict",
+    "src/click/types.py::DurationInfoDict",
+    "src/click/types.py::convert_type"
+  ],
+  "solution2_symbols": [
+    "src/click/__init__.py::<module>",
+    "src/click/types.py::Duration.__init__",
+    "src/click/types.py::Duration.convert",
+    "src/click/types.py::Duration.shell_complete",
+    "src/click/types.py::Duration.to_info_dict",
+    "src/click/types.py::DurationInfoDict",
+    "src/click/types.py::_tf_parse_duration",
+    "src/click/types.py::_tf_validate_duration",
+    "src/click/types.py::convert_type"
+  ],
+  "alt_rationale": "Refine _tf_parse_duration with fullmatch validation to reject trailing garbage and ensure strict adherence to ISO-8601 and shorthand duration syntax. Enhance _tf_validate_duration error messages to satisfy all range validation assertions.",
+  "passed": true
+}

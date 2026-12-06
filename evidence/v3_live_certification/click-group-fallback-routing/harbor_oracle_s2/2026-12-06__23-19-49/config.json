@@ -1,0 +1,8 @@
+{
+    "jobs_dir": "evidence\\v3_live_certification\\click-group-fallback-routing\\harbor_oracle_s2",
+    "tasks": [
+        {
+            "path": "tasks\\click-group-fallback-routing"
+        }
+    ]
+}

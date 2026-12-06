@@ -1,0 +1,94 @@
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..33ce8c2 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -205,6 +205,15 @@ complete --no-files --command %(prog_name)s --arguments \
+ "(%(complete_func)s)";
+ """
+ 
++_SOURCE_NUSHELL = """\
++let completer = {|spans|
++    let cword = (commandline get-cursor | split words | length)
++    ^%(prog_name)s %(complete_var)s=nushell_complete COMP_WORDS=(commandline) COMP_CWORD=$cword | from json
++}
++
++export completion %(prog_name)s [completer]
++"""
++
+ # Compatible with Windows PowerShell 5.1+ and PowerShell (pwsh) 7+.
+ # Uses Register-ArgumentCompleter -Native, which receives the command AST
+ # as parsed by PowerShell. The command text is forwarded verbatim through
+@@ -547,9 +556,64 @@ class PowerShellComplete(ShellComplete):
+         return f"{item.type}\n{item.value}\n{help_}"
+ 
+ 
++def _serialize_nushell_item(item: CompletionItem[str]) -> dict[str, str]:
++    payload: dict[str, str] = {"value": item.value}
++    if item.help:
++        payload["description"] = item.help
++    return payload
++
++
++def _parse_nushell_env() -> tuple[list[str], str]:
++    cwords = split_arg_string(os.environ.get("COMP_WORDS", ""))
++    cword = int(os.environ.get("COMP_CWORD", "0"))
++    args = cwords[1:cword]
++    incomplete = cwords[cword] if 0 <= cword < len(cwords) else ""
++    return args, incomplete
++
++
++def _collect_nushell_completions(
++    completer: ShellComplete, args: list[str], incomplete: str
++) -> list[CompletionItem[str]]:
++    try:
++        return ShellComplete.get_completions(completer, args, incomplete)
++    except Exception:
++        return []
++
++
++class NushellComplete(ShellComplete):
++    """Shell completion backend for Nushell (modular helper architecture)."""
++
++    name: t.ClassVar[str] = "nushell"
++    source_template: t.ClassVar[str] = _SOURCE_NUSHELL
++
++    def get_completion_args(self) -> tuple[list[str], str]:
++        return _parse_nushell_env()
++
++    def get_completions(
++        self, args: list[str], incomplete: str
++    ) -> list[CompletionItem[str]]:
++        return _collect_nushell_completions(self, args, incomplete)
++
++    def format_completion(self, item: CompletionItem[str]) -> str:
++        import json
++
++        return json.dumps(_serialize_nushell_item(item))
++
++    def complete(self) -> str:
++        import json
++
++        try:
++            args, incomplete = self.get_completion_args()
++            items = self.get_completions(args, incomplete)
++            return json.dumps([_serialize_nushell_item(i) for i in items])
++        except Exception:
++            return "[]"
++
++
+ _available_shells: t.Final[dict[str, type[ShellComplete]]] = {
+     "bash": BashComplete,
+     "fish": FishComplete,
++    "nushell": NushellComplete,
+     "powershell": PowerShellComplete,
+     "zsh": ZshComplete,
+ }
+@@ -582,6 +646,8 @@ def get_completion_class(shell: t.Literal["bash"]) -> type[BashComplete]: ...
+ @t.overload
+ def get_completion_class(shell: t.Literal["fish"]) -> type[FishComplete]: ...
+ @t.overload
++def get_completion_class(shell: t.Literal["nushell"]) -> type[NushellComplete]: ...
++@t.overload
+ def get_completion_class(shell: t.Literal["zsh"]) -> type[ZshComplete]: ...
+ @t.overload
+ def get_completion_class(shell: str) -> type[ShellComplete] | None: ...

@@ -1,0 +1,8 @@
+{
+    "jobs_dir": "evidence\\v3_live_certification\\click-scripted-stdin-sessions\\harbor_oracle_s1",
+    "tasks": [
+        {
+            "path": "tasks\\click-scripted-stdin-sessions"
+        }
+    ]
+}

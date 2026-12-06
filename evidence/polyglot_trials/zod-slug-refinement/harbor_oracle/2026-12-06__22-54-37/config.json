@@ -1,0 +1,9 @@
+{
+    "job_name": "2026-12-06__22-54-37",
+    "jobs_dir": "evidence\\polyglot_trials\\zod-slug-refinement\\harbor_oracle",
+    "tasks": [
+        {
+            "path": "examples\\generalization_proof\\zod-slug-refinement"
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "tasks\\click-scripted-stdin-sessions"
+    },
+    "trial_name": "click-scripted-stdin-sessions__UmxT9pq",
+    "trials_dir": "evidence\\v3_live_certification\\click-scripted-stdin-sessions\\harbor_nop\\2026-12-06__23-20-38",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "2ca62665-9e33-4b51-a2e1-7dc6675c53eb"
+}

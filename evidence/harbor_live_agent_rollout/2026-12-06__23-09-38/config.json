@@ -1,0 +1,15 @@
+{
+    "job_name": "2026-12-06__23-09-38",
+    "jobs_dir": "evidence\\harbor_live_agent_rollout",
+    "agents": [
+        {
+            "name": "terminus-2",
+            "model_name": "gemini/gemini-3.5-flash-lite"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks\\click-duration-param-type"
+        }
+    ]
+}

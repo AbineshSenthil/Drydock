@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "tasks\\click-terminal-standards"
+    },
+    "trial_name": "click-terminal-standards__fYGuemN",
+    "trials_dir": "evidence\\v3_live_certification\\click-terminal-standards\\harbor_nop\\2026-12-06__23-20-46",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "d265e1b6-881f-42ba-8dcf-90def1af33c8"
+}

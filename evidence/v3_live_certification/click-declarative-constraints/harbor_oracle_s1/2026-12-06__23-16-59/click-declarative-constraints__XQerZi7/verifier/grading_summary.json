@@ -1,0 +1,17 @@
+{
+  "tampered": false,
+  "timed_out": false,
+  "canary_verified": true,
+  "canary_nodeid": "tests/test_v_8f24947d.py::test_tf_95063985366d5b49_check",
+  "p2p_expected_count": 2410,
+  "f2p_expected_count": 10,
+  "p2p_rc": 1,
+  "f2p_rc": 1,
+  "canary_rc": 1,
+  "p2p_passed": 2410,
+  "p2p_failed_nodeids": [],
+  "f2p_passed": 10,
+  "f2p_failed_nodeids": [],
+  "reason": "all_tests_passed",
+  "reward": 1.0
+}

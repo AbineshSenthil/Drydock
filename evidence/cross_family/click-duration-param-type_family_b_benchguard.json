@@ -1,0 +1,10 @@
+{
+  "task_slug": "click-duration-param-type",
+  "generated_at_utc": "2026-12-06T17:21:29.235752+00:00",
+  "auditor_model": "ollama/qwen2.5-coder:3b",
+  "findings": [],
+  "must_fix_count": 0,
+  "should_fix_count": 0,
+  "no_fix_count": 0,
+  "passed": true
+}

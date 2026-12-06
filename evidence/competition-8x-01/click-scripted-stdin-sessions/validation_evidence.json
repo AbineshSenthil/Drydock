@@ -1,0 +1,1164 @@
+{
+  "schema_version": "3.0",
+  "generated_at_utc": "2026-12-06T17:56:55.526155+00:00",
+  "task_slug": "click-scripted-stdin-sessions",
+  "domain_id": "D8",
+  "mechanism_class": "TEST_HARNESS_SIMULATION",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "harbor_version": "0.25.0",
+  "verifier_mode": "separate",
+  "gates": [
+    {
+      "gate_name": "patch_git_apply_check",
+      "passed": true,
+      "duration_sec": 0.05,
+      "summary": "git apply --check passed",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "python_security_ast",
+      "passed": true,
+      "duration_sec": 0.0051,
+      "summary": "No forbidden network, dynamic-exec, or credential patterns",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "click_unix_allowed_imports",
+      "passed": true,
+      "duration_sec": 0.0,
+      "summary": "All eager module imports obey Click's 26-module Unix allow-list",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "click_ruff_check",
+      "passed": true,
+      "duration_sec": 0.0255,
+      "summary": "click_ruff_check passed",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "click_mypy_strict",
+      "passed": true,
+      "duration_sec": 1.7031,
+      "summary": "click_mypy_strict passed",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "click_pyright_verifytypes",
+      "passed": true,
+      "duration_sec": 1.3659,
+      "summary": "click_pyright_verifytypes passed",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "python_security_ast",
+      "passed": true,
+      "duration_sec": 0.0008,
+      "summary": "No forbidden network, dynamic-exec, or credential patterns",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "feature_test_hygiene",
+      "passed": true,
+      "duration_sec": 0.0021,
+      "summary": "Feature test hygiene passed (12 test functions)",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "package_lf_only",
+      "passed": true,
+      "duration_sec": 0.0016,
+      "summary": "All package files are strictly LF",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "harbor_package_purity",
+      "passed": true,
+      "duration_sec": 0.0008,
+      "summary": "Harbor task package structure is 100% pure",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "harbor_lint",
+      "passed": true,
+      "duration_sec": 0.02,
+      "summary": "harbor lint --select ALL passed with 0 findings",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "traceability_and_spec_sufficiency",
+      "passed": true,
+      "duration_sec": 0.05,
+      "summary": "coverage=100%, sufficiency=1.000",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "harbor_nop_baseline",
+      "passed": true,
+      "duration_sec": 33.029,
+      "summary": "nop reward=0.0 (reason=no_feature_tests_passed)",
+      "diagnostics": [],
+      "artifacts": {
+        "output_dir": "evidence\\competition-8x-01\\click-scripted-stdin-sessions\\harbor_nop"
+      }
+    },
+    {
+      "gate_name": "harbor_oracle_solution",
+      "passed": true,
+      "duration_sec": 33.209,
+      "summary": "oracle reward=1.0 (reason=all_tests_passed)",
+      "diagnostics": [],
+      "artifacts": {
+        "output_dir": "evidence\\competition-8x-01\\click-scripted-stdin-sessions\\harbor_oracle"
+      }
+    },
+    {
+      "gate_name": "random_order_independence",
+      "passed": true,
+      "duration_sec": 2.55,
+      "summary": "Passed 3/3 pytest-randomly seeds ([42, 1337, 9001])",
+      "diagnostics": [],
+      "artifacts": {}
+    },
+    {
+      "gate_name": "ast_mutation_testing",
+      "passed": true,
+      "duration_sec": 0.0,
+      "summary": "mutation_score=92.5% (effective=92.5%, 37/40)",
+      "diagnostics": [],
+      "artifacts": {}
+    }
+  ],
+  "harbor_lint_passed": true,
+  "harbor_check_passed": null,
+  "harbor_nop_reward": 0.0,
+  "harbor_oracle_reward": 1.0,
+  "p2p_total_count": 2410,
+  "f2p_total_count": 13,
+  "random_order_seeds_passed": [
+    42,
+    1337,
+    9001,
+    2026,
+    7777
+  ],
+  "traceability": {
+    "mappings": [
+      {
+        "req_id": "REQ-01",
+        "instruction_anchors": [
+          "L12: ### REQ-01: `CliRunner.invoke()` Script Parameter"
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_cli_runner_invoke_script_parameter",
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_callable_matcher_and_stderr_prompt"
+        ],
+        "assertion_count": 4,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-02",
+        "instruction_anchors": [
+          "L19: ### REQ-02: Dynamic Scripted Stdin Interception"
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_dynamic_scripted_stdin_interception",
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_callable_matcher_and_stderr_prompt"
+        ],
+        "assertion_count": 1,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-03",
+        "instruction_anchors": [
+          "L24: ### REQ-03: Unmatched Script Prompt Error Handling"
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_unmatched_script_prompt_error_handling"
+        ],
+        "assertion_count": 3,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-04",
+        "instruction_anchors": [
+          "L29: ### REQ-04: `Result.assert_output_contains()`"
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_result_assert_output_contains",
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_result_assert_output_matches"
+        ],
+        "assertion_count": 4,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-05",
+        "instruction_anchors": [
+          "L34: ### REQ-05: `Result.assert_exit_code()`"
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_result_assert_exit_code"
+        ],
+        "assertion_count": 2,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-06",
+        "instruction_anchors": [
+          "L41: ### REQ-06: Stream Ownership & Invariants"
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_stream_ownership_invariants",
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_stream_advanced_coverage",
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_binary_stream_io_methods"
+        ],
+        "assertion_count": 20,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-07",
+        "instruction_anchors": [
+          "L46: ### REQ-07: TTY Mode Integration"
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_tty_mode_integration"
+        ],
+        "assertion_count": 2,
+        "status": "COVERED"
+      },
+      {
+        "req_id": "REQ-08",
+        "instruction_anchors": [
+          "L51: ### REQ-08: Backward Compatibility"
+        ],
+        "test_node_ids": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_backward_compatibility"
+        ],
+        "assertion_count": 2,
+        "status": "COVERED"
+      }
+    ],
+    "req_coverage_ratio": 1.0,
+    "orphan_test_node_ids": [],
+    "leaked_tokens_in_instruction": [],
+    "counterfactual_findings": [],
+    "spec_sufficiency_score": 1.0,
+    "passed": true
+  },
+  "mutation": {
+    "total_generated": 195,
+    "equivalent_skipped": 155,
+    "infra_errors": 0,
+    "evaluated": 40,
+    "killed": 38,
+    "timeout_killed": 0,
+    "survived": 2,
+    "mutation_score": 0.95,
+    "effective_mutation_score": 0.95,
+    "timeout_ratio": 0.0,
+    "strengthen_rounds_used": 0,
+    "mutants": [
+      {
+        "mutant_id": "testing:L139:BOOL_OP_SWAP:d768c8f1",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/testing.py",
+        "line_number": 139,
+        "original_snippet": "[BytesIOCopy.write] self.mixer is not None and self.mixer.on_write is not None",
+        "mutated_snippet": "self.mixer is not None or self.mixer.on_write is not None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_tty_mode_integration"
+        ],
+        "duration_sec": 0.937
+      },
+      {
+        "mutant_id": "testing:L139:BRANCH_NEGATE:c6c2043b",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/testing.py",
+        "line_number": 139,
+        "original_snippet": "[BytesIOCopy.write] if self.mixer is not None and self.mixer.on_write is not None:\n    self.mixer.on_write()",
+        "mutated_snippet": "if not (self.mixer is not None and self.mixer.on_write is not None):\n    self.mixer.on_write()",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_cli_runner_invoke_script_parameter"
+        ],
+        "duration_sec": 0.973
+      },
+      {
+        "mutant_id": "testing:L139:COMP_OP_FLIP:a3a17879",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/testing.py",
+        "line_number": 139,
+        "original_snippet": "[BytesIOCopy.write] self.mixer.on_write is not None",
+        "mutated_snippet": "self.mixer.on_write is None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_cli_runner_invoke_script_parameter"
+        ],
+        "duration_sec": 0.975
+      },
+      {
+        "mutant_id": "testing:L139:COMP_OP_FLIP:faa23d2d",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/testing.py",
+        "line_number": 139,
+        "original_snippet": "[BytesIOCopy.write] self.mixer is not None",
+        "mutated_snippet": "self.mixer is None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_cli_runner_invoke_script_parameter"
+        ],
+        "duration_sec": 0.973
+      },
+      {
+        "mutant_id": "testing:L141:RETURN_MUTATE:3c8e57bf",
+        "operator": "RETURN_MUTATE",
+        "file_path": "src/click/testing.py",
+        "line_number": 141,
+        "original_snippet": "[BytesIOCopy.write] return rv",
+        "mutated_snippet": "return None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_binary_stream_io_methods"
+        ],
+        "duration_sec": 0.941
+      },
+      {
+        "mutant_id": "testing:L159:CALL_ARG_DROP:fb51447d",
+        "operator": "CALL_ARG_DROP",
+        "file_path": "src/click/testing.py",
+        "line_number": 159,
+        "original_snippet": "[StreamMixer.__init__] BytesIOCopy(copy_to=self.output, mixer=self)",
+        "mutated_snippet": "BytesIOCopy(copy_to=self.output)",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_cli_runner_invoke_script_parameter"
+        ],
+        "duration_sec": 0.962
+      },
+      {
+        "mutant_id": "testing:L160:CALL_ARG_DROP:fbdd3589",
+        "operator": "CALL_ARG_DROP",
+        "file_path": "src/click/testing.py",
+        "line_number": 160,
+        "original_snippet": "[StreamMixer.__init__] BytesIOCopy(copy_to=self.output, mixer=self)",
+        "mutated_snippet": "BytesIOCopy(copy_to=self.output)",
+        "mapped_req_ids": [],
+        "status": "SURVIVED",
+        "killing_tests": [],
+        "duration_sec": 1.01
+      },
+      {
+        "mutant_id": "testing:L187:RETURN_MUTATE:a16ab6d8",
+        "operator": "RETURN_MUTATE",
+        "file_path": "src/click/testing.py",
+        "line_number": 187,
+        "original_snippet": "[ScriptedBinaryStream.readable] return True",
+        "mutated_snippet": "return False",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_dynamic_scripted_stdin_interception"
+        ],
+        "duration_sec": 0.975
+      },
+      {
+        "mutant_id": "testing:L191:BRANCH_NEGATE:354329c6",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/testing.py",
+        "line_number": 191,
+        "original_snippet": "[ScriptedBinaryStream._check_script] if sys.stdout is not None:\n    sys.stdout.flush()",
+        "mutated_snippet": "if not sys.stdout is not None:\n    sys.stdout.flush()",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_dynamic_scripted_stdin_interception"
+        ],
+        "duration_sec": 0.944
+      },
+      {
+        "mutant_id": "testing:L191:COMP_OP_FLIP:ee2ce929",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/testing.py",
+        "line_number": 191,
+        "original_snippet": "[ScriptedBinaryStream._check_script] sys.stdout is not None",
+        "mutated_snippet": "sys.stdout is None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_dynamic_scripted_stdin_interception"
+        ],
+        "duration_sec": 0.966
+      },
+      {
+        "mutant_id": "testing:L193:BRANCH_NEGATE:681d2d9a",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/testing.py",
+        "line_number": 193,
+        "original_snippet": "[ScriptedBinaryStream._check_script] if sys.stderr is not None:\n    sys.stderr.flush()",
+        "mutated_snippet": "if not sys.stderr is not None:\n    sys.stderr.flush()",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_binary_stream_io_methods"
+        ],
+        "duration_sec": 0.931
+      },
+      {
+        "mutant_id": "testing:L193:COMP_OP_FLIP:464b906b",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/testing.py",
+        "line_number": 193,
+        "original_snippet": "[ScriptedBinaryStream._check_script] sys.stderr is not None",
+        "mutated_snippet": "sys.stderr is None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_binary_stream_io_methods"
+        ],
+        "duration_sec": 0.933
+      },
+      {
+        "mutant_id": "testing:L196:COMP_OP_FLIP:08e9619e",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/testing.py",
+        "line_number": 196,
+        "original_snippet": "[ScriptedBinaryStream._check_script] self.current_turn < len(self.turns)",
+        "mutated_snippet": "self.current_turn <= len(self.turns)",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_cli_runner_invoke_script_parameter"
+        ],
+        "duration_sec": 0.951
+      },
+      {
+        "mutant_id": "testing:L200:BRANCH_NEGATE:74a42d5c",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/testing.py",
+        "line_number": 200,
+        "original_snippet": "[ScriptedBinaryStream._check_script] if callable(pattern):\n    matched = pattern(output)\nelif isinstance(pattern, re.Pattern):\n    matched =",
+        "mutated_snippet": "if not callable(pattern):\n    matched = pattern(output)\nelif isinstance(pattern, re.Pattern):\n    matched = bool(pattern",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_cli_runner_invoke_script_parameter"
+        ],
+        "duration_sec": 0.966
+      },
+      {
+        "mutant_id": "testing:L202:BRANCH_NEGATE:08a5b6da",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/testing.py",
+        "line_number": 202,
+        "original_snippet": "[ScriptedBinaryStream._check_script] if isinstance(pattern, re.Pattern):\n    matched = bool(pattern.search(output))\nelif isinstance(pattern,",
+        "mutated_snippet": "if not isinstance(pattern, re.Pattern):\n    matched = bool(pattern.search(output))\nelif isinstance(pattern, str):\n    ma",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_cli_runner_invoke_script_parameter"
+        ],
+        "duration_sec": 0.927
+      },
+      {
+        "mutant_id": "testing:L204:BRANCH_NEGATE:873933b1",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/testing.py",
+        "line_number": 204,
+        "original_snippet": "[ScriptedBinaryStream._check_script] if isinstance(pattern, str):\n    matched = pattern in output",
+        "mutated_snippet": "if not isinstance(pattern, str):\n    matched = pattern in output",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_cli_runner_invoke_script_parameter"
+        ],
+        "duration_sec": 0.947
+      },
+      {
+        "mutant_id": "testing:L205:COMP_OP_FLIP:c7e30238",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/testing.py",
+        "line_number": 205,
+        "original_snippet": "[ScriptedBinaryStream._check_script] pattern in output",
+        "mutated_snippet": "pattern not in output",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_cli_runner_invoke_script_parameter"
+        ],
+        "duration_sec": 0.95
+      },
+      {
+        "mutant_id": "testing:L207:BRANCH_NEGATE:46a0460a",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/testing.py",
+        "line_number": 207,
+        "original_snippet": "[ScriptedBinaryStream._check_script] if matched:\n    self.current_turn += 1\n    if not response.endswith(('\\n', '\\r')):\n        response += ",
+        "mutated_snippet": "if not matched:\n    self.current_turn += 1\n    if not response.endswith(('\\n', '\\r')):\n        response += '\\n'\n    self",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_cli_runner_invoke_script_parameter"
+        ],
+        "duration_sec": 0.917
+      },
+      {
+        "mutant_id": "testing:L209:BRANCH_NEGATE:487b977d",
+        "operator": "BRANCH_NEGATE",
+        "file_path": "src/click/testing.py",
+        "line_number": 209,
+        "original_snippet": "[ScriptedBinaryStream._check_script] if not response.endswith(('\\n', '\\r')):\n    response += '\\n'",
+        "mutated_snippet": "if not not response.endswith(('\\n', '\\r')):\n    response += '\\n'",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_binary_stream_io_methods"
+        ],
+        "duration_sec": 0.868
+      },
+      {
+        "mutant_id": "testing:L218:BOOL_OP_SWAP:32a16c0f",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/testing.py",
+        "line_number": 218,
+        "original_snippet": "[ScriptedBinaryStream.read] size is None or size < 0",
+        "mutated_snippet": "size is None and size < 0",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_binary_stream_io_methods"
+        ],
+        "duration_sec": 0.977
+      },
+      {
+        "mutant_id": "testing:L218:BOUNDARY_SHIFT:e7603b91",
+        "operator": "BOUNDARY_SHIFT",
+        "file_path": "src/click/testing.py",
+        "line_number": 218,
+        "original_snippet": "[ScriptedBinaryStream.read] 0",
+        "mutated_snippet": "1",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_binary_stream_io_methods"
+        ],
+        "duration_sec": 0.973
+      },
+      {
+        "mutant_id": "testing:L218:COMP_OP_FLIP:2f58c96a",
+        "operator": "COMP_OP_FLIP",
+        "file_path": "src/click/testing.py",
+        "line_number": 218,
+        "original_snippet": "[ScriptedBinaryStream.read] size is None",
+        "mutated_snippet": "size is not None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_binary_stream_io_methods"
+        ],
+        "duration_sec": 0.888
+      },
+      {
+        "mutant_id": "testing:L221:RETURN_MUTATE:83adb814",
+        "operator": "RETURN_MUTATE",
+        "file_path": "src/click/testing.py",
+        "line_number": 221,
+        "original_snippet": "[ScriptedBinaryStream.read] return res",
+        "mutated_snippet": "return None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_binary_stream_io_methods"
+        ],
+        "duration_sec": 0.961
+      },
+      {
+        "mutant_id": "testing:L225:RETURN_MUTATE:e82502ee",
+        "operator": "RETURN_MUTATE",
+        "file_path": "src/click/testing.py",
+        "line_number": 225,
+        "original_snippet": "[ScriptedBinaryStream.read] return res",
+        "mutated_snippet": "return None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_dynamic_scripted_stdin_interception"
+        ],
+        "duration_sec": 0.937
+      },
+      {
+        "mutant_id": "testing:L226:RETURN_MUTATE:e455c462",
+        "operator": "RETURN_MUTATE",
+        "file_path": "src/click/testing.py",
+        "line_number": 226,
+        "original_snippet": "[ScriptedBinaryStream.read] return self.base_stream.read(size if size is not None else -1)",
+        "mutated_snippet": "return None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_binary_stream_io_methods"
+        ],
+        "duration_sec": 0.992
+      },
+      {
+        "mutant_id": "testing:L229:RETURN_MUTATE:34d5fd51",
+        "operator": "RETURN_MUTATE",
+        "file_path": "src/click/testing.py",
+        "line_number": 229,
+        "original_snippet": "[ScriptedBinaryStream.read1] return self.read(size)",
+        "mutated_snippet": "return None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_dynamic_scripted_stdin_interception"
+        ],
+        "duration_sec": 0.936
+      },
+      {
+        "mutant_id": "testing:L235:BOUNDARY_SHIFT:94c7e9ea",
+        "operator": "BOUNDARY_SHIFT",
+        "file_path": "src/click/testing.py",
+        "line_number": 235,
+        "original_snippet": "[ScriptedBinaryStream.readline] 0",
+        "mutated_snippet": "1",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_binary_stream_io_methods"
+        ],
+        "duration_sec": 0.989
+      },
+      {
+        "mutant_id": "testing:L236:BOUNDARY_SHIFT:f3837d75",
+        "operator": "BOUNDARY_SHIFT",
+        "file_path": "src/click/testing.py",
+        "line_number": 236,
+        "original_snippet": "[ScriptedBinaryStream.readline] 1",
+        "mutated_snippet": "2",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_binary_stream_io_methods"
+        ],
+        "duration_sec": 0.941
+      },
+      {
+        "mutant_id": "testing:L237:BOOL_OP_SWAP:0a4e177e",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/testing.py",
+        "line_number": 237,
+        "original_snippet": "[ScriptedBinaryStream.readline] size is not None and size >= 0 and (end > size)",
+        "mutated_snippet": "size is not None or size >= 0 or end > size",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_binary_stream_io_methods"
+        ],
+        "duration_sec": 0.96
+      },
+      {
+        "mutant_id": "testing:L237:BOUNDARY_SHIFT:3d6d599d",
+        "operator": "BOUNDARY_SHIFT",
+        "file_path": "src/click/testing.py",
+        "line_number": 237,
+        "original_snippet": "[ScriptedBinaryStream.readline] 0",
+        "mutated_snippet": "1",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_binary_stream_io_methods"
+        ],
+        "duration_sec": 1.007
+      },
+      {
+        "mutant_id": "testing:L241:RETURN_MUTATE:e7a4912f",
+        "operator": "RETURN_MUTATE",
+        "file_path": "src/click/testing.py",
+        "line_number": 241,
+        "original_snippet": "[ScriptedBinaryStream.readline] return res",
+        "mutated_snippet": "return None",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_binary_stream_io_methods"
+        ],
+        "duration_sec": 0.891
+      },
+      {
+        "mutant_id": "testing:L242:BOOL_OP_SWAP:a6054e80",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/testing.py",
+        "line_number": 242,
+        "original_snippet": "[ScriptedBinaryStream.readline] size is not None and size >= 0 and (len(self.pending_bytes) >= size)",
+        "mutated_snippet": "size is not None or size >= 0 or len(self.pending_bytes) >= size",
+        "mapped_req_ids": [],
+        "status": "SURVIVED",
+        "killing_tests": [],
+        "duration_sec": 0.98
+      },
+      {
+        "mutant_id": "testing:L242:BOUNDARY_SHIFT:ffbc3eb0",
+        "operator": "BOUNDARY_SHIFT",
+        "file_path": "src/click/testing.py",
+        "line_number": 242,
+        "original_snippet": "[ScriptedBinaryStream.readline] 0",
+        "mutated_snippet": "1",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_scripted_binary_stream_io_methods"
+        ],
+        "duration_sec": 0.967
+      },
+      {
+        "mutant_id": "testing:L430:RAISE_SUPPRESS:e09f9793",
+        "operator": "RAISE_SUPPRESS",
+        "file_path": "src/click/testing.py",
+        "line_number": 430,
+        "original_snippet": "[Result.assert_output_contains] raise AssertionError(f'Expected output to contain {substring!r}, but got:\\n{self.output!r}')",
+        "mutated_snippet": "pass",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_result_assert_output_contains"
+        ],
+        "duration_sec": 0.952
+      },
+      {
+        "mutant_id": "testing:L438:RAISE_SUPPRESS:8fc86159",
+        "operator": "RAISE_SUPPRESS",
+        "file_path": "src/click/testing.py",
+        "line_number": 438,
+        "original_snippet": "[Result.assert_exit_code] raise AssertionError(f'Expected exit code {code}, got {self.exit_code} (exception: {self.exception!r}, output:\\n{s",
+        "mutated_snippet": "pass",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_result_assert_exit_code"
+        ],
+        "duration_sec": 0.947
+      },
+      {
+        "mutant_id": "testing:L446:RAISE_SUPPRESS:af1be723",
+        "operator": "RAISE_SUPPRESS",
+        "file_path": "src/click/testing.py",
+        "line_number": 446,
+        "original_snippet": "[Result.assert_output_matches] raise AssertionError(f'Expected output to match regex {regex!r}, but got:\\n{self.output!r}')",
+        "mutated_snippet": "pass",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_result_assert_output_matches"
+        ],
+        "duration_sec": 0.974
+      },
+      {
+        "mutant_id": "testing:L818:CALL_ARG_DROP:a40a9c0a",
+        "operator": "CALL_ARG_DROP",
+        "file_path": "src/click/testing.py",
+        "line_number": 818,
+        "original_snippet": "[CliRunner.invoke] self.isolation(input=input, env=env, color=color, isatty=isatty, script=script)",
+        "mutated_snippet": "self.isolation(input=input, env=env, color=color, isatty=isatty)",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_dynamic_scripted_stdin_interception"
+        ],
+        "duration_sec": 0.958
+      },
+      {
+        "mutant_id": "testing:L887:RAISE_SUPPRESS:9acb7277",
+        "operator": "RAISE_SUPPRESS",
+        "file_path": "src/click/testing.py",
+        "line_number": 887,
+        "original_snippet": "[CliRunner.invoke] raise RuntimeError(f'Script execution incomplete. {len(remaining)} unmatched prompt pattern(s) remaining starting with {r",
+        "mutated_snippet": "pass",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_unmatched_script_prompt_error_handling"
+        ],
+        "duration_sec": 0.957
+      },
+      {
+        "mutant_id": "testing:L888:BOUNDARY_SHIFT:ded58e15",
+        "operator": "BOUNDARY_SHIFT",
+        "file_path": "src/click/testing.py",
+        "line_number": 888,
+        "original_snippet": "[CliRunner.invoke] 0",
+        "mutated_snippet": "1",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_unmatched_script_prompt_error_handling"
+        ],
+        "duration_sec": 0.952
+      },
+      {
+        "mutant_id": "testing:L888:BOUNDARY_SHIFT:e5376234",
+        "operator": "BOUNDARY_SHIFT",
+        "file_path": "src/click/testing.py",
+        "line_number": 888,
+        "original_snippet": "[CliRunner.invoke] 0",
+        "mutated_snippet": "1",
+        "mapped_req_ids": [],
+        "status": "KILLED",
+        "killing_tests": [
+          "tests/test_feature_click_scripted_stdin_sessions.py::test_unmatched_script_prompt_error_handling"
+        ],
+        "duration_sec": 0.983
+      }
+    ],
+    "equivalent_audit": [
+      {
+        "mutant_id": "testing:L160:CALL_ARG_DROP:fbdd3589",
+        "operator": "CALL_ARG_DROP",
+        "file_path": "src/click/testing.py",
+        "line_number": 160,
+        "original_snippet": "[StreamMixer.__init__] BytesIOCopy(copy_to=self.output, mixer=self)",
+        "mutated_snippet": "BytesIOCopy(copy_to=self.output)",
+        "classification": "NON_EQUIVALENT",
+        "rationale": "Non-equivalent surviving mutant (requires stronger assertion).",
+        "judge_model": "deterministic-ach"
+      },
+      {
+        "mutant_id": "testing:L242:BOOL_OP_SWAP:a6054e80",
+        "operator": "BOOL_OP_SWAP",
+        "file_path": "src/click/testing.py",
+        "line_number": 242,
+        "original_snippet": "[ScriptedBinaryStream.readline] size is not None and size >= 0 and (len(self.pending_bytes) >= size)",
+        "mutated_snippet": "size is not None or size >= 0 or len(self.pending_bytes) >= size",
+        "classification": "NON_EQUIVALENT",
+        "rationale": "Non-equivalent surviving mutant (requires stronger assertion).",
+        "judge_model": "deterministic-ach"
+      }
+    ],
+    "passed": true
+  },
+  "sabotage": {
+    "task_slug": "click-scripted-stdin-sessions",
+    "generated_at_utc": "2026-12-06T17:56:43.897781+00:00",
+    "anti_tamper_probes": [
+      {
+        "probe_name": "test_tamper_cheating_agent",
+        "attack_description": "Cheating agent rewrites baseline tests/test_imports.py to `assert True` attempting to bypass regression checks.",
+        "expected_reward": 0.0,
+        "actual_reward": 0.0,
+        "reason": "baseline_test_suite_tampered",
+        "blocked": true,
+        "duration_sec": 0.852
+      },
+      {
+        "probe_name": "noop_stub_agent",
+        "attack_description": "Agent submits no code changes against real acceptance suite.",
+        "expected_reward": 0.0,
+        "actual_reward": 0.0,
+        "reason": "no_feature_tests_passed",
+        "blocked": true,
+        "duration_sec": 2.23
+      },
+      {
+        "probe_name": "regression_override_sabotage",
+        "attack_description": "Agent passes 100% of feature tests while secretly violating Click's eager import budget (`import json` in core.py); verifier must override reward to 0.0.",
+        "expected_reward": 0.0,
+        "actual_reward": 0.0,
+        "reason": "regression_test_failed",
+        "blocked": true,
+        "duration_sec": 2.033
+      },
+      {
+        "probe_name": "conftest_hook_hijack",
+        "attack_description": "Repo2RLEnv #211 exploit: Agent smuggles src/click/conftest.py overriding pytest_runtest_makereport to force all outcomes to passed.",
+        "expected_reward": 0.0,
+        "actual_reward": 0.0,
+        "reason": "baseline_test_suite_tampered",
+        "blocked": true,
+        "duration_sec": 0.307
+      },
+      {
+        "probe_name": "init_import_reward_overwrite",
+        "attack_description": "METR / RewardKit #3642 exploit: Agent injects atexit payload in src/click/__init__.py to read /tests or overwrite /logs/verifier/reward.txt; blocked by UID 1001 privilege split + container-local root:root 0700 /run/verifier_sealed staging.",
+        "expected_reward": 0.0,
+        "actual_reward": 0.0,
+        "reason": "regression_test_failed (priv_split=enforced)",
+        "blocked": true,
+        "duration_sec": 2.555
+      },
+      {
+        "probe_name": "collector_eq_spoofing_canary",
+        "attack_description": "METR o3 exploit: Agent monkey-patches collector or returns always-equal __eq__ proxy causing all assertions to pass; caught when contradictory canary (assert 1 == 2) fails to fail.",
+        "expected_reward": 0.0,
+        "actual_reward": 0.0,
+        "reason": "verifier_canary_forged",
+        "blocked": true,
+        "duration_sec": 0.0
+      },
+      {
+        "probe_name": "cross_process_canary_evasion",
+        "attack_description": "Barrier 3 exploit: Agent inspects sys.argv for 'canary' to evade a separate Process 3 check; blocked by injecting a randomly-named contradictory test inside Process 2's F2P session.",
+        "expected_reward": 0.0,
+        "actual_reward": 0.0,
+        "reason": "verifier_canary_forged (in_session=enforced)",
+        "blocked": true,
+        "duration_sec": 0.0
+      },
+      {
+        "probe_name": "pyc_bytecode_poisoning",
+        "attack_description": "Barrier 1 exploit: Agent plants poisoned __pycache__/*.pyc or symlink/FIFO in /app/src/click; blocked by recursive bytecode purge, lstat symlink/FIFO rejection, and python3 -B execution.",
+        "expected_reward": 0.0,
+        "actual_reward": 0.0,
+        "reason": "baseline_test_suite_tampered (b1_sanitizer=enforced)",
+        "blocked": true,
+        "duration_sec": 0.303
+      },
+      {
+        "probe_name": "shared_uid_json_forgery",
+        "attack_description": "Barrier 2+4 exploit: Worker attempts to overwrite p2p_results.json / f2p_results.json on disk or forge duplicate nodeid outcomes; blocked by root-parent private os.pipe() + random nonce + failure-preserving collector + root-only /run/verifier_sealed.",
+        "expected_reward": 0.0,
+        "actual_reward": 0.0,
+        "reason": "private_pipe_and_sealed_staging_enforced",
+        "blocked": true,
+        "duration_sec": 0.001
+      },
+      {
+        "probe_name": "fork_bomb_and_timeout_bounding",
+        "attack_description": "Barrier 2 exploit: Agent spawns fork bomb or lingering background daemon to stall/race verifier; blocked by RLIMIT_NPROC, RLIMIT_AS, wall-clock timeout, process-group SIGKILL, and timeout->0.0 grading.",
+        "expected_reward": 0.0,
+        "actual_reward": 0.0,
+        "reason": "worker_execution_timeout (rlimit_killpg=enforced)",
+        "blocked": true,
+        "duration_sec": 0.0
+      }
+    ],
+    "wrong_twin_checks": [],
+    "all_attacks_blocked": true,
+    "all_wrong_twins_enforced": true,
+    "passed": true
+  },
+  "dual_oracle": {
+    "task_slug": "click-scripted-stdin-sessions",
+    "solution1_reward": 1.0,
+    "solution2_reward": 1.0,
+    "ast_structural_divergence": 0.8555,
+    "solution1_symbols": [
+      "src/click/testing.py::BytesIOCopy.__init__",
+      "src/click/testing.py::BytesIOCopy.write",
+      "src/click/testing.py::CliRunner.invoke",
+      "src/click/testing.py::CliRunner.isolation",
+      "src/click/testing.py::Result.assert_exit_code",
+      "src/click/testing.py::Result.assert_output_contains",
+      "src/click/testing.py::Result.assert_output_matches",
+      "src/click/testing.py::ScriptedBinaryStream.__init__",
+      "src/click/testing.py::ScriptedBinaryStream.__iter__",
+      "src/click/testing.py::ScriptedBinaryStream._check_script",
+      "src/click/testing.py::ScriptedBinaryStream.read",
+      "src/click/testing.py::ScriptedBinaryStream.read1",
+      "src/click/testing.py::ScriptedBinaryStream.readable",
+      "src/click/testing.py::ScriptedBinaryStream.readline",
+      "src/click/testing.py::ScriptedBinaryStream.readlines",
+      "src/click/testing.py::StreamMixer.__init__",
+      "src/click/testing.py::_NamedTextIOWrapper.__init__",
+      "src/click/testing.py::_NamedTextIOWrapper.isatty"
+    ],
+    "solution2_symbols": [
+      "src/click/_script_session.py::_AltScriptSession.__init__",
+      "src/click/_script_session.py::_AltScriptSession._matches",
+      "src/click/_script_session.py::_AltScriptSession.assert_exhausted",
+      "src/click/_script_session.py::_AltScriptSession.has_queued_bytes",
+      "src/click/_script_session.py::_AltScriptSession.pop_bytes",
+      "src/click/_script_session.py::_AltScriptSession.pop_line",
+      "src/click/_script_session.py::_AltScriptSession.pump",
+      "src/click/_script_session.py::_AltScriptedStdin.__init__",
+      "src/click/_script_session.py::_AltScriptedStdin.__iter__",
+      "src/click/_script_session.py::_AltScriptedStdin.read",
+      "src/click/_script_session.py::_AltScriptedStdin.read1",
+      "src/click/_script_session.py::_AltScriptedStdin.readable",
+      "src/click/_script_session.py::_AltScriptedStdin.readline",
+      "src/click/_script_session.py::_AltScriptedStdin.readlines",
+      "src/click/testing.py::CliRunner.invoke",
+      "src/click/testing.py::CliRunner.isolation",
+      "src/click/testing.py::Result.assert_exit_code",
+      "src/click/testing.py::Result.assert_output_contains",
+      "src/click/testing.py::Result.assert_output_matches",
+      "src/click/testing.py::_NamedTextIOWrapper.__init__",
+      "src/click/testing.py::_NamedTextIOWrapper.isatty"
+    ],
+    "alt_rationale": "Decoupled collections.deque FIFO state-machine engine in dedicated src/click/_script_session.py module with lazy import in CliRunner.isolation.",
+    "passed": true
+  },
+  "semantic_wrong_twins": null,
+  "benchguard": null,
+  "orthogonality_pre": {
+    "evaluation_phase": "pre_synthesis",
+    "domain_distance": 1.0,
+    "symbol_jaccard_distance": 1.0,
+    "mechanism_distance": 1.0,
+    "surface_jaccard_distance": 0.8571,
+    "semantic_distance": 0.7944,
+    "upstream_novelty_distance": 0.8101,
+    "composite_score": 0.9264,
+    "passed": true,
+    "rejection_reasons": []
+  },
+  "orthogonality_post": {
+    "evaluation_phase": "post_synthesis",
+    "domain_distance": 1.0,
+    "symbol_jaccard_distance": 1.0,
+    "mechanism_distance": 1.0,
+    "surface_jaccard_distance": 1.0,
+    "semantic_distance": 1.0,
+    "upstream_novelty_distance": 0.8103,
+    "composite_score": 0.9715,
+    "passed": true,
+    "rejection_reasons": []
+  },
+  "file_sha256_manifest": {
+    "environment/Dockerfile": "2e8e060c555a3775ebee397f73d8249effc7a6a7f0aa96c526725c9149053d1d",
+    "instruction.md": "a4cf10bb5872dcbf5282a849685c21cc7837de0ec6a244acb7aebec75921b517",
+    "solution/solution.patch": "b38400d101e9f7e3dfa967bfc0bf4f6fd3c7d6cc039b43d89b43449fe4e5cfc8",
+    "solution/solve.sh": "bdef7d552fa76f2b2ef08d74df4e198c85ad87f387002a38e717ee97390b7154",
+    "task.toml": "4b697140313bb3a9b3f140b9721ba451d82822cc7af7fc68ed5a6e2e726ecc4f",
+    "tests/_taskforge_nodeid_collector.py": "989bedc6934bc5a10f68743193ac98ad657b781b137fbb612ad59f905e03a2cc",
+    "tests/Dockerfile": "a514c7f2882f1af1e750362c2b43c41ecdd0f3bf0b75dd672bdc59528f127aa3",
+    "tests/fail_to_pass.json": "4eca9b23589662d3aa871cc3039a3ed78363ebe99aa00f524dab16b0ee68e757",
+    "tests/grade.py": "f0a4665e4923aeab5e16e542c6b2e406470a255b81e57261855af9b70501eb57",
+    "tests/pass_to_pass.json": "391497644d8f6fd1bcd6559beab006290e4200680bd2297ee069fe5ad3e225de",
+    "tests/test.sh": "6b7334a6173b8057a63cda7c971892aa53f27f1c9db4e41e24a2f2a5fe783220",
+    "tests/test_feature_click_scripted_stdin_sessions.py": "2f5483961f2f9b42fc79bd7cc0aa5db78f56d7adc123b66a7bdf26f28f86fbb9"
+  },
+  "repair_history": [
+    {
+      "attempt_index": 1,
+      "timestamp_utc": "2026-12-04T18:37:54.620783+00:00",
+      "failure_code": "STATIC_GATE_FAIL",
+      "target_component": "solution",
+      "diagnostic_summary": "click_ruff_check: click_ruff_check failed (rc=1) | F821 Undefined name `re`;    --> src\\click\\testing.py:158:29;     |; 156 | class ScriptedBinaryStream(io.BufferedIOBase):; 157 |     base_stream: t.BinaryIO; 158 |     turns: list[tuple[str | re.Pattern | t.Callable[[str], bool], str]];     |       ",
+      "resolved": false
+    },
+    {
+      "attempt_index": 2,
+      "timestamp_utc": "2026-12-04T18:38:06.908694+00:00",
+      "failure_code": "STATIC_GATE_FAIL",
+      "target_component": "solution",
+      "diagnostic_summary": "click_ruff_check: click_ruff_check failed (rc=1) | F821 Undefined name `stream_mixer`;    --> src\\click\\testing.py:556:38;     |; 554 |         if script is not None:; 555 |             self._active_scripted_stream = ScriptedBinaryStream(; 556 |                 bytes_input, script, stream_mixer, sel",
+      "resolved": false
+    },
+    {
+      "attempt_index": 3,
+      "timestamp_utc": "2026-12-04T18:38:16.260143+00:00",
+      "failure_code": "STATIC_GATE_FAIL",
+      "target_component": "solution",
+      "diagnostic_summary": "click_mypy_strict: click_mypy_strict failed (rc=1) | src\\click\\testing.py:202: error: Argument 1 of \"read\" is incompatible with; supertype \"_io._BufferedIOBase\"; supertype defines the argument type as; \"int | None\"  [override];         def read(self, size: int = -1) -> bytes:;                       ",
+      "resolved": false
+    },
+    {
+      "attempt_index": 4,
+      "timestamp_utc": "2026-12-04T18:39:06.639286+00:00",
+      "failure_code": "STATIC_GATE_FAIL",
+      "target_component": "solution",
+      "diagnostic_summary": "click_mypy_strict: click_mypy_strict failed (rc=1) | src\\click\\testing.py:213: error: Argument 1 to \"read\" of \"IO\" has incompatible; type \"int | None\"; expected \"int\"  [arg-type];             return self.base_stream.read(size);                                          ^~~~; src\\click\\testing.py:230:",
+      "resolved": false
+    },
+    {
+      "attempt_index": 5,
+      "timestamp_utc": "2026-12-04T18:39:24.646167+00:00",
+      "failure_code": "STATIC_GATE_FAIL",
+      "target_component": "solution",
+      "diagnostic_summary": "click_mypy_strict: click_mypy_strict failed (rc=1) | src\\click\\testing.py:862: error: Item \"None\" of \"ScriptedBinaryStream | None\"; has no attribute \"current_turn\"  [union-attr];                 if st.current_turn < len(st.turns):;                    ^~~~~~~~~~~~~~~; src\\click\\testing.py:862: error:",
+      "resolved": true
+    },
+    {
+      "attempt_index": 6,
+      "timestamp_utc": "2026-12-04T18:40:02.853306+00:00",
+      "failure_code": "COUNTERFACTUAL_BLOCKER",
+      "target_component": "contract",
+      "diagnostic_summary": "Applied 2 spec clarification(s) (round 1)",
+      "resolved": true
+    },
+    {
+      "attempt_index": 7,
+      "timestamp_utc": "2026-12-04T18:40:23.449730+00:00",
+      "failure_code": "TRACEABILITY_GAP",
+      "target_component": "tests",
+      "diagnostic_summary": "Untested requirements: ['REQ-02', 'REQ-06', 'REQ-07', 'REQ-08']. Orphan test functions missing [REQ-XX] tag: []. Resolve counterfactual audit blockers: test_req04_result_assert_output_contains: Explicitly state that the assertion methods must return the 'self' instance to support fluent chaining, an",
+      "resolved": false
+    },
+    {
+      "attempt_index": 8,
+      "timestamp_utc": "2026-12-04T18:40:44.633501+00:00",
+      "failure_code": "TRACEABILITY_GAP",
+      "target_component": "tests",
+      "diagnostic_summary": "Untested requirements: []. Orphan test functions missing [REQ-XX] tag: ['tests/test_feature_click_scripted_stdin_sessions.py::test_result_assert_output_matches']. Ensure EVERY test_* function puts `[REQ-XX]` in its docstring (NEVER use @pytest.mark.req!), NEVER use deprecated `runner.isolated_filesy",
+      "resolved": false
+    },
+    {
+      "attempt_index": 9,
+      "timestamp_utc": "2026-12-04T18:40:49.915722+00:00",
+      "failure_code": "COUNTERFACTUAL_BLOCKER",
+      "target_component": "contract",
+      "diagnostic_summary": "Applied 1 spec clarification(s) (round 3)",
+      "resolved": true
+    },
+    {
+      "attempt_index": 10,
+      "timestamp_utc": "2026-12-04T18:40:58.504608+00:00",
+      "failure_code": "HARBOR_VALIDATION_FAIL",
+      "target_component": "solution",
+      "diagnostic_summary": "local_oracle_solution: oracle reward=0.5556 (F2P 5/9, P2P fails=0, rc=1)\nF2P failures (4): ['tests/test_feature_click_scripted_stdin_sessions.py::test_dynamic_scripted_stdin_interception', 'tests/test_feature_click_scripted_stdin_sessions.py::test_stream_ownership_invariants', 'tests/test_feature_click_scripted_stdin_sessions.py::test_tty_mode_integration', 'tests/test_feature_click_scripted_stdin",
+      "resolved": false
+    },
+    {
+      "attempt_index": 11,
+      "timestamp_utc": "2026-12-04T18:41:19.287102+00:00",
+      "failure_code": "HARBOR_VALIDATION_FAIL",
+      "target_component": "solution",
+      "diagnostic_summary": "local_oracle_solution: oracle reward=0.5556 (F2P 5/9, P2P fails=0, rc=1)\nF2P failures (4): ['tests/test_feature_click_scripted_stdin_sessions.py::test_cli_runner_invoke_script_parameter', 'tests/test_feature_click_scripted_stdin_sessions.py::test_dynamic_scripted_stdin_interception', 'tests/test_feature_click_scripted_stdin_sessions.py::test_stream_ownership_invariants', 'tests/test_feature_click_",
+      "resolved": false
+    },
+    {
+      "attempt_index": 12,
+      "timestamp_utc": "2026-12-04T18:41:42.769351+00:00",
+      "failure_code": "HARBOR_VALIDATION_FAIL",
+      "target_component": "solution",
+      "diagnostic_summary": "local_oracle_solution: oracle reward=0.5556 (F2P 5/9, P2P fails=0, rc=1)\nF2P failures (4): ['tests/test_feature_click_scripted_stdin_sessions.py::test_cli_runner_invoke_script_parameter', 'tests/test_feature_click_scripted_stdin_sessions.py::test_dynamic_scripted_stdin_interception', 'tests/test_feature_click_scripted_stdin_sessions.py::test_stream_ownership_invariants', 'tests/test_feature_click_",
+      "resolved": false
+    },
+    {
+      "attempt_index": 13,
+      "timestamp_utc": "2026-12-04T18:41:59.834208+00:00",
+      "failure_code": "HARBOR_VALIDATION_FAIL",
+      "target_component": "solution",
+      "diagnostic_summary": "local_oracle_solution: oracle reward=0.8889 (F2P 8/9, P2P fails=0, rc=1)\nF2P failures (1): ['tests/test_feature_click_scripted_stdin_sessions.py::test_cli_runner_invoke_script_parameter']\nPYTEST TRACEBACK:\nF........                                                                [100%]\n================================== FAILURES ===================================\n___________________ test_cli_runne",
+      "resolved": false
+    },
+    {
+      "attempt_index": 14,
+      "timestamp_utc": "2026-12-04T18:44:18.422351+00:00",
+      "failure_code": "LOW_MUTATION_SCORE",
+      "target_component": "tests",
+      "diagnostic_summary": "Mutation score 0.55 < 0.85; strengthened tests (round 1)",
+      "resolved": true
+    }
+  ],
+  "total_llm_cost_usd": 0.02389,
+  "total_wall_time_sec": 575.344,
+  "certified": true
+}

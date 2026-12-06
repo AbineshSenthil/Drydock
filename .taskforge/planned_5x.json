@@ -1,0 +1,659 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "specs": [
+    {
+      "task_id": "click-declarative-constraints",
+      "slug": "click-declarative-constraints",
+      "domain_id": "D1",
+      "mechanism_class": "CONSTRAINT_VALIDATION",
+      "cli_surfaces": [
+        "Option",
+        "ParameterConstraint",
+        "Envvar",
+        "DefaultMap",
+        "UsageError"
+      ],
+      "target_files": [
+        "src/click/core.py",
+        "src/click/exceptions.py"
+      ],
+      "target_symbols": [
+        "Command.parse_args",
+        "Option.__init__",
+        "Parameter.handle_parse_result",
+        "UsageError"
+      ],
+      "difficulty": "hard",
+      "contract": {
+        "feature_title": "Declarative Cross-Parameter Constraints",
+        "summary": "Introduce a declarative mechanism for defining cross-parameter validation rules (mutually exclusive, required-together, and conditional dependencies) that are evaluated after all parameters are parsed, respecting ParameterSource precedence and resilient_parsing mode.",
+        "public_api_changes": [
+          "Add 'constraints' argument to click.Command and click.Group.",
+          "Add click.Constraint base class and built-in implementations: MutuallyExclusive, RequiredTogether, and IfParameter.",
+          "Add 'constraint_id' to click.Option to allow grouping options for constraint evaluation."
+        ],
+        "requirements": [
+          {
+            "req_id": "REQ-01",
+            "category": "api_signature",
+            "statement": "The Command constructor must accept a 'constraints' list of Constraint objects that are executed during the parse_args lifecycle after individual parameter validation.",
+            "cli_or_python_surface": "click.Command(constraints=[...])",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-02",
+            "category": "happy_path",
+            "statement": "The MutuallyExclusive constraint must raise a UsageError if more than one parameter in its set is provided by the user (ParameterSource.COMMANDLINE or ParameterSource.ENVVAR).",
+            "cli_or_python_surface": "MutuallyExclusive(['option_a', 'option_b'])",
+            "expected_exception": null,
+            "expected_exit_code": 2,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-03",
+            "category": "interaction",
+            "statement": "Constraints must respect ParameterSource; a default value from DefaultMap or a hardcoded default in the Option must not trigger a MutuallyExclusive violation against a user-provided flag.",
+            "cli_or_python_surface": "ctx.get_parameter_source(name)",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-04",
+            "category": "edge_case",
+            "statement": "If ctx.resilient_parsing is True (e.g., during shell completion), all cross-parameter constraints must be bypassed to prevent blocking completion logic.",
+            "cli_or_python_surface": "Context.resilient_parsing",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-05",
+            "category": "error_handling",
+            "statement": "The RequiredTogether constraint must raise a UsageError if any parameter in the set is provided but others are missing.",
+            "cli_or_python_surface": "RequiredTogether(['username', 'password'])",
+            "expected_exception": "click.UsageError",
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-06",
+            "category": "interaction",
+            "statement": "The IfParameter constraint must allow conditional requirements, such as requiring '--port' only if '--protocol' is set to 'tcp'.",
+            "cli_or_python_surface": "IfParameter('protocol', is_value='tcp', then_require=['port'])",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-07",
+            "category": "backward_compat",
+            "statement": "Existing Option.to_info_dict() output must remain unchanged unless a new 'include_constraints' flag is explicitly passed to the method, preserving compatibility with external UI generators.",
+            "cli_or_python_surface": "Option.to_info_dict()",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-08",
+            "category": "api_signature",
+            "statement": "Constraint objects must implement a 'check(ctx, params)' method where 'params' is the dictionary of processed values and 'ctx' provides access to parameter sources.",
+            "cli_or_python_surface": "Constraint.check(ctx, params)",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          }
+        ],
+        "non_goals": [
+          "Do not implement complex boolean logic engines for constraints.",
+          "Do not modify the help formatter to automatically document constraints in this iteration.",
+          "Do not allow constraints to mutate parameter values."
+        ],
+        "invariants_preserved": [
+          "Unix startup eager-import allowlist remains restricted to the 26 permitted modules.",
+          "ParameterSource precedence logic in core.py is not altered.",
+          "No mandatory changes to the existing Option or Argument class signatures that break positional argument ordering."
+        ]
+      },
+      "orthogonality": {
+        "evaluation_phase": "pre_synthesis",
+        "domain_distance": 1.0,
+        "symbol_jaccard_distance": 1.0,
+        "mechanism_distance": 1.0,
+        "surface_jaccard_distance": 1.0,
+        "semantic_distance": 1.0,
+        "upstream_novelty_distance": 0.831,
+        "composite_score": 0.9747,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "task_id": "click-response-file-expansion",
+      "slug": "click-response-file-expansion",
+      "domain_id": "D2",
+      "mechanism_class": "TOKEN_PARSING",
+      "cli_surfaces": [
+        "OptionParser",
+        "TokenStream",
+        "ResponseFile",
+        "Argument"
+      ],
+      "target_files": [
+        "src/click/parser.py",
+        "src/click/core.py"
+      ],
+      "target_symbols": [
+        "_OptionParser.parse_args",
+        "Context.expand_response_files",
+        "Command.make_context"
+      ],
+      "difficulty": "hard",
+      "contract": {
+        "feature_title": "Recursive Response File Expansion with Quoting Semantics",
+        "summary": "Implement a native mechanism for expanding '@file' arguments into the token stream during parsing. This includes support for shell-style quoting within response files, comment stripping, and recursion depth protection to prevent infinite loops, while strictly adhering to Click's eager-import constraints.",
+        "public_api_changes": [
+          "Add 'enable_response_files' boolean (default False) to Context and Command.context_settings.",
+          "Add 'response_file_prefix' string (default '@') to Context.",
+          "Add 'max_response_file_depth' integer (default 5) to Context.",
+          "Add 'Context.expand_response_files(args)' method to process token lists."
+        ],
+        "requirements": [
+          {
+            "req_id": "REQ-01",
+            "category": "api_signature",
+            "statement": "The parser must detect tokens starting with a configurable 'response_file_prefix' (default '@') only when 'enable_response_files' is True in the context.",
+            "cli_or_python_surface": "Context.enable_response_files / Context.expand_response_files",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-02",
+            "category": "happy_path",
+            "statement": "Response files must be split into tokens using basic shell-style quoting rules (supporting single and double quotes) without importing 'shlex' at the module level.",
+            "cli_or_python_surface": "Context.expand_response_files",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-03",
+            "category": "interaction",
+            "statement": "Tokens expanded from a response file must be inserted into the argument stream at the exact position of the '@file' token, maintaining the order of remaining arguments.",
+            "cli_or_python_surface": "_OptionParser.parse_args",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-04",
+            "category": "edge_case",
+            "statement": "The expansion must support recursion (response files containing '@otherfile') up to a limit defined by 'max_response_file_depth'.",
+            "cli_or_python_surface": "Context.max_response_file_depth",
+            "expected_exception": "UsageError",
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-05",
+            "category": "interaction",
+            "statement": "The '--' (end of options) marker must disable response file expansion for all subsequent tokens in the stream.",
+            "cli_or_python_surface": "_OptionParser.parse_args",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-06",
+            "category": "error_handling",
+            "statement": "If a response file referenced in the arguments cannot be read (e.g., FileNotFoundError), Click must raise a UsageError with a descriptive message.",
+            "cli_or_python_surface": "Context.expand_response_files",
+            "expected_exception": "UsageError",
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-07",
+            "category": "happy_path",
+            "statement": "Lines in response files starting with '#' (after optional whitespace) must be treated as comments and ignored.",
+            "cli_or_python_surface": "Context.expand_response_files",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-08",
+            "category": "backward_compat",
+            "statement": "Response file expansion must be disabled by default (`enable_response_files=False`) to ensure that existing CLI tools using '@' for literal values (e.g., curl-like syntax) do not break.",
+            "cli_or_python_surface": "Context.enable_response_files",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          }
+        ],
+        "non_goals": [
+          "Do not support environment variable expansion inside response files.",
+          "Do not support glob patterns or wildcard expansion in response file paths.",
+          "Do not implement full POSIX shell compatibility (e.g., no pipes or redirects)."
+        ],
+        "invariants_preserved": [
+          "No new eager imports outside the allowed 26-module list (shlex must be imported locally within the expansion method).",
+          "The 'to_info_dict' output remains unchanged unless the user explicitly opts into the new context settings.",
+          "The '--' literal option termination behavior is preserved."
+        ]
+      },
+      "orthogonality": {
+        "evaluation_phase": "pre_synthesis",
+        "domain_distance": 1.0,
+        "symbol_jaccard_distance": 1.0,
+        "mechanism_distance": 1.0,
+        "surface_jaccard_distance": 1.0,
+        "semantic_distance": 0.7447,
+        "upstream_novelty_distance": 0.8227,
+        "composite_score": 0.9351,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "task_id": "click-group-fallback-routing",
+      "slug": "click-group-fallback-routing",
+      "domain_id": "D3",
+      "mechanism_class": "DISPATCH_ROUTING",
+      "cli_surfaces": [
+        "Group",
+        "CommandCollection",
+        "NoSuchCommand"
+      ],
+      "target_files": [
+        "src/click/core.py",
+        "src/click/decorators.py"
+      ],
+      "target_symbols": [
+        "Group.resolve_command",
+        "Group.get_command",
+        "Group.format_commands",
+        "Group.shell_complete",
+        "CommandCollection.resolve_command"
+      ],
+      "difficulty": "hard",
+      "contract": {
+        "feature_title": "Default Fallback Subcommands and Alias Resolution",
+        "summary": "Introduce a first-class mechanism for Groups to define a 'default_command' that is invoked when no subcommand matches, alongside a declarative 'aliases' mapping for subcommands. This includes integration with help formatting to display aliases and ensuring shell completion respects both fallbacks and aliases without breaking existing dispatch logic.",
+        "public_api_changes": [
+          "Add 'default_command: Optional[str]' to click.Group constructor.",
+          "Add 'aliases: Optional[Dict[str, List[str]]]' to click.Group constructor.",
+          "Modify click.Group.resolve_command to handle alias lookup and fallback routing.",
+          "Modify click.Group.format_commands to optionally display aliases next to command names."
+        ],
+        "requirements": [
+          {
+            "req_id": "REQ-01",
+            "category": "api_signature",
+            "statement": "The click.Group constructor must accept a 'default_command' string argument representing the name of a registered subcommand to invoke if the user provides an unknown command name.",
+            "cli_or_python_surface": "click.Group(default_command='run')",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-02",
+            "category": "happy_path",
+            "statement": "When 'default_command' is set, Group.resolve_command must return the default command instead of raising NoSuchCommand if the provided name is not found in the command registry.",
+            "cli_or_python_surface": "python app.py unknown-cmd --arg",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": [
+              "Group.resolve_command"
+            ]
+          },
+          {
+            "req_id": "REQ-03",
+            "category": "interaction",
+            "statement": "If a default command is invoked via fallback, the remaining arguments (including the unknown command name) must be passed to that command's parser as if they were its own arguments.",
+            "cli_or_python_surface": "python app.py unknown-cmd --arg",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": [
+              "Group.resolve_command",
+              "Command.parse_args"
+            ]
+          },
+          {
+            "req_id": "REQ-04",
+            "category": "api_signature",
+            "statement": "The click.Group constructor must accept an 'aliases' dictionary mapping subcommand names to a list of strings representing their alternative names.",
+            "cli_or_python_surface": "click.Group(aliases={'status': ['st', 'stat']})",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-05",
+            "category": "happy_path",
+            "statement": "Group.resolve_command must prioritize exact command matches, then alias matches, and finally the default_command fallback.",
+            "cli_or_python_surface": "Group.resolve_command(ctx, 'st')",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": [
+              "Group.resolve_command"
+            ]
+          },
+          {
+            "req_id": "REQ-06",
+            "category": "interaction",
+            "statement": "Group.format_commands must be updated to display aliases in the help output (e.g., 'status (st, stat)') if aliases are defined for a command.",
+            "cli_or_python_surface": "python app.py --help",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": [
+              "Group.format_commands"
+            ]
+          },
+          {
+            "req_id": "REQ-07",
+            "category": "edge_case",
+            "statement": "If 'default_command' is set but the specified command name does not exist in the Group, Group.resolve_command must raise a RuntimeError during invocation to prevent silent failures.",
+            "cli_or_python_surface": "Group.resolve_command(ctx, 'missing')",
+            "expected_exception": "RuntimeError",
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-08",
+            "category": "interaction",
+            "statement": "Shell completion (Group.shell_complete) must include aliases in the list of suggestions but should not suggest the default_command fallback as a literal completion unless it matches the prefix.",
+            "cli_or_python_surface": "Group.shell_complete(ctx, 's')",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": [
+              "Group.shell_complete"
+            ]
+          }
+        ],
+        "non_goals": [
+          "Do not implement global aliases across different Groups.",
+          "Do not allow aliases to point to other aliases (no recursive alias resolution).",
+          "Do not modify the CommandCollection to support aliases unless explicitly required for dispatch parity."
+        ],
+        "invariants_preserved": [
+          "Group.to_info_dict() must not include 'aliases' or 'default_command' unless the user explicitly opts into a new schema version (preserving 8.5.1 test compatibility).",
+          "The 26-module Unix startup eager-import allowlist must not be exceeded.",
+          "Subclass method signatures in tests/typing/typing_aliased_group.py must remain valid."
+        ]
+      },
+      "orthogonality": {
+        "evaluation_phase": "pre_synthesis",
+        "domain_distance": 1.0,
+        "symbol_jaccard_distance": 1.0,
+        "mechanism_distance": 1.0,
+        "surface_jaccard_distance": 1.0,
+        "semantic_distance": 0.7205,
+        "upstream_novelty_distance": 0.8347,
+        "composite_score": 0.9333,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "task_id": "click-duration-param-type",
+      "slug": "click-duration-param-type",
+      "domain_id": "D4",
+      "mechanism_class": "TYPE_CONVERSION",
+      "cli_surfaces": [
+        "ParamType",
+        "CompositeParamType",
+        "ValueConverter",
+        "Metavar"
+      ],
+      "target_files": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "target_symbols": [
+        "ParamType",
+        "DurationParamType",
+        "convert_type"
+      ],
+      "difficulty": "hard",
+      "contract": {
+        "feature_title": "ISO-8601 and Relative Duration ParamType",
+        "summary": "Introduce a first-class DurationParamType (exposed as click.Duration) that parses ISO-8601 durations and human-readable relative strings (e.g., '1h30m', '2d') into datetime.timedelta objects. This includes support for custom precision limits, range validation, and shell completion for common units.",
+        "public_api_changes": [
+          "Add click.Duration class to click.types and click namespace.",
+          "Update click.types.convert_type to handle datetime.timedelta by returning a Duration instance.",
+          "Add click.Duration.to_info_dict implementation for schema introspection."
+        ],
+        "requirements": [
+          {
+            "req_id": "REQ-01",
+            "category": "api_signature",
+            "statement": "The Duration class must accept optional 'min', 'max', and 'units' parameters. 'units' should restrict allowed suffixes (e.g., only allowing 's' and 'm').",
+            "cli_or_python_surface": "click.Duration(min='1s', max='1h', units=['s', 'm', 'h'])",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-02",
+            "category": "happy_path",
+            "statement": "The parser must support ISO-8601 duration format (e.g., 'PT1H30M') and return a standard datetime.timedelta object.",
+            "cli_or_python_surface": "Python: click.Duration().convert('PT1H30M', None, None)",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-03",
+            "category": "happy_path",
+            "statement": "The parser must support shorthand relative durations including 's' (seconds), 'm' (minutes), 'h' (hours), 'd' (days), and 'w' (weeks).",
+            "cli_or_python_surface": "CLI: --timeout 2d10h",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-04",
+            "category": "error_handling",
+            "statement": "If a value is outside the provided min/max timedelta range, it must raise a click.BadParameter error with a message including the boundaries.",
+            "cli_or_python_surface": "click.BadParameter",
+            "expected_exception": "click.BadParameter",
+            "expected_exit_code": 2,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-05",
+            "category": "interaction",
+            "statement": "The shell_complete method must provide suggestions for common duration increments (e.g., '10s', '1m', '1h') if the user has not yet typed a valid duration.",
+            "cli_or_python_surface": "click.Duration.shell_complete",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-06",
+            "category": "backward_compat",
+            "statement": "The implementation must not use any imports outside the 26-module Unix startup allowlist; specifically, it must use 're' for parsing instead of external date-parsing libraries.",
+            "cli_or_python_surface": "src/click/types.py",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-07",
+            "category": "api_signature",
+            "statement": "Duration.to_info_dict() must include 'min', 'max', and 'units' keys only if they are not None, preserving the opt-in mutation invariant.",
+            "cli_or_python_surface": "click.Duration().to_info_dict()",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-08",
+            "category": "edge_case",
+            "statement": "The parser must handle fractional units (e.g., '1.5h') and convert them accurately to timedelta components.",
+            "cli_or_python_surface": "Python: click.Duration().convert('1.5h', None, None)",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          }
+        ],
+        "non_goals": [
+          "Do not support calendar-aware durations like 'months' or 'years' which vary in length.",
+          "Do not add dependencies on 'dateutil' or 'pytz'.",
+          "Do not modify the global Context object."
+        ],
+        "invariants_preserved": [
+          "Unix startup eager-import allowlist is maintained.",
+          "to_info_dict() remains backward compatible for existing types.",
+          "Full pyright --verifytypes click type completeness is preserved."
+        ]
+      },
+      "orthogonality": {
+        "evaluation_phase": "pre_synthesis",
+        "domain_distance": 1.0,
+        "symbol_jaccard_distance": 1.0,
+        "mechanism_distance": 1.0,
+        "surface_jaccard_distance": 1.0,
+        "semantic_distance": 0.7483,
+        "upstream_novelty_distance": 0.8315,
+        "composite_score": 0.937,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "task_id": "click-nushell-completion-backend",
+      "slug": "click-nushell-completion-backend",
+      "domain_id": "D6",
+      "mechanism_class": "COMPLETION_PROTOCOL",
+      "cli_surfaces": [
+        "ShellComplete",
+        "CompletionItem",
+        "CompleterRegistry",
+        "ShellScript"
+      ],
+      "target_files": [
+        "src/click/shell_completion.py"
+      ],
+      "target_symbols": [
+        "ShellComplete",
+        "CompletionItem",
+        "_available_shells",
+        "add_completion_class",
+        "get_completion_class",
+        "NushellComplete"
+      ],
+      "difficulty": "hard",
+      "contract": {
+        "feature_title": "Nushell Completion Backend with Structured Metadata",
+        "summary": "Implement a first-class ShellComplete backend for Nushell (v0.90+) that leverages Nushell's structured record output for completions, including support for descriptions and custom completion categories. This requires extending the completion protocol to handle Nushell's specific script generation and response formatting.",
+        "public_api_changes": [
+          "Add 'nushell' to the internal _available_shells mapping.",
+          "Introduce click.shell_completion.NushellComplete class inheriting from ShellComplete.",
+          "Expose NushellComplete via get_completion_class('nushell')."
+        ],
+        "requirements": [
+          {
+            "req_id": "REQ-01",
+            "category": "api_signature",
+            "statement": "The NushellComplete class (constructed via standard ShellComplete.__init__(cli, ctx_args, prog_name, complete_var)) must implement the zero-argument source(self) -> str method to return a valid Nushell script defining a 'completer' closure compatible with Nushell's 'external completer' hook.",
+            "cli_or_python_surface": "NushellComplete(cli, ctx_args, prog_name, complete_var).source()",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-02",
+            "category": "happy_path",
+            "statement": "NushellComplete.format_completion(self, item) must return a JSON-serialized object string with a 'value' field and (when item.help is non-empty) a 'description' field, and zero-argument NushellComplete.complete(self) -> str must return a JSON array string of these record objects (matching ShellComplete.complete(self) -> str, NOT printing directly to stdout) for Nushell's `from json` pipeline.",
+            "cli_or_python_surface": "NushellComplete.format_completion / NushellComplete.complete()",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-03",
+            "category": "interaction",
+            "statement": "The backend must handle Click's standard completion environment variable `complete_var` (e.g. `_MYPROG_COMPLETE=nushell_complete`) using `%(complete_var)s` in its source template and registering under `'nushell'`.",
+            "cli_or_python_surface": "click.shell_completion.get_completion_class('nushell')",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-04",
+            "category": "edge_case",
+            "statement": "If a CompletionItem has no help text (`item.help` is None or empty), the JSON record returned by `format_completion` must omit the 'description' key (or set it to an empty string) and never serialize 'null'.",
+            "cli_or_python_surface": "NushellComplete.format_completion",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-05",
+            "category": "interaction",
+            "statement": "The generated Nushell script must use 'commandline' to extract the current buffer and cursor position, passing them via COMP_WORDS (space-separated command buffer string) and COMP_CWORD (string-encoded integer cursor/word index), and NushellComplete.get_completion_args() must parse COMP_WORDS and COMP_CWORD into (args, incomplete) handling both trailing whitespace and mid-word partial tokens.",
+            "cli_or_python_surface": "NushellComplete.source / NushellComplete.get_completion_args",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-06",
+            "category": "error_handling",
+            "statement": "NushellComplete.get_completions(self, args: list[str], incomplete: str) -> list[CompletionItem] must catch completion errors and return an empty list [] (and complete() returns '[]') instead of propagating a Python stack trace to stdout.",
+            "cli_or_python_surface": "NushellComplete.get_completions(args, incomplete)",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-07",
+            "category": "backward_compat",
+            "statement": "The Nushell implementation must not modify the base ShellComplete.get_completions method; it must override it or use the existing extension points to maintain compatibility with Bash/Zsh/Fish.",
+            "cli_or_python_surface": "NushellComplete",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          },
+          {
+            "req_id": "REQ-08",
+            "category": "api_signature",
+            "statement": "The NushellComplete class must be registered in the _available_shells dictionary using the key 'nushell'.",
+            "cli_or_python_surface": "click.shell_completion._available_shells",
+            "expected_exception": null,
+            "expected_exit_code": null,
+            "interacts_with": []
+          }
+        ],
+        "non_goals": [
+          "Do not implement completion for Elvish or other shells in this task.",
+          "Do not modify the core Parameter.shell_complete method signature.",
+          "Do not add support for Nushell's 'type' hints (e.g., path, directory) beyond standard string completions."
+        ],
+        "invariants_preserved": [
+          "The shell_completion module remains lazily loaded and is not imported by click/__init__.",
+          "The Unix startup eager-import allowlist is strictly respected.",
+          "Existing Bash, Zsh, and Fish completion scripts remain unchanged."
+        ]
+      },
+      "orthogonality": {
+        "evaluation_phase": "pre_synthesis",
+        "domain_distance": 1.0,
+        "symbol_jaccard_distance": 1.0,
+        "mechanism_distance": 1.0,
+        "surface_jaccard_distance": 1.0,
+        "semantic_distance": 0.7602,
+        "upstream_novelty_distance": 0.8315,
+        "composite_score": 0.9388,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    }
+  ],
+  "rejection_log": []
+}

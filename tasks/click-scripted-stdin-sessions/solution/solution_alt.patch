@@ -1,0 +1,275 @@
+diff --git a/src/click/_script_session.py b/src/click/_script_session.py
+new file mode 100644
+index 0000000..bf904f6
+--- /dev/null
++++ b/src/click/_script_session.py
+@@ -0,0 +1,124 @@
++"""Alternative deque-backed multi-turn scripted stdin engine for Click CliRunner (SOLUTION=2)."""
++
++from __future__ import annotations
++
++import collections
++import collections.abc as cabc
++import io
++import re
++import sys
++import typing as t
++
++ScriptPattern = str | re.Pattern[str] | t.Callable[[str], bool]
++ScriptTurn = tuple[ScriptPattern, str]
++
++
++class _AltScriptSession:
++    """State machine managing ordered prompt-pattern turns backed by a FIFO deque."""
++
++    def __init__(
++        self,
++        turns: cabc.Iterable[ScriptTurn],
++        output_getter: t.Callable[[], bytes],
++        charset: str,
++    ) -> None:
++        self._pending_turns: collections.deque[ScriptTurn] = collections.deque(turns)
++        self._output_getter = output_getter
++        self._charset = charset
++        self._byte_queue: collections.deque[int] = collections.deque()
++
++    @staticmethod
++    def _matches(pattern: ScriptPattern, text: str) -> bool:
++        if callable(pattern):
++            return bool(pattern(text))
++        if isinstance(pattern, re.Pattern):
++            return pattern.search(text) is not None
++        return pattern in text
++
++    def pump(self) -> None:
++        if sys.stdout is not None:
++            sys.stdout.flush()
++        if sys.stderr is not None:
++            sys.stderr.flush()
++        while self._pending_turns:
++            pattern, response = self._pending_turns[0]
++            decoded = self._output_getter().decode(self._charset, "replace")
++            if not self._matches(pattern, decoded):
++                break
++            self._pending_turns.popleft()
++            payload = response if response.endswith(("\n", "\r")) else response + "\n"
++            self._byte_queue.extend(payload.encode(self._charset))
++
++    def has_queued_bytes(self) -> bool:
++        return bool(self._byte_queue)
++
++    def pop_bytes(self, limit: int | None) -> bytes:
++        if limit is None or limit < 0:
++            out = bytes(self._byte_queue)
++            self._byte_queue.clear()
++            return out
++        count = min(limit, len(self._byte_queue))
++        return bytes(self._byte_queue.popleft() for _ in range(count))
++
++    def pop_line(self, limit: int | None) -> bytes:
++        buf = bytearray()
++        max_len = None if (limit is None or limit < 0) else limit
++        while self._byte_queue:
++            if max_len is not None and len(buf) >= max_len:
++                break
++            ch = self._byte_queue.popleft()
++            buf.append(ch)
++            if ch == 10:  # '\n'
++                break
++        return bytes(buf)
++
++    def assert_exhausted(self, final_output: bytes) -> None:
++        if self._pending_turns:
++            rem = list(self._pending_turns)
++            decoded = final_output.decode(self._charset, "replace")
++            raise RuntimeError(
++                f"Unmatched script prompt(s) remaining ({len(rem)}); "
++                f"next expected pattern: {rem[0][0]!r}.\nCaptured output:\n{decoded}"
++            )
++
++
++class _AltScriptedStdin(io.BufferedIOBase):
++    """Binary stream delegating to `_AltScriptSession` queue before falling back to base input."""
++
++    def __init__(self, fallback: t.BinaryIO, session: _AltScriptSession) -> None:
++        self._fallback = fallback
++        self._session = session
++
++    def readable(self) -> bool:
++        return True
++
++    def read(self, size: int | None = -1) -> bytes:
++        self._session.pump()
++        if self._session.has_queued_bytes():
++            return self._session.pop_bytes(size)
++        return self._fallback.read(-1 if size is None else size)
++
++    def read1(self, size: int = -1) -> bytes:
++        return self.read(size)
++
++    def readline(self, size: int | None = -1) -> bytes:
++        self._session.pump()
++        if self._session.has_queued_bytes():
++            return self._session.pop_line(size)
++        return self._fallback.readline(-1 if size is None else size)
++
++    def readlines(self, hint: int = -1) -> list[bytes]:
++        lines: list[bytes] = []
++        while True:
++            chunk = self.readline()
++            if not chunk:
++                break
++            lines.append(chunk)
++        return lines
++
++    def __iter__(self) -> cabc.Iterator[bytes]:
++        while True:
++            chunk = self.readline()
++            if not chunk:
++                break
++            yield chunk
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..e4f33f5 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -5,6 +5,7 @@ import contextlib
+ import io
+ import os
+ import pdb
++import re
+ import shlex
+ import sys
+ import tempfile
+@@ -174,12 +175,17 @@ class _NamedTextIOWrapper(io.TextIOWrapper):
+         buffer: t.BinaryIO,
+         name: str,
+         mode: str,
++        isatty: bool = False,
+         **kwargs: t.Any,
+     ) -> None:
+         super().__init__(buffer, **kwargs)
+         self._name = name
+         self._mode = mode
+         self._original_fd = -1
++        self._simulated_tty = isatty
++
++    def isatty(self) -> bool:
++        return True if self._simulated_tty else super().isatty()
+ 
+     def close(self) -> None:
+         """The buffer this object contains belongs to some other object,
+@@ -309,6 +315,21 @@ class Result:
+             "\r\n", "\n"
+         )
+ 
++    def assert_output_contains(self, substring: str) -> Result:
++        if substring not in self.output:
++            raise AssertionError(f"Missing substring {substring!r} in output:\n{self.output!r}")
++        return self
++
++    def assert_exit_code(self, code: int) -> Result:
++        if self.exit_code != code:
++            raise AssertionError(f"Exit code mismatch: expected {code}, got {self.exit_code}; output={self.output!r}")
++        return self
++
++    def assert_output_matches(self, regex: str) -> Result:
++        if re.search(regex, self.output) is None:
++            raise AssertionError(f"Output did not match pattern {regex!r}:\n{self.output!r}")
++        return self
++
+     def __repr__(self) -> str:
+         exc_str = repr(self.exception) if self.exception else "okay"
+         return f"<{type(self).__name__} {exc_str}>"
+@@ -400,6 +421,8 @@ class CliRunner:
+         input: str | bytes | t.IO[t.Any] | None = None,
+         env: cabc.Mapping[str, str | None] | None = None,
+         color: bool = False,
++        isatty: bool = False,
++        script: cabc.Iterable[tuple[t.Any, str]] | None = None,
+     ) -> cabc.Generator[tuple[io.BytesIO, io.BytesIO, io.BytesIO]]:
+         """A context manager that sets up the isolation for invoking of a
+         command line tool.  This sets up `<stdin>` with the given input data
+@@ -440,6 +463,13 @@ class CliRunner:
+         env = self.make_env(env)
+ 
+         stream_mixer = StreamMixer()
++        self._alt_script_session: t.Any = None
++        if script is not None:
++            from ._script_session import _AltScriptedStdin, _AltScriptSession
++
++            session = _AltScriptSession(script, stream_mixer.output.getvalue, self.charset)
++            self._alt_script_session = session
++            bytes_input = t.cast(t.BinaryIO, _AltScriptedStdin(bytes_input, session))
+ 
+         if self.echo_stdin:
+             bytes_input = echo_input = t.cast(
+@@ -447,12 +477,10 @@ class CliRunner:
+             )
+ 
+         sys.stdin = text_input = _NamedTextIOWrapper(
+-            bytes_input, encoding=self.charset, name="<stdin>", mode="r"
++            bytes_input, encoding=self.charset, name="<stdin>", mode="r", isatty=isatty
+         )
+ 
+-        if self.echo_stdin:
+-            # Force unbuffered reads, otherwise TextIOWrapper reads a
+-            # large chunk which is echoed early.
++        if self.echo_stdin or script is not None:
+             text_input._CHUNK_SIZE = 1  # type: ignore
+ 
+         sys.stdout = _NamedTextIOWrapper(
+@@ -460,6 +488,7 @@ class CliRunner:
+             encoding=self.charset,
+             name="<stdout>",
+             mode="w",
++            isatty=isatty,
+         )
+ 
+         sys.stderr = _NamedTextIOWrapper(
+@@ -468,6 +497,7 @@ class CliRunner:
+             name="<stderr>",
+             mode="w",
+             errors="backslashreplace",
++            isatty=isatty,
+         )
+ 
+         @_pause_echo(echo_input)  # type: ignore
+@@ -573,6 +603,7 @@ class CliRunner:
+                     os.environ[key] = value
+             yield (stream_mixer.stdout, stream_mixer.stderr, stream_mixer.output)
+         finally:
++            self._alt_script_session = None
+             for key, value in old_env.items():
+                 if value is None:
+                     try:
+@@ -600,6 +631,8 @@ class CliRunner:
+         env: cabc.Mapping[str, str | None] | None = None,
+         catch_exceptions: bool | None = None,
+         color: bool = False,
++        script: cabc.Iterable[tuple[t.Any, str]] | None = None,
++        isatty: bool = False,
+         **extra: t.Any,
+     ) -> Result:
+         """Invokes a command in an isolated environment.  The arguments are
+@@ -662,7 +695,7 @@ class CliRunner:
+             except OSError:
+                 cap_out = cap_err = None
+ 
+-        with self.isolation(input=input, env=env, color=color) as outstreams:
++        with self.isolation(input=input, env=env, color=color, isatty=isatty, script=script) as outstreams:
+             # Point the captured streams' fileno() at the saved (original)
+             # fd so that C-level consumers like faulthandler keep working
+             # while fd 1/2 are redirected to the capture tmpfile.
+@@ -725,6 +758,12 @@ class CliRunner:
+                 stdout = outstreams[0].getvalue()
+                 stderr = outstreams[1].getvalue()
+                 output = outstreams[2].getvalue()
++                active_session = getattr(self, '_alt_script_session', None)
++                if active_session is not None:
++                    active_session.pump()
++
++        if active_session is not None:
++            active_session.assert_exhausted(output)
+ 
+         return Result(
+             runner=self,

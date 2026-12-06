@@ -1,0 +1,12 @@
+extends = "../click_8_5_1.toml"
+task_count = 1
+selected_domains = ["D4"]
+
+[validation]
+min_mutation_score = 0.85
+target_mutation_score = 0.85
+max_mutants = 20
+docker_workers = 2
+
+[llm]
+max_budget_usd = 3.0

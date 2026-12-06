@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "tasks\\click-declarative-constraints"
+    },
+    "trial_name": "click-declarative-constraints__BvK32Sq",
+    "trials_dir": "evidence\\v3_live_certification\\click-declarative-constraints\\harbor_nop\\2026-12-06__23-16-15",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "3b255e8e-dcd6-4a89-b73f-c56589ac5d27"
+}

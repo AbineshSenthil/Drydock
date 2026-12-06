@@ -1,0 +1,45 @@
+In file included from /usr/local/include/c++/14.3.0/cassert:44,
+                 from /tests/test_feature_json_pointer.cpp:1:
+/tests/test_feature_json_pointer.cpp: In function 'int main()':
+/tests/test_feature_json_pointer.cpp:14:15: error: 'class Json::Value' has no member named 'hasPointer'
+   14 |   assert(root.hasPointer("") == true);
+      |               ^~~~~~~~~~
+/tests/test_feature_json_pointer.cpp:16:15: error: 'class Json::Value' has no member named 'hasPointer'
+   16 |   assert(root.hasPointer("user/name") == false);
+      |               ^~~~~~~~~~
+/tests/test_feature_json_pointer.cpp:18:15: error: 'class Json::Value' has no member named 'hasPointer'
+   18 |   assert(root.hasPointer("/user/name") == true);
+      |               ^~~~~~~~~~
+/tests/test_feature_json_pointer.cpp:19:15: error: 'class Json::Value' has no member named 'hasPointer'
+   19 |   assert(root.hasPointer("/user/missing") == false);
+      |               ^~~~~~~~~~
+/tests/test_feature_json_pointer.cpp:20:15: error: 'class Json::Value' has no member named 'hasPointer'
+   20 |   assert(root.hasPointer("/user/a~1b") == true);
+      |               ^~~~~~~~~~
+/tests/test_feature_json_pointer.cpp:21:15: error: 'class Json::Value' has no member named 'hasPointer'
+   21 |   assert(root.hasPointer("/user/m~0n") == true);
+      |               ^~~~~~~~~~
+/tests/test_feature_json_pointer.cpp:22:15: error: 'class Json::Value' has no member named 'hasPointer'
+   22 |   assert(root.hasPointer("/user/bad~2esc") == false);
+      |               ^~~~~~~~~~
+/tests/test_feature_json_pointer.cpp:23:15: error: 'class Json::Value' has no member named 'hasPointer'
+   23 |   assert(root.hasPointer("/user/trailing~") == false);
+      |               ^~~~~~~~~~
+/tests/test_feature_json_pointer.cpp:25:15: error: 'class Json::Value' has no member named 'hasPointer'
+   25 |   assert(root.hasPointer("/items/0/id") == true);
+      |               ^~~~~~~~~~
+/tests/test_feature_json_pointer.cpp:26:15: error: 'class Json::Value' has no member named 'hasPointer'
+   26 |   assert(root.hasPointer("/items/1/id") == true);
+      |               ^~~~~~~~~~
+/tests/test_feature_json_pointer.cpp:27:15: error: 'class Json::Value' has no member named 'hasPointer'
+   27 |   assert(root.hasPointer("/items/2/id") == false);
+      |               ^~~~~~~~~~
+/tests/test_feature_json_pointer.cpp:28:15: error: 'class Json::Value' has no member named 'hasPointer'
+   28 |   assert(root.hasPointer("/items/01/id") == false);
+      |               ^~~~~~~~~~
+/tests/test_feature_json_pointer.cpp:29:15: error: 'class Json::Value' has no member named 'hasPointer'
+   29 |   assert(root.hasPointer("/items/-1/id") == false);
+      |               ^~~~~~~~~~
+/tests/test_feature_json_pointer.cpp:31:15: error: 'class Json::Value' has no member named 'hasPointer'
+   31 |   assert(root.hasPointer("/user/name/sub") == false);
+      |               ^~~~~~~~~~

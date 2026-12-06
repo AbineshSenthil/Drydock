@@ -1,0 +1,128 @@
+{
+  "task_slug": "click-declarative-constraints",
+  "generated_at_utc": "2026-12-06T11:23:22.945010+00:00",
+  "judge_model": "gemini-3.1-flash-lite-preview",
+  "cells": [
+    {
+      "req_id": "REQ-01",
+      "fault_summary": "Remove constraint evaluation from Command.parse_args lifecycle.",
+      "target_tests_total": 1,
+      "target_tests_failed": 0,
+      "unrelated_f2p_failed": 4,
+      "p2p_failed": 0,
+      "reward": 0.5556,
+      "diagonal_isolated": false,
+      "killing_tests": [
+        "tests/test_feature_click_declarative_constraints.py::test_req02_mutually_exclusive",
+        "tests/test_feature_click_declarative_constraints.py::test_req05_required_together",
+        "tests/test_feature_click_declarative_constraints.py::test_req05_required_together_mutants",
+        "tests/test_feature_click_declarative_constraints.py::test_req06_if_parameter_conditional"
+      ],
+      "duration_sec": 2.404
+    },
+    {
+      "req_id": "REQ-02",
+      "fault_summary": "Change the MutuallyExclusive threshold to an impossible value.",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.8889,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_declarative_constraints.py::test_req02_mutually_exclusive"
+      ],
+      "duration_sec": 2.276
+    },
+    {
+      "req_id": "REQ-03",
+      "fault_summary": "Include ParameterSource.DEFAULT in the MutuallyExclusive check, violating the requirement to ignore defaults.",
+      "target_tests_total": 1,
+      "target_tests_failed": 0,
+      "unrelated_f2p_failed": 1,
+      "p2p_failed": 0,
+      "reward": 0.8889,
+      "diagonal_isolated": false,
+      "killing_tests": [
+        "tests/test_feature_click_declarative_constraints.py::test_req02_mutually_exclusive"
+      ],
+      "duration_sec": 2.223
+    },
+    {
+      "req_id": "REQ-04",
+      "fault_summary": "Remove the resilient_parsing bypass check in Command.parse_args.",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.8889,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_declarative_constraints.py::test_req04_resilient_parsing_bypass"
+      ],
+      "duration_sec": 2.245
+    },
+    {
+      "req_id": "REQ-05",
+      "fault_summary": "Disable the RequiredTogether check by changing the condition to False.",
+      "target_tests_total": 2,
+      "target_tests_failed": 2,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.7778,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_declarative_constraints.py::test_req05_required_together",
+        "tests/test_feature_click_declarative_constraints.py::test_req05_required_together_mutants"
+      ],
+      "duration_sec": 2.17
+    },
+    {
+      "req_id": "REQ-06",
+      "fault_summary": "Disable the IfParameter check by changing the condition to False.",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.8889,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_declarative_constraints.py::test_req06_if_parameter_conditional"
+      ],
+      "duration_sec": 2.093
+    },
+    {
+      "req_id": "REQ-07",
+      "fault_summary": "Always include constraint_id in Option.to_info_dict, ignoring the include_constraints flag.",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.8889,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_declarative_constraints.py::test_req07_option_to_info_dict"
+      ],
+      "duration_sec": 2.22
+    },
+    {
+      "req_id": "REQ-08",
+      "fault_summary": "Remove inheritance from Constraint base class for MutuallyExclusive.",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.8889,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_declarative_constraints.py::test_req08_constraint_base_class"
+      ],
+      "duration_sec": 2.274
+    }
+  ],
+  "req_count": 8,
+  "enforced_count": 8,
+  "isolated_count": 6,
+  "enforcement_rate": 1.0,
+  "passed": true
+}

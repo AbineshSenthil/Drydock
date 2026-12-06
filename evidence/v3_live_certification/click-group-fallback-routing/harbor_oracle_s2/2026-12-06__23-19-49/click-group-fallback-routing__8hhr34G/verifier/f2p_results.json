@@ -1,0 +1,18 @@
+{
+  "collection_errors": [],
+  "exitstatus": 1,
+  "outcomes": {
+    "tests/test_feature_click_group_fallback_routing.py::test_format_commands_help": "passed",
+    "tests/test_feature_click_group_fallback_routing.py::test_group_init_params": "passed",
+    "tests/test_feature_click_group_fallback_routing.py::test_property_fallback_routing_and_precedence_invariants": "passed",
+    "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_alias": "passed",
+    "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_args_passed_to_fallback": "passed",
+    "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_fallback": "passed",
+    "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_missing_default_raises": "passed",
+    "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_priority": "passed",
+    "tests/test_feature_click_group_fallback_routing.py::test_shell_complete_aliases": "passed",
+    "tests/test_feature_click_group_fallback_routing.py::test_shell_complete_no_fallback_suggestion": "passed",
+    "tests/test_feature_click_group_fallback_routing.py::test_to_info_dict_invariant": "passed",
+    "tests/test_v_b9a5ef50.py::test_tf_70095094edd0d868_check": "failed"
+  }
+}

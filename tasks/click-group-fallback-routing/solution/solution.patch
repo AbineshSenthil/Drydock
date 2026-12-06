@@ -1,0 +1,67 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..9c98f34 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1738,9 +1738,13 @@ class Group(Command):
+         subcommand_metavar: str | None = None,
+         chain: bool = False,
+         result_callback: t.Callable[..., t.Any] | None = None,
++        default_command: str | None = None,
++        aliases: dict[str, list[str]] | None = None,
+         **kwargs: t.Any,
+     ) -> None:
+         super().__init__(name, **kwargs)
++        self.default_command = default_command
++        self.aliases = aliases or {}
+ 
+         if commands is None:
+             commands = {}
+@@ -1997,6 +2001,9 @@ class Group(Command):
+             rows = []
+             for subcommand, cmd in commands:
+                 help = cmd.get_short_help_str(limit)
++                aliases = self.aliases.get(subcommand, [])
++                if aliases:
++                    subcommand = f"{subcommand} ({', '.join(aliases)})"
+                 rows.append((subcommand, help))
+ 
+             if rows:
+@@ -2105,6 +2112,21 @@ class Group(Command):
+         # an option we want to kick off parsing again for arguments to
+         # resolve things like --help which now should go to the main
+         # place.
++        if cmd is None:
++            # Alias check
++            for canonical, alias_list in self.aliases.items():
++                if cmd_name in alias_list:
++                    cmd = self.get_command(ctx, canonical)
++                    if cmd is not None:
++                        return canonical, cmd, args[1:]
++
++            # Fallback check
++            if self.default_command is not None:
++                cmd = self.get_command(ctx, self.default_command)
++                if cmd is not None:
++                    return self.default_command, cmd, args
++                raise RuntimeError(f"Default command '{self.default_command}' not found.")
++
+         if cmd is None and not ctx.resilient_parsing:
+             if _split_opt(cmd_name)[0]:
+                 self.parse_args(ctx, args)
+@@ -2127,6 +2149,16 @@ class Group(Command):
+             CompletionItem(name, help=command.get_short_help_str())
+             for name, command in _complete_visible_commands(ctx, incomplete)
+         ]
++
++        for canonical, alias_list in self.aliases.items():
++            for alias in alias_list:
++                if alias.startswith(incomplete):
++                    cmd = self.get_command(ctx, canonical)
++                    if cmd is not None:
++                        results.append(
++                            CompletionItem(alias, help=cmd.get_short_help_str())
++                        )
++
+         results.extend(super().shell_complete(ctx, incomplete))
+         return results
+ 

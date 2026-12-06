@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "examples\\generalization_proof\\zod-slug-refinement"
+    },
+    "trial_name": "zod-slug-refinement__edKbQaH",
+    "trials_dir": "evidence\\polyglot_trials\\zod-slug-refinement\\harbor_nop\\2026-12-06__22-53-50",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "cd015d7a-f84f-4358-af04-5fb93cb3f0d9"
+}

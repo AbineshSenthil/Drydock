@@ -1,0 +1,37 @@
+schema_version = "1.4"
+artifacts = ["/app/include/json", "/app/src/lib_json"]
+
+[task]
+name = "taskforge/jsoncpp-json-pointer-exists"
+version = "1.0.0"
+description = "Implement RFC 6901 Json::Value::hasPointer(const String&) const in open-source-parsers/jsoncpp 1.9.6."
+keywords = ["cpp", "jsoncpp", "rfc6901", "polyglot-proof"]
+
+[metadata]
+repo = "open-source-parsers/jsoncpp"
+repo_url = "https://github.com/open-source-parsers/jsoncpp.git"
+base_tag = "1.9.6"
+base_commit = "89e2973c754a9c02a49974d839779b151e95afd6"
+domain_id = "J2"
+mechanism_class = "VALIDATION_CONSTRAINT"
+difficulty = "medium"
+license = "MIT"
+generator = "taskforge"
+
+[agent]
+user = "agent"
+network_mode = "public"
+timeout_sec = 600.0
+
+[verifier]
+environment_mode = "separate"
+network_mode = "public"
+timeout_sec = 300.0
+
+[environment]
+build_timeout_sec = 300.0
+network_mode = "public"
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+workdir = "/app"

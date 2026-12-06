@@ -1,0 +1,140 @@
+{
+  "task_slug": "click-group-fallback-routing",
+  "generated_at_utc": "2026-12-06T11:12:18.285330+00:00",
+  "judge_model": "gemini-3.1-flash-lite-preview",
+  "cells": [
+    {
+      "req_id": "REQ-01",
+      "fault_summary": "Remove default_command initialization in Group.__init__",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 4,
+      "p2p_failed": 0,
+      "reward": 0.5,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_group_fallback_routing.py::test_group_init_params",
+        "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_args_passed_to_fallback",
+        "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_fallback",
+        "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_missing_default_raises",
+        "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_priority"
+      ],
+      "duration_sec": 2.34
+    },
+    {
+      "req_id": "REQ-02",
+      "fault_summary": "Disable fallback command routing in resolve_command",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 3,
+      "p2p_failed": 0,
+      "reward": 0.6,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_args_passed_to_fallback",
+        "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_fallback",
+        "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_missing_default_raises",
+        "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_priority"
+      ],
+      "duration_sec": 2.309
+    },
+    {
+      "req_id": "REQ-03",
+      "fault_summary": "Strip the first argument when routing to default command",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.9,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_args_passed_to_fallback"
+      ],
+      "duration_sec": 2.581
+    },
+    {
+      "req_id": "REQ-04",
+      "fault_summary": "Remove aliases initialization in Group.__init__",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 8,
+      "p2p_failed": 0,
+      "reward": 0.1,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_group_fallback_routing.py::test_format_commands_help",
+        "tests/test_feature_click_group_fallback_routing.py::test_group_init_params",
+        "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_alias",
+        "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_args_passed_to_fallback",
+        "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_fallback",
+        "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_missing_default_raises",
+        "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_priority",
+        "tests/test_feature_click_group_fallback_routing.py::test_shell_complete_aliases",
+        "tests/test_feature_click_group_fallback_routing.py::test_shell_complete_no_fallback_suggestion"
+      ],
+      "duration_sec": 2.497
+    },
+    {
+      "req_id": "REQ-05",
+      "fault_summary": "Swap priority of Alias and Fallback matching",
+      "target_tests_total": 2,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 1,
+      "p2p_failed": 0,
+      "reward": 0.8,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_missing_default_raises",
+        "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_priority"
+      ],
+      "duration_sec": 2.188
+    },
+    {
+      "req_id": "REQ-06",
+      "fault_summary": "Remove alias formatting in Group.format_commands",
+      "target_tests_total": 2,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.9,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_group_fallback_routing.py::test_format_commands_help"
+      ],
+      "duration_sec": 2.169
+    },
+    {
+      "req_id": "REQ-07",
+      "fault_summary": "Suppress RuntimeError when default_command is missing",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.9,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_group_fallback_routing.py::test_resolve_command_missing_default_raises"
+      ],
+      "duration_sec": 2.227
+    },
+    {
+      "req_id": "REQ-08",
+      "fault_summary": "Surfaces default_command fallback unconditionally as a completion suggestion regardless of incomplete prefix matching.",
+      "target_tests_total": 2,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.9,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_group_fallback_routing.py::test_shell_complete_no_fallback_suggestion"
+      ],
+      "duration_sec": 80.459
+    }
+  ],
+  "req_count": 8,
+  "enforced_count": 8,
+  "isolated_count": 8,
+  "enforcement_rate": 1.0,
+  "passed": true
+}

@@ -1,0 +1,13 @@
+{
+    "jobs_dir": "evidence\\polyglot_trials\\jsoncpp-json-pointer-exists\\harbor_nop",
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "examples\\generalization_proof\\jsoncpp-json-pointer-exists"
+        }
+    ]
+}

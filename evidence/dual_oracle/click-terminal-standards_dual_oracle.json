@@ -1,0 +1,27 @@
+{
+  "task_slug": "click-terminal-standards",
+  "solution1_reward": 1.0,
+  "solution2_reward": 1.0,
+  "ast_structural_divergence": 0.3333,
+  "solution1_symbols": [
+    "src/click/_termui_impl.py::ProgressBar.__init__",
+    "src/click/_termui_impl.py::ProgressBar.format_progress_line",
+    "src/click/_termui_impl.py::ProgressBar.format_speed",
+    "src/click/_termui_impl.py::ProgressBar.speed",
+    "src/click/globals.py::resolve_color_default",
+    "src/click/termui.py::progressbar",
+    "src/click/termui.py::prompt"
+  ],
+  "solution2_symbols": [
+    "src/click/_termui_impl.py::ProgressBar.__init__",
+    "src/click/_termui_impl.py::ProgressBar.format_progress_line",
+    "src/click/_termui_impl.py::ProgressBar.format_speed",
+    "src/click/_termui_impl.py::ProgressBar.speed",
+    "src/click/globals.py::_check_env_color",
+    "src/click/globals.py::resolve_color_default",
+    "src/click/termui.py::progressbar",
+    "src/click/termui.py::prompt"
+  ],
+  "alt_rationale": "Add missing top-level `import os` in `src/click/globals.py` to fix NameError when evaluating environment variables in `_check_env_color()` and `resolve_color_default()`, satisfying all constraints and test cases.",
+  "passed": true
+}

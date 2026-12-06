@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "check-click-declarative-option-panels"
+    },
+    "trial_name": "check-click-declarative-option-p__eDEBnyv",
+    "trials_dir": "evidence\\harbor_check_jobs\\2026-12-06__22-58-58",
+    "agent": {
+        "name": "terminus-2",
+        "model_name": "gemini/gemini-3.5-flash-lite"
+    },
+    "job_id": "da0410dd-b081-44de-aba7-751b691dc412"
+}

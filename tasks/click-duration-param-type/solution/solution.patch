@@ -1,0 +1,124 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..61f8c42 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..d0e230b 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -9,6 +9,7 @@ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -519,6 +520,89 @@ class DateTimeInfoDict(ParamTypeInfoDict):
+     formats: cabc.Sequence[str]
+ 
+ 
++class DurationInfoDict(ParamTypeInfoDict, total=False):
++    min: str | timedelta | None
++    max: str | timedelta | None
++    units: list[str] | None
++
++
++class Duration(ParamType[timedelta]):
++    name = "duration"
++
++    def __init__(
++        self,
++        min: str | timedelta | None = None,
++        max: str | timedelta | None = None,
++        units: list[str] | None = None,
++    ) -> None:
++        self.units = units
++        self.min = self._parse_duration(min) if isinstance(min, str) else min
++        self.max = self._parse_duration(max) if isinstance(max, str) else max
++
++    def _parse_duration(self, value: str | timedelta | None) -> timedelta | None:
++        if value is None or isinstance(value, timedelta):
++            return value
++        return self.convert(value, None, None)
++
++    def to_info_dict(self) -> DurationInfoDict:
++        info = t.cast("DurationInfoDict", super().to_info_dict())
++        if self.min is not None:
++            info["min"] = self.min
++        if self.max is not None:
++            info["max"] = self.max
++        if self.units is not None:
++            info["units"] = self.units
++        return info
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        if isinstance(value, timedelta):
++            return value
++
++        import re
++
++        val_str = str(value).strip()
++        total_seconds = 0.0
++
++        if val_str.startswith("PT"):
++            match = re.match(r"PT(?:(\d+(?:\.\d+)?)H)?(?:(\d+(?:\.\d+)?)M)?(?:(\d+(?:\.\d+)?)S)?", val_str)
++            if not match or match.group(0) != val_str:
++                self.fail(f"{value!r} is not a valid ISO-8601 duration.", param, ctx)
++            h, m, s = match.groups()
++            total_seconds = float(h or 0) * 3600 + float(m or 0) * 60 + float(s or 0)
++        else:
++            matches = re.findall(r"(\d+(?:\.\d+)?)([smhdw])", val_str)
++            if not matches or "".join(f"{v}{u}" for v, u in matches) != val_str:
++                self.fail(f"{value!r} is not a valid duration string.", param, ctx)
++            for v, u in matches:
++                if self.units and u not in self.units:
++                    self.fail(f"Unit {u!r} is not allowed.", param, ctx)
++                val = float(v)
++                if u == "s":
++                    total_seconds += val
++                elif u == "m":
++                    total_seconds += val * 60
++                elif u == "h":
++                    total_seconds += val * 3600
++                elif u == "d":
++                    total_seconds += val * 86400
++                elif u == "w":
++                    total_seconds += val * 604800
++
++        res = timedelta(seconds=total_seconds)
++
++        if hasattr(self, "min") and hasattr(self, "max"):
++            if (self.min is not None and res < self.min) or (self.max is not None and res > self.max):
++                self.fail(f"{value!r} is not in range {self.min} to {self.max}.", param, ctx)
++
++        return res
++
++    def shell_complete(self, ctx: Context, param: Parameter, incomplete: str) -> list[CompletionItem]:
++        from click.shell_completion import CompletionItem
++        return [CompletionItem(c) for c in ["10s", "1m", "1h", "1d", "1w"] if c.startswith(incomplete)]
++
++
+ class DateTime(ParamType[datetime]):
+     """The DateTime type converts date strings into `datetime` objects.
+ 
+@@ -1378,6 +1462,9 @@ def convert_type(
+     if guessed is float:
+         return FLOAT
+ 
++    if guessed is timedelta:
++        return Duration()
++
+     if guessed is bool:
+         return BOOL
+ 

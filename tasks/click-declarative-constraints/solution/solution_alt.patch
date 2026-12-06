@@ -1,0 +1,196 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..ef6c343 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -10,11 +10,15 @@ from __future__ import annotations
+ from .core import Argument as Argument
+ from .core import Command as Command
+ from .core import CommandCollection as CommandCollection
++from .core import Constraint as Constraint
+ from .core import Context as Context
+ from .core import Group as Group
++from .core import IfParameter as IfParameter
++from .core import MutuallyExclusive as MutuallyExclusive
+ from .core import Option as Option
+ from .core import Parameter as Parameter
+ from .core import ParameterSource as ParameterSource
++from .core import RequiredTogether as RequiredTogether
+ from .decorators import argument as argument
+ from .decorators import command as command
+ from .decorators import confirmation_option as confirmation_option
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..6cac94e 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -957,6 +957,61 @@ class Context:
+         return self._parameter_source.get(name)
+ 
+ 
++class Constraint(ABC):
++    @abstractmethod
++    def check(self, ctx: Context, params: dict[str, t.Any]) -> None:
++        pass
++
++
++class MutuallyExclusive(Constraint):
++    def __init__(self, parameters: cabc.Sequence[str]) -> None:
++        self.parameters = parameters
++
++    def check(self, ctx: Context, params: dict[str, t.Any]) -> None:
++        provided = [
++            p
++            for p in self.parameters
++            if ctx.get_parameter_source(p) in (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT)
++        ]
++        if len(provided) > 1:
++            raise UsageError(f"Parameters {', '.join(provided)} are mutually exclusive.")
++
++
++class RequiredTogether(Constraint):
++    def __init__(self, parameters: cabc.Sequence[str]) -> None:
++        self.parameters = parameters
++
++    def check(self, ctx: Context, params: dict[str, t.Any]) -> None:
++        provided = [
++            p
++            for p in self.parameters
++            if ctx.get_parameter_source(p) in (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT)
++        ]
++        if provided and len(provided) < len(self.parameters):
++            missing = [p for p in self.parameters if p not in provided]
++            raise UsageError(f"Parameters {', '.join(self.parameters)} are required together. Missing: {', '.join(missing)}")
++
++
++class IfParameter(Constraint):
++    def __init__(self, parameter: str, is_value: t.Any = None, then_require: cabc.Sequence[str] = ()) -> None:
++        self.parameter = parameter
++        self.is_value = is_value
++        self.then_require = then_require
++
++    def check(self, ctx: Context, params: dict[str, t.Any]) -> None:
++        if params.get(self.parameter) == self.is_value:
++            for p in self.then_require:
++                if ctx.get_parameter_source(p) not in (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT):
++                    raise UsageError(f"Parameter {p} is required when {self.parameter} is {self.is_value}.")
++
++
++def _check_constraints(ctx: Context, params: dict[str, t.Any], constraints: cabc.Sequence[Constraint]) -> None:
++    if ctx.resilient_parsing:
++        return
++    for constraint in constraints:
++        constraint.check(ctx, params)
++
++
+ class Command:
+     """Commands are the basic building block of command line interfaces in
+     Click.  A basic command handles command line parsing and might dispatch
+@@ -1032,6 +1087,7 @@ class Command:
+     no_args_is_help: bool
+     hidden: bool
+     deprecated: bool | str
++    constraints: cabc.Sequence[Constraint]
+ 
+     def __init__(
+         self,
+@@ -1047,6 +1103,7 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        constraints: cabc.Sequence[Constraint] | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1076,11 +1133,12 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        self.constraints = constraints or []
+ 
+-    def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
++    def to_info_dict(self, ctx: Context, include_constraints: bool = False) -> dict[str, t.Any]:
+         return {
+             "name": self.name,
+-            "params": [param.to_info_dict() for param in self.get_params(ctx)],
++            "params": [param.to_info_dict(include_constraints=include_constraints) for param in self.get_params(ctx)],
+             "help": self.help,
+             "epilog": self.epilog,
+             "short_help": self.short_help,
+@@ -1374,6 +1432,8 @@ class Command:
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        _check_constraints(ctx, ctx.params, self.constraints)
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -2324,6 +2384,7 @@ class Parameter(ABC):
+     )
+     deprecated: bool | str
+     help: str | None
++    constraint_id: str | None
+ 
+     def __init__(
+         self,
+@@ -2352,6 +2413,7 @@ class Parameter(ABC):
+         | None = None,
+         deprecated: bool | str = False,
+         help: str | None = None,
++        constraint_id: str | None = None,
+     ) -> None:
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+@@ -2382,6 +2444,7 @@ class Parameter(ABC):
+         self.envvar = envvar
+         self._custom_shell_complete = shell_complete
+         self.deprecated = deprecated
++        self.constraint_id = constraint_id
+ 
+         if help:
+             help = inspect.cleandoc(help)
+@@ -2414,7 +2477,7 @@ class Parameter(ABC):
+         """
+         return None if value is UNSET else value
+ 
+-    def to_info_dict(self) -> dict[str, t.Any]:
++    def to_info_dict(self, include_constraints: bool = False) -> dict[str, t.Any]:
+         """Gather information that could be useful for a tool generating
+         user-facing documentation.
+ 
+@@ -2426,7 +2489,7 @@ class Parameter(ABC):
+ 
+         .. versionadded:: 8.0
+         """
+-        return {
++        rv = {
+             "name": self.name,
+             "param_type_name": self.param_type_name,
+             "opts": self.opts,
+@@ -2439,6 +2502,9 @@ class Parameter(ABC):
+             "envvar": self.envvar,
+             "help": self.help,
+         }
++        if include_constraints:
++            rv["constraint_id"] = self.constraint_id
++        return rv
+ 
+     def __repr__(self) -> str:
+         return f"<{self.__class__.__name__} {self.name}>"
+@@ -3197,7 +3263,7 @@ class Option(Parameter):
+             if self.is_flag:
+                 raise TypeError("'count' is not valid with 'is_flag'.")
+ 
+-    def to_info_dict(self) -> dict[str, t.Any]:
++    def to_info_dict(self, include_constraints: bool = False) -> dict[str, t.Any]:
+         """
+         .. versionchanged:: 8.5.0
+             ``default`` and ``flag_value`` reflect the auto-derived values (``False``
+@@ -3208,7 +3274,7 @@ class Option(Parameter):
+         .. versionchanged:: 8.3.0
+             Returns ``None`` for the :attr:`flag_value` if it was not set.
+         """
+-        info_dict = super().to_info_dict()
++        info_dict = super().to_info_dict(include_constraints=include_constraints)
+         info_dict.update(
+             default=self._hide_unset(self._resolve_lazy_default(self.default)),
+             prompt=self.prompt,

@@ -1,0 +1,133 @@
+{
+  "task_slug": "click-response-file-expansion",
+  "generated_at_utc": "2026-12-06T11:14:54.523657+00:00",
+  "judge_model": "gemini-3.1-flash-lite-preview",
+  "cells": [
+    {
+      "req_id": "REQ-01",
+      "fault_summary": "Invert prefix detection logic to check for suffix instead of prefix.",
+      "target_tests_total": 2,
+      "target_tests_failed": 0,
+      "unrelated_f2p_failed": 7,
+      "p2p_failed": 0,
+      "reward": 0.3636,
+      "diagonal_isolated": false,
+      "killing_tests": [
+        "tests/test_feature_click_response_file_expansion.py::test_req_02_shell_style_quoting",
+        "tests/test_feature_click_response_file_expansion.py::test_req_03_token_stream_insertion_order",
+        "tests/test_feature_click_response_file_expansion.py::test_req_04_recursion_depth_protection",
+        "tests/test_feature_click_response_file_expansion.py::test_req_06_file_error_handling",
+        "tests/test_feature_click_response_file_expansion.py::test_req_07_comment_stripping",
+        "tests/test_feature_click_response_file_expansion.py::test_req_recursion_depth_exact_boundary",
+        "tests/test_feature_click_response_file_expansion.py::test_req_utf8_encoding_open"
+      ],
+      "duration_sec": 2.312
+    },
+    {
+      "req_id": "REQ-02",
+      "fault_summary": "Move shlex import to module level, violating the local import constraint.",
+      "target_tests_total": 2,
+      "target_tests_failed": 0,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 1,
+      "reward": 0.0,
+      "diagonal_isolated": false,
+      "killing_tests": [],
+      "duration_sec": 2.27
+    },
+    {
+      "req_id": "REQ-03",
+      "fault_summary": "Append expanded tokens to the end of the list instead of inserting them in-place.",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 5,
+      "p2p_failed": 0,
+      "reward": 0.4545,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_response_file_expansion.py::test_req_02_shell_style_quoting",
+        "tests/test_feature_click_response_file_expansion.py::test_req_03_token_stream_insertion_order",
+        "tests/test_feature_click_response_file_expansion.py::test_req_07_comment_stripping",
+        "tests/test_feature_click_response_file_expansion.py::test_req_recursion_depth_exact_boundary",
+        "tests/test_feature_click_response_file_expansion.py::test_req_return_list_and_parser_no_context",
+        "tests/test_feature_click_response_file_expansion.py::test_req_utf8_encoding_open"
+      ],
+      "duration_sec": 2.318
+    },
+    {
+      "req_id": "REQ-04",
+      "fault_summary": "Disable recursion depth protection by setting the threshold to an unreachable value.",
+      "target_tests_total": 2,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.9091,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_response_file_expansion.py::test_req_04_recursion_depth_protection"
+      ],
+      "duration_sec": 13.476
+    },
+    {
+      "req_id": "REQ-05",
+      "fault_summary": "Remove the '--' token boundary check, allowing response file expansion after it.",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.9091,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_response_file_expansion.py::test_req_05_option_termination_marker"
+      ],
+      "duration_sec": 2.325
+    },
+    {
+      "req_id": "REQ-06",
+      "fault_summary": "Remove the try-except block for file reading, causing unhandled exceptions on missing files.",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.9091,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_response_file_expansion.py::test_req_06_file_error_handling"
+      ],
+      "duration_sec": 2.405
+    },
+    {
+      "req_id": "REQ-07",
+      "fault_summary": "Remove comment stripping logic, treating '#' lines as valid tokens.",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.9091,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_response_file_expansion.py::test_req_07_comment_stripping"
+      ],
+      "duration_sec": 2.277
+    },
+    {
+      "req_id": "REQ-08",
+      "fault_summary": "Enable response files by default in Context.__init__.",
+      "target_tests_total": 1,
+      "target_tests_failed": 1,
+      "unrelated_f2p_failed": 0,
+      "p2p_failed": 0,
+      "reward": 0.9091,
+      "diagonal_isolated": true,
+      "killing_tests": [
+        "tests/test_feature_click_response_file_expansion.py::test_req_08_backward_compatibility"
+      ],
+      "duration_sec": 2.201
+    }
+  ],
+  "req_count": 8,
+  "enforced_count": 8,
+  "isolated_count": 6,
+  "enforcement_rate": 1.0,
+  "passed": true
+}

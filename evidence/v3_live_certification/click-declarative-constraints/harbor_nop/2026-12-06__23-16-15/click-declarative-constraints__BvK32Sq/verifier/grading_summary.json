@@ -1,0 +1,28 @@
+{
+  "tampered": false,
+  "timed_out": false,
+  "canary_verified": true,
+  "canary_nodeid": "tests/test_v_d29e96fc.py::test_tf_776b01dff7019b6d_check",
+  "p2p_expected_count": 2410,
+  "f2p_expected_count": 10,
+  "p2p_rc": 1,
+  "f2p_rc": 1,
+  "canary_rc": 1,
+  "p2p_passed": 2410,
+  "p2p_failed_nodeids": [],
+  "f2p_passed": 0,
+  "f2p_failed_nodeids": [
+    "tests/test_feature_click_declarative_constraints.py::test_property_flag_order_permutation_invariance",
+    "tests/test_feature_click_declarative_constraints.py::test_req01_command_constraints",
+    "tests/test_feature_click_declarative_constraints.py::test_req02_mutually_exclusive",
+    "tests/test_feature_click_declarative_constraints.py::test_req03_parameter_source_respect",
+    "tests/test_feature_click_declarative_constraints.py::test_req04_resilient_parsing_bypass",
+    "tests/test_feature_click_declarative_constraints.py::test_req05_required_together",
+    "tests/test_feature_click_declarative_constraints.py::test_req05_required_together_mutants",
+    "tests/test_feature_click_declarative_constraints.py::test_req06_if_parameter_conditional",
+    "tests/test_feature_click_declarative_constraints.py::test_req07_option_to_info_dict",
+    "tests/test_feature_click_declarative_constraints.py::test_req08_constraint_base_class"
+  ],
+  "reason": "no_feature_tests_passed",
+  "reward": 0.0
+}

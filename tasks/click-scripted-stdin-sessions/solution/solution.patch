@@ -1,0 +1,338 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..2f1e924 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -5,6 +5,7 @@ import contextlib
+ import io
+ import os
+ import pdb
++import re
+ import shlex
+ import sys
+ import tempfile
+@@ -121,10 +122,12 @@ class BytesIOCopy(io.BytesIO):
+     """
+ 
+     copy_to: io.BytesIO
++    mixer: StreamMixer | None
+ 
+-    def __init__(self, copy_to: io.BytesIO) -> None:
++    def __init__(self, copy_to: io.BytesIO, mixer: StreamMixer | None = None) -> None:
+         super().__init__()
+         self.copy_to = copy_to
++        self.mixer = mixer
+ 
+     def flush(self) -> None:
+         super().flush()
+@@ -132,7 +135,10 @@ class BytesIOCopy(io.BytesIO):
+ 
+     def write(self, b: ReadableBuffer) -> int:
+         self.copy_to.write(b)
+-        return super().write(b)
++        rv = super().write(b)
++        if self.mixer is not None and self.mixer.on_write is not None:
++            self.mixer.on_write()
++        return rv
+ 
+ 
+ class StreamMixer:
+@@ -146,11 +152,112 @@ class StreamMixer:
+     output: io.BytesIO
+     stdout: BytesIOCopy
+     stderr: BytesIOCopy
++    on_write: t.Callable[[], None] | None
+ 
+     def __init__(self) -> None:
+         self.output = io.BytesIO()
+-        self.stdout = BytesIOCopy(copy_to=self.output)
+-        self.stderr = BytesIOCopy(copy_to=self.output)
++        self.stdout = BytesIOCopy(copy_to=self.output, mixer=self)
++        self.stderr = BytesIOCopy(copy_to=self.output, mixer=self)
++        self.on_write = None
++
++
++class ScriptedBinaryStream(io.BufferedIOBase):
++    base_stream: t.BinaryIO
++    turns: list[tuple[str | re.Pattern[str] | t.Callable[[str], bool], str]]
++    current_turn: int
++    stream_mixer: StreamMixer
++    charset: str
++    pending_bytes: bytearray
++
++    def __init__(
++        self,
++        base_stream: t.BinaryIO,
++        script: t.Iterable[tuple[str | re.Pattern[str] | t.Callable[[str], bool], str]],
++        stream_mixer: StreamMixer,
++        charset: str,
++    ) -> None:
++        self.base_stream = base_stream
++        self.turns = list(script)
++        self.current_turn = 0
++        self.stream_mixer = stream_mixer
++        self.charset = charset
++        self.pending_bytes = bytearray()
++
++    def readable(self) -> bool:
++        return True
++
++    def _check_script(self) -> None:
++        # Ensure any buffered output in sys.stdout/stderr is flushed to the mixer
++        if sys.stdout is not None:
++            sys.stdout.flush()
++        if sys.stderr is not None:
++            sys.stderr.flush()
++        self.stream_mixer.output.flush()
++        while self.current_turn < len(self.turns):
++            pattern, response = self.turns[self.current_turn]
++            output = self.stream_mixer.output.getvalue().decode(self.charset, "replace")
++            matched = False
++            if callable(pattern):
++                matched = pattern(output)
++            elif isinstance(pattern, re.Pattern):
++                matched = bool(pattern.search(output))
++            elif isinstance(pattern, str):
++                matched = pattern in output
++
++            if matched:
++                self.current_turn += 1
++                if not response.endswith(("\n", "\r")):
++                    response += "\n"
++                self.pending_bytes.extend(response.encode(self.charset))
++            else:
++                break
++
++    def read(self, size: int | None = -1) -> bytes:
++        self._check_script()
++        if self.pending_bytes:
++            if size is None or size < 0:
++                res = bytes(self.pending_bytes)
++                self.pending_bytes.clear()
++                return res
++            else:
++                res = bytes(self.pending_bytes[:size])
++                del self.pending_bytes[:size]
++                return res
++        return self.base_stream.read(size if size is not None else -1)
++
++    def read1(self, size: int = -1) -> bytes:
++        return self.read(size)
++
++    def readline(self, size: int | None = -1) -> bytes:
++        self._check_script()
++        if self.pending_bytes:
++            idx = self.pending_bytes.find(b"\n")
++            if idx >= 0:
++                end = idx + 1
++                if size is not None and size >= 0 and end > size:
++                    end = size
++                res = bytes(self.pending_bytes[:end])
++                del self.pending_bytes[:end]
++                return res
++            elif size is not None and size >= 0 and len(self.pending_bytes) >= size:
++                res = bytes(self.pending_bytes[:size])
++                del self.pending_bytes[:size]
++                return res
++            else:
++                res = bytes(self.pending_bytes)
++                self.pending_bytes.clear()
++                return res
++        return self.base_stream.readline(size if size is not None else -1)
++
++    def readlines(self, hint: int = -1) -> list[bytes]:
++        return list(self)
++
++    def __iter__(self) -> cabc.Iterator[bytes]:
++        while True:
++            line = self.readline()
++            if not line:
++                break
++            yield line
+ 
+ 
+ class _NamedTextIOWrapper(io.TextIOWrapper):
+@@ -168,18 +275,21 @@ class _NamedTextIOWrapper(io.TextIOWrapper):
+     _name: str
+     _mode: str
+     _original_fd: int
++    _isatty: bool
+ 
+     def __init__(
+         self,
+         buffer: t.BinaryIO,
+         name: str,
+         mode: str,
++        isatty: bool = False,
+         **kwargs: t.Any,
+     ) -> None:
+         super().__init__(buffer, **kwargs)
+         self._name = name
+         self._mode = mode
+         self._original_fd = -1
++        self._isatty = isatty
+ 
+     def close(self) -> None:
+         """The buffer this object contains belongs to some other object,
+@@ -199,6 +309,11 @@ class _NamedTextIOWrapper(io.TextIOWrapper):
+             return self._original_fd
+         return super().fileno()
+ 
++    def isatty(self) -> bool:
++        if self._isatty:
++            return True
++        return super().isatty()
++
+     @property
+     def name(self) -> str:
+         return self._name
+@@ -309,6 +424,30 @@ class Result:
+             "\r\n", "\n"
+         )
+ 
++    def assert_output_contains(self, substring: str) -> Result:
++        """Verify that the command output contains the given substring."""
++        if substring not in self.output:
++            raise AssertionError(
++                f"Expected output to contain {substring!r}, but got:\n{self.output!r}"
++            )
++        return self
++
++    def assert_exit_code(self, code: int) -> Result:
++        """Verify that the command exit code matches the expected integer code."""
++        if self.exit_code != code:
++            raise AssertionError(
++                f"Expected exit code {code}, got {self.exit_code} (exception: {self.exception!r}, output:\n{self.output!r})"
++            )
++        return self
++
++    def assert_output_matches(self, regex: str) -> Result:
++        """Verify that the command output matches the given regular expression."""
++        if not re.search(regex, self.output):
++            raise AssertionError(
++                f"Expected output to match regex {regex!r}, but got:\n{self.output!r}"
++            )
++        return self
++
+     def __repr__(self) -> str:
+         exc_str = repr(self.exception) if self.exception else "okay"
+         return f"<{type(self).__name__} {exc_str}>"
+@@ -355,6 +494,7 @@ class CliRunner:
+     echo_stdin: bool
+     catch_exceptions: bool
+     capture: CaptureMode
++    _active_scripted_stream: ScriptedBinaryStream | None
+ 
+     def __init__(
+         self,
+@@ -400,6 +540,8 @@ class CliRunner:
+         input: str | bytes | t.IO[t.Any] | None = None,
+         env: cabc.Mapping[str, str | None] | None = None,
+         color: bool = False,
++        isatty: bool = False,
++        script: t.Iterable[tuple[str | re.Pattern[str] | t.Callable[[str], bool], str]] | None = None,
+     ) -> cabc.Generator[tuple[io.BytesIO, io.BytesIO, io.BytesIO]]:
+         """A context manager that sets up the isolation for invoking of a
+         command line tool.  This sets up `<stdin>` with the given input data
+@@ -429,6 +571,17 @@ class CliRunner:
+             Added the ``color`` parameter.
+         """
+         bytes_input = make_input_stream(input, self.charset)
++        self._active_scripted_stream = None
++        env = self.make_env(env)
++        stream_mixer = StreamMixer()
++        if script is not None:
++            st = ScriptedBinaryStream(
++                bytes_input, script, stream_mixer, self.charset
++            )
++            self._active_scripted_stream = st
++            bytes_input = t.cast(t.BinaryIO, st)
++            stream_mixer.on_write = st._check_script
++
+         echo_input = None
+ 
+         old_stdin = sys.stdin
+@@ -437,29 +590,25 @@ class CliRunner:
+         old_forced_width = formatting.FORCED_WIDTH
+         formatting.FORCED_WIDTH = 80
+ 
+-        env = self.make_env(env)
+-
+-        stream_mixer = StreamMixer()
+-
+         if self.echo_stdin:
+             bytes_input = echo_input = t.cast(
+                 t.BinaryIO, EchoingStdin(bytes_input, stream_mixer.stdout)
+             )
+ 
+         sys.stdin = text_input = _NamedTextIOWrapper(
+-            bytes_input, encoding=self.charset, name="<stdin>", mode="r"
++            bytes_input, encoding=self.charset, name="<stdin>", mode="r", isatty=isatty
+         )
+ 
+-        if self.echo_stdin:
+-            # Force unbuffered reads, otherwise TextIOWrapper reads a
+-            # large chunk which is echoed early.
+-            text_input._CHUNK_SIZE = 1  # type: ignore
++        # Force unbuffered reads, otherwise TextIOWrapper reads a
++        # large chunk which is echoed early.
++        text_input._CHUNK_SIZE = 1  # type: ignore
+ 
+         sys.stdout = _NamedTextIOWrapper(
+             stream_mixer.stdout,
+             encoding=self.charset,
+             name="<stdout>",
+             mode="w",
++            isatty=isatty,
+         )
+ 
+         sys.stderr = _NamedTextIOWrapper(
+@@ -468,6 +617,7 @@ class CliRunner:
+             name="<stderr>",
+             mode="w",
+             errors="backslashreplace",
++            isatty=isatty,
+         )
+ 
+         @_pause_echo(echo_input)  # type: ignore
+@@ -573,6 +723,7 @@ class CliRunner:
+                     os.environ[key] = value
+             yield (stream_mixer.stdout, stream_mixer.stderr, stream_mixer.output)
+         finally:
++            self._active_scripted_stream = None
+             for key, value in old_env.items():
+                 if value is None:
+                     try:
+@@ -600,6 +751,8 @@ class CliRunner:
+         env: cabc.Mapping[str, str | None] | None = None,
+         catch_exceptions: bool | None = None,
+         color: bool = False,
++        script: t.Iterable[tuple[str | re.Pattern[str] | t.Callable[[str], bool], str]] | None = None,
++        isatty: bool = False,
+         **extra: t.Any,
+     ) -> Result:
+         """Invokes a command in an isolated environment.  The arguments are
+@@ -662,7 +815,7 @@ class CliRunner:
+             except OSError:
+                 cap_out = cap_err = None
+ 
+-        with self.isolation(input=input, env=env, color=color) as outstreams:
++        with self.isolation(input=input, env=env, color=color, isatty=isatty, script=script) as outstreams:
+             # Point the captured streams' fileno() at the saved (original)
+             # fd so that C-level consumers like faulthandler keep working
+             # while fd 1/2 are redirected to the capture tmpfile.
+@@ -725,6 +878,15 @@ class CliRunner:
+                 stdout = outstreams[0].getvalue()
+                 stderr = outstreams[1].getvalue()
+                 output = outstreams[2].getvalue()
++                st = self._active_scripted_stream
++
++        if st is not None:
++            if st.current_turn < len(st.turns):
++                remaining = st.turns[st.current_turn:]
++                output_str = output.decode(self.charset, "replace")
++                raise RuntimeError(
++                    f"Script execution incomplete. {len(remaining)} unmatched prompt pattern(s) remaining starting with {remaining[0][0]!r}.\nCaptured output:\n{output_str}"
++                )
+ 
+         return Result(
+             runner=self,

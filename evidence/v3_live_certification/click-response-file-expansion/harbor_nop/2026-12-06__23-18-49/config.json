@@ -1,0 +1,13 @@
+{
+    "jobs_dir": "evidence\\v3_live_certification\\click-response-file-expansion\\harbor_nop",
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks\\click-response-file-expansion"
+        }
+    ]
+}

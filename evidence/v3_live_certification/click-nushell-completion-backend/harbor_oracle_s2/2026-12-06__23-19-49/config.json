@@ -1,0 +1,8 @@
+{
+    "jobs_dir": "evidence\\v3_live_certification\\click-nushell-completion-backend\\harbor_oracle_s2",
+    "tasks": [
+        {
+            "path": "tasks\\click-nushell-completion-backend"
+        }
+    ]
+}

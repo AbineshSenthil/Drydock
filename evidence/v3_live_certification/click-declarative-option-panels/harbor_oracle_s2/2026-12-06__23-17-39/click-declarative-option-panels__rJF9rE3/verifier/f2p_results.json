@@ -1,0 +1,18 @@
+{
+  "collection_errors": [],
+  "exitstatus": 1,
+  "outcomes": {
+    "tests/test_feature_click_declarative_option_panels.py::test_property_panel_option_set_preservation_across_widths": "passed",
+    "tests/test_feature_click_declarative_option_panels.py::test_req_01_option_panel_and_command_section_classes": "passed",
+    "tests/test_feature_click_declarative_option_panels.py::test_req_02_option_panels_association_and_rendering": "passed",
+    "tests/test_feature_click_declarative_option_panels.py::test_req_03_named_command_sections_rendering": "passed",
+    "tests/test_feature_click_declarative_option_panels.py::test_req_04_strict_panel_checking_validation": "passed",
+    "tests/test_feature_click_declarative_option_panels.py::test_req_05_backward_compat_excludes_arguments_from_options": "passed",
+    "tests/test_feature_click_declarative_option_panels.py::test_req_05_backward_compatibility_default_opt_out": "passed",
+    "tests/test_feature_click_declarative_option_panels.py::test_req_06_terminal_width_constraints_and_wrapping": "passed",
+    "tests/test_feature_click_declarative_option_panels.py::test_req_07_preservation_of_custom_help_formatter": "passed",
+    "tests/test_feature_click_declarative_option_panels.py::test_req_08_command_and_group_initialization_parameters": "passed",
+    "tests/test_feature_click_declarative_option_panels.py::test_req_08_tuple_shorthand_panels_and_sections": "passed",
+    "tests/test_v_b15478c4.py::test_tf_2253d44452ba39cd_check": "failed"
+  }
+}
