@@ -1,5 +1,9 @@
 # Drydock — Frontier RLVR Coding Task Factory (Innodata AI Hackathon Track 1)
 
+> **Live Interactive Prototype (Vercel)**: **[https://drydockk.vercel.app/](https://drydockk.vercel.app/)** — Explore Mission Control, the 3-Lab Live Interactive Workbench (SHA-256 Merkle Tamper Lab, AST & 4-Barrier Security Scanner, 34-Commit Upstream Blocker), Side-by-Side Dual-Oracle Diffs, and 8×8 / 120-Trial 3-Tier Analytics directly in your browser.
+>
+> **Clean-Room Ubuntu CI**: [![Drydock Harbor CI](https://github.com/AbineshSenthil/Drydock/actions/workflows/verify-harbor.yml/badge.svg)](https://github.com/AbineshSenthil/Drydock/actions/workflows/verify-harbor.yml)
+
 **Drydock** ([github.com/AbineshSenthil/Drydock](https://github.com/AbineshSenthil/Drydock)) is an automated, reusable, cryptographically sealed, container-verified **Coding Task Factory** targeting `harbor==0.25.0` (schema `1.4`) and certified end-to-end across **all 8 orthogonal architectural domains (`D1–D8`)** of [`pallets/click`](https://github.com/pallets/click) (`8.5.1`, commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`), plus **2 executable auxiliary polyglot generalization proofs** (`colinhacks/zod` TypeScript & `open-source-parsers/jsoncpp` C++17) strictly isolated under `examples/generalization_proof/`.
 
 ## Live Certified Portfolio (`pallets/click` 8.5.1 — 8/8 Full Domain Sweep)
