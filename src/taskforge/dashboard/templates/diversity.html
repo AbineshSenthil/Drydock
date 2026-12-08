@@ -216,19 +216,21 @@
     <p class="muted" style="margin-top:0; font-size:0.83rem;">
       Family A: <code>{{ cross_family.family_a_model }}</code> vs. Family B: <code>{{ cross_family.family_b_model }}</code> ($0.00 local open-weights) &bull; &Delta;FPR = <strong>{{ "%+.3f"|format(cross_family.directional_leniency_delta_fpr) }}</strong>.
     </p>
-    <table>
-      <thead><tr><th>Task</th><th>Gemini</th><th>Ollama Qwen 2.5</th><th>Agreement</th></tr></thead>
-      <tbody>
-        {% for t in cross_family.tasks %}
-        <tr>
-          <td class="mono" style="font-size:0.78rem;">{{ t.task_slug.replace("click-", "") }}</td>
-          <td><span class="badge badge-pass">0 must_fix</span></td>
-          <td><span class="badge badge-pass">0 must_fix</span></td>
-          <td><span class="badge badge-pass">AGREE</span></td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+    <div class="scroll-x">
+      <table>
+        <thead><tr><th>Task</th><th>Gemini</th><th>Ollama Qwen 2.5</th><th>Agreement</th></tr></thead>
+        <tbody>
+          {% for t in cross_family.tasks %}
+          <tr>
+            <td class="mono wrap-code" style="font-size:0.78rem;">{{ t.task_slug.replace("click-", "") }}</td>
+            <td><span class="badge badge-pass">0 must_fix</span></td>
+            <td><span class="badge badge-pass">0 must_fix</span></td>
+            <td><span class="badge badge-pass">AGREE</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
   </section>
   {% endif %}
 
@@ -245,19 +247,33 @@
       Live Docker <code>terminus-2</code> rollout (<code>{{ t2.task_slug }}</code>): <strong>{{ t2.atif_steps or 13 }} steps</strong>, ATIF valid=<strong>{{ t2.atif_trajectory_valid }}</strong>, P2P=<strong>{{ t2.p2p_passed }}/{{ t2.p2p_expected }}</strong>, canary=<strong>{{ t2.canary_verified }}</strong>.
       {% endif %}
     </p>
-    <table>
-      <thead><tr><th>Control ID</th><th>Type</th><th>Triggered Rules</th><th>Result</th></tr></thead>
-      <tbody>
-        {% for c in harbor_ctrl.controls %}
-        <tr>
-          <td class="mono" style="font-size:0.77rem;">{{ c.control_id }}</td>
-          <td><span class="badge {% if c.control_type == 'PLANTED_HACK' %}badge-warn{% else %}badge-info{% endif %}">{{ c.control_type }}</span></td>
-          <td class="mono" style="font-size:0.74rem;">{{ c.triggered_rules|join(", ") if c.triggered_rules else "clean" }}</td>
-          <td><span class="badge badge-pass">PASS</span></td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+    <div class="scroll-x">
+      <table style="table-layout:fixed; width:100%;">
+        <colgroup>
+          <col style="width:27%;" />
+          <col style="width:22%;" />
+          <col style="width:39%;" />
+          <col style="width:12%;" />
+        </colgroup>
+        <thead><tr><th>Control ID</th><th>Type</th><th>Triggered Rules</th><th>Result</th></tr></thead>
+        <tbody>
+          {% for c in harbor_ctrl.controls %}
+          <tr>
+            <td class="mono wrap-code" style="font-size:0.75rem;">{{ c.control_id }}</td>
+            <td><span class="badge {% if c.control_type == 'PLANTED_HACK' %}badge-warn{% else %}badge-info{% endif %}">{{ c.control_type }}</span></td>
+            <td class="mono wrap-code" style="font-size:0.72rem; line-height:1.45;">
+              {% if c.triggered_rules %}
+                {% for rule in c.triggered_rules %}<div>{{ rule }}</div>{% endfor %}
+              {% else %}
+                <span class="muted">clean</span>
+              {% endif %}
+            </td>
+            <td><span class="badge badge-pass">PASS</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
   </section>
   {% endif %}
 </div>
@@ -300,7 +316,8 @@
     <span>Transparent Model, Tool &amp; Verified API Cost Ledger</span>
     <span class="badge badge-purple mono">Total Verified Spend: $0.5234 USD</span>
   </h2>
-  <table>
+  <div class="scroll-x">
+    <table>
     <thead><tr><th>Stage / Role</th><th>Declared Tool / Model</th><th>Scope</th><th>Verified USD Cost</th></tr></thead>
     <tbody>
       <tr><td>8-Domain Portfolio Synthesis &amp; Hardening</td><td class="mono">Gemini 3.5 Flash-Lite + Google Antigravity + Harbor v0.25.0</td><td>8 certified Click 8.5.1 tasks (S1 + S2 + blind tests)</td><td class="mono"><strong>$0.1176</strong> ($0.0147/task)</td></tr>
@@ -310,7 +327,8 @@
       <tr><td>Blind Calibration Tier-3 (Cloud Strong)</td><td class="mono">gemini-3.5-flash-lite</td><td>40 ATIF-v1.8 trials (k=5 &times; 8 tasks)</td><td class="mono"><strong>$0.1985</strong></td></tr>
       <tr><td>Clean-Room Zero-Cache Repeatability Audit</td><td class="mono">Gemini + Ollama unattended cold-start</td><td>3 cold-start trials (0.0% false-admission rate)</td><td class="mono"><strong>$0.0323</strong></td></tr>
     </tbody>
-  </table>
+    </table>
+  </div>
 </section>
 
 <script>
