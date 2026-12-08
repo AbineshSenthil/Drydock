@@ -510,4 +510,15 @@ def create_app(
             },
         )
 
+    @app.get("/favicon.ico", include_in_schema=False)
+    def favicon() -> Response:
+        svg = (
+            "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>"
+            "<rect x='4' y='4' width='56' height='56' rx='15' fill='#1d3b6f' "
+            "stroke='#38bdf8' stroke-width='4.5'/>"
+            "<text x='32' y='44' text-anchor='middle' font-family='Segoe UI,system-ui,sans-serif' "
+            "font-weight='800' font-size='36' fill='#f1f5f9'>D</text></svg>"
+        )
+        return Response(content=svg, media_type="image/svg+xml")
+
     return app
