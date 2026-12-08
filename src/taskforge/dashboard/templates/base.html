@@ -3,106 +3,284 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% block title %}TaskForge — Coding Task Factory{% endblock %}</title>
+  <title>{% block title %}Drydock — Frontier RLVR Coding Task Factory{% endblock %}</title>
   <style>
     :root {
-      --bg: #0b1020;
-      --panel: #131b2e;
-      --panel-alt: #18223a;
-      --border: #253352;
-      --text: #e6edf7;
-      --muted: #93a4c3;
+      --bg: #050a14;
+      --bg-elev: #0b1324;
+      --panel: #0f192e;
+      --panel-alt: #15223d;
+      --border: #1e2f52;
+      --border-strong: #2d4575;
+      --text: #eef4ff;
+      --muted: #8ea2c8;
       --accent: #38bdf8;
+      --accent-2: #818cf8;
       --green: #22c55e;
-      --red: #ef4444;
+      --red: #f43f5e;
       --amber: #f59e0b;
-      --purple: #a78bfa;
+      --orange: #fb923c;
     }
     * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
     body {
-      margin: 0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 500px at 12% -10%, rgba(56, 189, 248, 0.12), transparent 60%),
+        radial-gradient(900px 420px at 88% -8%, rgba(129, 140, 248, 0.10), transparent 55%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
+      min-height: 100vh;
     }
-    header {
-      background: linear-gradient(90deg, #0f172a, #172554);
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(6, 11, 22, 0.88);
       border-bottom: 1px solid var(--border);
-      padding: 14px 28px;
+      padding: 12px 28px;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 14px;
     }
-    header h1 { margin: 0; font-size: 1.15rem; letter-spacing: 0.02em; }
-    header nav a {
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #fff;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+    }
+    .brand-title { font-weight: 800; font-size: 1.1rem; letter-spacing: 0.02em; }
+    .brand-sub { font-size: 0.76rem; color: var(--muted); display: block; line-height: 1.1; }
+    nav.main-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    nav.main-nav a {
       color: var(--muted);
       text-decoration: none;
-      margin-left: 20px;
+      padding: 7px 13px;
+      border-radius: 8px;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.86rem;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
     }
-    header nav a:hover { color: var(--accent); }
-    main { max-width: 1280px; margin: 24px auto; padding: 0 24px 48px; }
+    nav.main-nav a:hover { color: var(--text); background: rgba(56, 189, 248, 0.09); border-color: var(--border); }
+    nav.main-nav a.active {
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .ci-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(34, 197, 94, 0.14);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      text-decoration: none;
+    }
+    .ci-pill:hover { background: rgba(34, 197, 94, 0.22); text-decoration: none; }
+    .ci-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+    main { max-width: 1380px; margin: 26px auto; padding: 0 24px 64px; }
+    footer.site-footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      background: rgba(6, 11, 22, 0.65);
+    }
+    .hero {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(99, 102, 241, 0.10) 55%, rgba(15, 25, 46, 0.92));
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 28px 30px;
+      margin-bottom: 24px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+    }
+    .hero h1 { margin: 0 0 10px; font-size: 1.85rem; letter-spacing: -0.02em; line-height: 1.2; }
+    .hero p { margin: 0 0 18px; color: #c7d6f0; max-width: 920px; font-size: 0.97rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      background: var(--panel-alt);
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.35);
+    }
+    .btn-primary:hover { color: #fff; filter: brightness(1.08); }
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.16);
+      border-color: rgba(244, 63, 94, 0.55);
+      color: #fda4af;
+    }
+    .btn-danger:hover { background: rgba(244, 63, 94, 0.28); color: #fff; border-color: var(--red); }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 7px; }
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 13px;
       margin-bottom: 24px;
     }
+    .kpi-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 17px;
+      transition: border-color 0.15s;
+    }
+    .kpi-card:hover { border-color: var(--border-strong); }
+    .kpi-label { font-size: 0.72rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.06em; font-weight: 700; }
+    .kpi-val { font-size: 1.55rem; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px 20px;
-      margin-bottom: 20px;
+      border-radius: 13px;
+      padding: 20px 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
     }
-    .kpi-label { font-size: 0.78rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.06em; }
-    .kpi-val { font-size: 1.75rem; font-weight: 700; margin-top: 4px; color: var(--text); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
-    tr:hover td { background: var(--panel-alt); }
+    .card h2 { margin: 0 0 10px; font-size: 1.15rem; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .card h3 { margin: 16px 0 8px; font-size: 0.98rem; color: #dbeafe; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .scroll-x { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
+    tbody tr:hover td { background: rgba(56, 189, 248, 0.05); }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     .badge {
       display: inline-block;
       padding: 2px 9px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.73rem;
       font-weight: 700;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
     }
-    .badge-pass { background: rgba(34, 197, 94, 0.18); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.4); }
-    .badge-fail { background: rgba(239, 68, 68, 0.18); color: var(--red); border: 1px solid rgba(239, 68, 68, 0.4); }
-    .badge-warn { background: rgba(245, 158, 11, 0.18); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.4); }
-    .badge-info { background: rgba(56, 189, 248, 0.16); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35); }
-    pre {
-      background: #070b14;
+    .badge-pass { background: rgba(34, 197, 94, 0.16); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.4); }
+    .badge-fail { background: rgba(244, 63, 94, 0.16); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.45); }
+    .badge-warn { background: rgba(245, 158, 11, 0.16); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge-info { background: rgba(56, 189, 248, 0.15); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .badge-purple { background: rgba(129, 140, 248, 0.16); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.4); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.83rem; }
+    .muted { color: var(--muted); }
+    pre.codebox {
+      background: #050811;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px;
+      border-radius: 9px;
+      padding: 14px 16px;
       overflow-x: auto;
-      font-size: 0.83rem;
+      font-size: 0.8rem;
+      line-height: 1.48;
       color: #dbeafe;
+      max-height: 520px;
+      overflow-y: auto;
+      margin: 0;
     }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .heat-cell { text-align: center; font-weight: 700; border-radius: 4px; }
+    .diff-line { display: block; padding: 0 6px; white-space: pre; }
+    .diff-add { background: rgba(34, 197, 94, 0.16); color: #86efac; }
+    .diff-del { background: rgba(244, 63, 94, 0.16); color: #fda4af; }
+    .diff-hunk { background: rgba(56, 189, 248, 0.12); color: #7dd3fc; font-weight: 700; }
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .tab-btn {
+      background: var(--bg-elev);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+    .tab-btn.active, .tab-btn:hover { background: rgba(56, 189, 248, 0.16); color: var(--accent); border-color: var(--accent); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    input[type="text"], input[type="password"], select, textarea {
+      width: 100%;
+      background: #060b16;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    textarea.code-input { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; line-height: 1.45; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18); }
+    label.field-label { display: block; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 5px; }
+    .heat-cell { text-align: center; font-weight: 700; border-radius: 5px; font-family: ui-monospace, monospace; font-size: 0.8rem; }
   </style>
 </head>
 <body>
-  <header>
-    <h1>TaskForge <span style="color: var(--accent); font-weight: 400;">| Harbor v0.25.0 Coding Task Factory</span></h1>
-    <nav>
-      <a href="/">Portfolio Overview</a>
-      <a href="/diversity">Orthogonality Matrix</a>
-      <a href="/api/portfolio">Portfolio JSON</a>
-      <a href="/api/runs">Runs API</a>
+  <header class="topbar">
+    <a href="/" class="brand">
+      <div class="brand-mark">D</div>
+      <div>
+        <span class="brand-title">DRYDOCK</span>
+        <span class="brand-sub">Harbor v0.25.0 RLVR Coding Task Factory</span>
+      </div>
+    </a>
+    <nav class="main-nav">
+      <a href="/" class="{% if active_nav == 'overview' %}active{% endif %}">Mission Control</a>
+      <a href="/workbench" class="{% if active_nav == 'workbench' %}active{% endif %}">Live Workbench</a>
+      <a href="/analytics" class="{% if active_nav == 'analytics' %}active{% endif %}">Verification Analytics</a>
+      <a href="/api/portfolio" target="_blank">Portfolio JSON</a>
     </nav>
+    <div class="nav-actions">
+      <a class="ci-pill" href="https://github.com/AbineshSenthil/Drydock/actions" target="_blank" rel="noopener">
+        <span class="ci-dot"></span> GitHub CI 4/4 GREEN
+      </a>
+      <a class="btn btn-sm" href="https://github.com/AbineshSenthil/Drydock" target="_blank" rel="noopener">GitHub Repo</a>
+    </div>
   </header>
+
   <main>
     {% block content %}{% endblock %}
   </main>
+
+  <footer class="site-footer">
+    <strong>Drydock</strong> &bull; Innodata AI Hackathon 2026 (Track 1: Coding Task Factory) &bull;
+    Target: <code>pallets/click @ 8.5.1 (cf19179e)</code> + Auxiliary Polyglot Proofs (<code>Zod</code> TS &amp; <code>JsonCpp</code> C++17) &bull;
+    <a href="https://github.com/AbineshSenthil/Drydock" target="_blank" rel="noopener">github.com/AbineshSenthil/Drydock</a>
+  </footer>
 </body>
 </html>

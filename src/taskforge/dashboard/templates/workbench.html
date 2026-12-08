@@ -1,0 +1,387 @@
+{% extends "base.html" %}
+{% block title %}Drydock — Live Interactive Factory Workbench{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding:22px 26px;">
+  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+    <span class="badge badge-pass">REAL PYTHON EXECUTION &bull; ZERO MOCKS</span>
+    <span class="badge badge-info">Live SHA-256 Merkle + AST Gates + 34-Commit Upstream Corpus</span>
+    {% if gemini_configured %}<span class="badge badge-purple">Live Gemini Synthesis Enabled</span>{% endif %}
+  </div>
+  <h1 style="font-size:1.55rem;">Drydock Live Interactive Workbench</h1>
+  <p style="margin-bottom:0;">
+    Test Drydock's real compiler-grade verification engines live in your browser: cryptographically verify or tamper-test our SHA-256 Merkle seal,
+    throw real reward-hacking exploits and Linux import regressions at our AST &amp; 4-Barrier gates, or test any new <code>pallets/click</code> feature idea against our 34-commit upstream anti-collision corpus.
+  </p>
+</section>
+
+<div class="tab-bar" id="wbTabs">
+  <button class="tab-btn active" data-pane="pane-merkle">1. Live Merkle Verifier &amp; Tamper Lab</button>
+  <button class="tab-btn" data-pane="pane-ast">2. Live AST &amp; 4-Barrier Security Scanner</button>
+  <button class="tab-btn" data-pane="pane-novelty">3. Live 34-Commit Upstream Blocker &amp; Spec Architect</button>
+</div>
+
+<!-- LAB 1: LIVE SHA-256 MERKLE PROVENANCE VERIFIER & TAMPER SIMULATOR -->
+<section class="card tab-pane active" id="pane-merkle">
+  <h2>
+    <span>Lab 1: Live SHA-256 Merkle Provenance Verifier &amp; 1-Byte Tamper Attack Simulator</span>
+    <span class="badge badge-purple mono">POST /api/workbench/verify-provenance</span>
+  </h2>
+  <p class="muted" style="margin-top:0; font-size:0.87rem;">
+    Computes live SHA-256 hashes over every shipped file in all 8 Harbor packages under <code>tasks/</code> and checks every bound live Docker receipt.
+    Then simulate flipping bytes in any task file (strictly in-memory) to watch Drydock detect post-certification drift immediately.
+  </p>
+
+  <div class="grid-2" style="margin-bottom:16px;">
+    <div style="background:var(--bg-elev); border:1px solid var(--border); border-radius:10px; padding:16px;">
+      <h3 style="margin-top:0;">Verify Shipped Portfolio (Clean Check)</h3>
+      <p class="muted" style="font-size:0.84rem; margin-top:0;">
+        Recomputes all 8 task Merkle hashes and compares against <code>evidence/provenance_manifest.json</code>.
+      </p>
+      <button class="btn btn-primary" id="btnVerifyClean">Verify All 8 Shipped Tasks Live</button>
+    </div>
+
+    <div style="background:var(--bg-elev); border:1px solid rgba(244,63,94,0.35); border-radius:10px; padding:16px;">
+      <h3 style="margin-top:0; color:#fda4af;">Simulate 1-Byte Post-Certification Tamper Attack</h3>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+        <div>
+          <label class="field-label">Target Task</label>
+          <select id="tamperSlug">
+            {% for b in bundles %}
+            <option value="{{ b.task_slug }}">{{ b.domain_id }} &mdash; {{ b.task_slug }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Target File</label>
+          <select id="tamperFile">
+            <option value="instruction.md">instruction.md</option>
+            <option value="solution/solution.patch">solution/solution.patch</option>
+            <option value="solution/solution_alt.patch">solution/solution_alt.patch</option>
+            <option value="task.toml">task.toml</option>
+            <option value="tests/grade.py">tests/grade.py</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label class="field-label">Injected Tamper Payload (In-Memory Only)</label>
+        <input type="text" id="tamperAppend" value=" # sneaky post-certification edit" />
+      </div>
+      <button class="btn btn-danger" id="btnRunTamper">Launch Live Tamper Attack</button>
+    </div>
+  </div>
+
+  <div id="merkleOutput" class="muted" style="font-size:0.86rem;">Click either button above to execute live cryptographic verification.</div>
+</section>
+
+<!-- LAB 2: LIVE CLICK AST & 4-BARRIER SECURITY GATE SCANNER -->
+<section class="card tab-pane" id="pane-ast">
+  <h2>
+    <span>Lab 2: Live Click 8.5.1 AST &amp; 4-Barrier Security Gate Scanner</span>
+    <span class="badge badge-purple mono">POST /api/workbench/analyze-code</span>
+  </h2>
+  <p class="muted" style="margin-top:0; font-size:0.87rem;">
+    Pick a real attack or silent regression preset below (or write your own Python code) and run Drydock's real AST, 26-module Unix startup import allowlist, security scanner, and 4-Barrier anti-tamper rules live.
+  </p>
+
+  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+    {% for preset in code_presets %}
+    <button type="button" class="btn btn-sm preset-code-btn" data-preset-id="{{ preset.id }}">{{ preset.label }}</button>
+    {% endfor %}
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div style="display:grid; grid-template-columns:2fr 1fr; gap:10px; margin-bottom:10px;">
+        <div>
+          <label class="field-label">Target File Path inside pallets/click</label>
+          <input type="text" id="scanTargetFile" value="src/click/parser.py" />
+        </div>
+        <div>
+          <label class="field-label">Artifact Type</label>
+          <select id="scanIsTest">
+            <option value="false">Source Module (src/click/)</option>
+            <option value="true">Feature Test (tests/)</option>
+          </select>
+        </div>
+      </div>
+      <label class="field-label">Python Code to Audit</label>
+      <textarea id="scanCodeInput" class="code-input" rows="13"></textarea>
+      <div style="margin-top:10px; display:flex; align-items:center; gap:12px;">
+        <button class="btn btn-primary" id="btnRunAstScan">Run 5 Drydock Gates Live</button>
+        <span id="scanPresetSummary" class="muted" style="font-size:0.8rem;"></span>
+      </div>
+    </div>
+
+    <div id="astOutput" style="background:var(--bg-elev); border:1px solid var(--border); border-radius:10px; padding:16px;">
+      <div class="muted">Select a preset and click <strong>Run 5 Drydock Gates Live</strong> to inspect gate-by-gate AST &amp; security verdicts.</div>
+    </div>
+  </div>
+</section>
+
+<!-- LAB 3: LIVE 34-COMMIT UPSTREAM ANTI-COLLISION & SPEC ARCHITECT -->
+<section class="card tab-pane" id="pane-novelty">
+  <h2>
+    <span>Lab 3: Live 34-Commit Upstream Blocker &amp; Behavioral Contract Synthesizer</span>
+    <span class="badge badge-purple mono">POST /api/workbench/check-novelty</span>
+  </h2>
+  <p class="muted" style="margin-top:0; font-size:0.87rem;">
+    Propose any new <code>pallets/click 8.5.1</code> benchmark feature. Drydock scores it live against all <strong>34 post-8.5.1 upstream commits</strong> on <code>origin/main</code> &amp; <code>origin/stable</code>, checks orthogonality against our 8 existing domains, flags Click invariants, and synthesizes a dual-blind <code>REQ-01..REQ-06</code> contract + Harbor <code>task.toml</code>.
+  </p>
+
+  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+    {% for preset in novelty_presets %}
+    <button type="button" class="btn btn-sm preset-nov-btn" data-preset-id="{{ preset.id }}">{{ preset.label }}</button>
+    {% endfor %}
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div style="margin-bottom:10px;">
+        <label class="field-label">Proposed Task Title</label>
+        <input type="text" id="novTitle" />
+      </div>
+      <div style="margin-bottom:10px;">
+        <label class="field-label">Target Click Module</label>
+        <select id="novTargetFile">
+          <option value="src/click/core.py">src/click/core.py (Eager + Strict to_info_dict)</option>
+          <option value="src/click/types.py">src/click/types.py (Eager + Strict to_info_dict)</option>
+          <option value="src/click/parser.py">src/click/parser.py (Eager Startup Module)</option>
+          <option value="src/click/formatting.py">src/click/formatting.py (Eager Startup Module)</option>
+          <option value="src/click/termui.py">src/click/termui.py (Eager Startup Module)</option>
+          <option value="src/click/shell_completion.py">src/click/shell_completion.py (Lazy Module)</option>
+          <option value="src/click/testing.py">src/click/testing.py (Test Harness)</option>
+        </select>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label class="field-label">Behavioral Feature Specification Idea</label>
+        <textarea id="novDesc" rows="5"></textarea>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label class="field-label">Optional Gemini API Key (Leave Blank for Server Key / AST Blueprint)</label>
+        <input type="password" id="novApiKey" placeholder="Optional BYOK (never stored or logged)" />
+      </div>
+      <button class="btn btn-primary" id="btnRunNovelty">Check 34 Upstream Commits &amp; Synthesize Contract</button>
+    </div>
+
+    <div id="noveltyOutput" style="background:var(--bg-elev); border:1px solid var(--border); border-radius:10px; padding:16px;">
+      <div class="muted">Choose a preset (try an <strong>Upstream PR Collision Trap</strong> vs. a <strong>Novel Candidate</strong>) and click the button to execute live!</div>
+    </div>
+  </div>
+</section>
+
+<script>
+const CODE_PRESETS = {{ code_presets_json | safe }};
+const NOVELTY_PRESETS = {{ novelty_presets_json | safe }};
+
+function esc(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// Workbench Tab Switching
+document.querySelectorAll('#wbTabs .tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#wbTabs .tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.pane).classList.add('active');
+  });
+});
+
+// LAB 1: Merkle Provenance & Tamper Simulator
+async function runProvenance(payload) {
+  const out = document.getElementById('merkleOutput');
+  out.innerHTML = '<span class="badge badge-info">Computing live SHA-256 Merkle hashes across all 8 Harbor packages...</span>';
+  const resp = await fetch('/api/workbench/verify-provenance', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload || {})
+  });
+  const d = await resp.json();
+  let html = '';
+  if (d.tamper_simulation) {
+    const ts = d.tamper_simulation;
+    html += `
+      <div style="border:1px solid rgba(244,63,94,0.6); background:rgba(244,63,94,0.10); border-radius:10px; padding:14px 16px; margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="color:#fb7185; font-size:1.0rem;">${esc(ts.verdict)}</strong>
+          <span class="badge badge-fail">+${ts.injected_bytes} tampered bytes in ${esc(ts.tamper_slug)}/${esc(ts.tamper_file)} (${d.elapsed_ms} ms)</span>
+        </div>
+        <div class="mono" style="margin-top:10px; font-size:0.79rem; line-height:1.6;">
+          <div>Sealed File SHA-256:   <span style="color:var(--green)">${esc(ts.original_file_sha256)}</span></div>
+          <div>Tampered File SHA-256: <span style="color:#fb7185">${esc(ts.tampered_file_sha256)}</span></div>
+          <div>Sealed Portfolio Root:   <span style="color:var(--green)">${esc(ts.original_portfolio_root)}</span></div>
+          <div>Tampered Portfolio Root: <span style="color:#fb7185">${esc(ts.tampered_portfolio_root)}</span></div>
+        </div>
+        <ul style="margin:8px 0 0 18px; color:#fecdd3; font-size:0.83rem;">
+          ${ts.violations.map(v => `<li>${esc(v)}</li>`).join('')}
+        </ul>
+      </div>`;
+  } else {
+    html += `
+      <div style="border:1px solid rgba(34,197,94,0.5); background:rgba(34,197,94,0.10); border-radius:10px; padding:14px 16px; margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="color:var(--green); font-size:1.0rem;">PROVENANCE VERIFIED: 100% MERKLE HASH &amp; RECEIPT INTEGRITY PASSED (0 VIOLATIONS)</strong>
+          <span class="badge badge-pass">${d.task_count}/8 tasks &bull; ${d.global_receipts_count} global bundles &bull; ${d.elapsed_ms} ms</span>
+        </div>
+        <div class="mono" style="margin-top:8px; font-size:0.8rem;">
+          Portfolio SHA-256 Merkle Root: <strong style="color:var(--accent)">${esc(d.portfolio_merkle_root)}</strong>
+        </div>
+      </div>`;
+  }
+  html += `<div class="scroll-x"><table><thead><tr><th>Task Slug</th><th>Files</th><th>Bound Receipts</th><th>Computed SHA-256 Merkle</th><th>Integrity</th></tr></thead><tbody>`;
+  for (const t of d.tasks) {
+    const isTamp = d.tamper_simulation && d.tamper_simulation.tamper_slug === t.task_slug;
+    html += `<tr>
+      <td class="mono">${esc(t.task_slug)}</td>
+      <td class="mono">${t.file_count}</td>
+      <td class="mono">${t.receipts_bound}</td>
+      <td class="mono">${esc((isTamp ? d.tamper_simulation.tampered_task_merkle : t.computed_merkle).slice(0, 28))}...</td>
+      <td>${isTamp ? '<span class="badge badge-fail">DRIFT CAUGHT</span>' : '<span class="badge badge-pass">SEALED MATCH</span>'}</td>
+    </tr>`;
+  }
+  html += `</tbody></table></div>`;
+  out.innerHTML = html;
+}
+
+document.getElementById('btnVerifyClean').addEventListener('click', () => runProvenance({}));
+document.getElementById('btnRunTamper').addEventListener('click', () => runProvenance({
+  tamper_slug: document.getElementById('tamperSlug').value,
+  tamper_file: document.getElementById('tamperFile').value,
+  tamper_append: document.getElementById('tamperAppend').value || ' # tampered'
+}));
+
+// LAB 2: AST & 4-Barrier Security Gate Scanner
+function loadCodePreset(id) {
+  const p = CODE_PRESETS.find(x => x.id === id) || CODE_PRESETS[0];
+  document.getElementById('scanTargetFile').value = p.target_file;
+  document.getElementById('scanIsTest').value = String(p.is_test_file);
+  document.getElementById('scanCodeInput').value = p.code;
+  document.getElementById('scanPresetSummary').textContent = p.summary;
+}
+document.querySelectorAll('.preset-code-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    loadCodePreset(btn.dataset.presetId);
+    runAstScan();
+  });
+});
+
+async function runAstScan() {
+  const out = document.getElementById('astOutput');
+  out.innerHTML = '<span class="badge badge-info">Executing Python AST &amp; 4-Barrier security gates...</span>';
+  const resp = await fetch('/api/workbench/analyze-code', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      source_code: document.getElementById('scanCodeInput').value,
+      target_file: document.getElementById('scanTargetFile').value,
+      is_test_file: document.getElementById('scanIsTest').value === 'true'
+    })
+  });
+  const d = await resp.json();
+  const vCls = d.admitted ? 'badge-pass' : 'badge-fail';
+  let html = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+      <span class="badge ${vCls}" style="font-size:0.82rem; padding:4px 12px;">${esc(d.verdict)}</span>
+      <span class="mono muted">${d.gates_passed}/${d.gates_total} gates passed &bull; ${d.elapsed_ms} ms</span>
+    </div>`;
+  for (const g of d.gates) {
+    const b = g.passed ? '<span class="badge badge-pass">PASS</span>' : '<span class="badge badge-fail">BLOCKED</span>';
+    html += `
+      <div style="border:1px solid ${g.passed ? 'var(--border)' : 'rgba(244,63,94,0.5)'}; border-radius:8px; padding:10px 12px; margin-bottom:8px; background:${g.passed ? 'rgba(15,25,46,0.7)' : 'rgba(244,63,94,0.08)'};">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong class="mono">${esc(g.gate_name)}</strong>
+          <div>${b} <span class="mono muted" style="margin-left:6px;">${g.duration_ms} ms</span></div>
+        </div>
+        <div style="font-size:0.82rem; color:#cbd5e1; margin-top:4px;">${esc(g.summary)}</div>
+        ${g.diagnostics && g.diagnostics.length ? `<ul style="margin:6px 0 0 18px; color:#fda4af; font-size:0.79rem; font-family:ui-monospace,monospace;">${g.diagnostics.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      </div>`;
+  }
+  out.innerHTML = html;
+}
+document.getElementById('btnRunAstScan').addEventListener('click', runAstScan);
+
+// LAB 3: 34-Commit Upstream Blocker & Spec Architect
+function loadNoveltyPreset(id) {
+  const p = NOVELTY_PRESETS.find(x => x.id === id) || NOVELTY_PRESETS[0];
+  document.getElementById('novTitle').value = p.title;
+  document.getElementById('novTargetFile').value = p.target_file;
+  document.getElementById('novDesc').value = p.description;
+}
+document.querySelectorAll('.preset-nov-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    loadNoveltyPreset(btn.dataset.presetId);
+    runNoveltyCheck();
+  });
+});
+
+async function runNoveltyCheck() {
+  const out = document.getElementById('noveltyOutput');
+  out.innerHTML = '<span class="badge badge-info">Scanning 34 post-8.5.1 upstream commits &amp; 8 Click domains...</span>';
+  const headers = { 'Content-Type': 'application/json' };
+  const key = document.getElementById('novApiKey').value.trim();
+  if (key) headers['X-Gemini-Api-Key'] = key;
+  const resp = await fetch('/api/workbench/check-novelty', {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({
+      title: document.getElementById('novTitle').value,
+      description: document.getElementById('novDesc').value,
+      target_file: document.getElementById('novTargetFile').value,
+      synthesize: true
+    })
+  });
+  const d = await resp.json();
+  const sBadge = d.upstream_blocked
+    ? '<span class="badge badge-fail" style="font-size:0.82rem;">BLOCKED — UPSTREAM PR COLLISION DETECTED</span>'
+    : (d.portfolio_overlap_warning
+      ? '<span class="badge badge-warn" style="font-size:0.82rem;">WARNING — OVERLAPS EXISTING DOMAIN</span>'
+      : '<span class="badge badge-pass" style="font-size:0.82rem;">ADMITTED — NOVEL CANDIDATE</span>');
+
+  let html = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+      ${sBadge}
+      <span class="mono muted">Upstream Sim: ${(d.max_upstream_similarity*100).toFixed(1)}% &bull; Portfolio Dist: ${d.min_portfolio_distance.toFixed(3)} &bull; ${d.elapsed_ms} ms</span>
+    </div>`;
+
+  if (d.matched_upstream_keywords && d.matched_upstream_keywords.length) {
+    html += `<div style="margin-bottom:10px; font-size:0.81rem;">Matched blocked upstream symbols: ${d.matched_upstream_keywords.map(k => `<code class="badge badge-fail" style="margin-right:4px;">${esc(k)}</code>`).join('')}</div>`;
+  }
+
+  html += `<h4 style="margin:8px 0 6px; font-size:0.82rem; text-transform:uppercase; color:var(--muted);">Closest Post-8.5.1 Upstream Commits (34 Indexed)</h4>`;
+  html += `<table style="margin-bottom:12px;"><thead><tr><th>Commit</th><th>Upstream Subject</th><th>Sim</th></tr></thead><tbody>`;
+  for (const c of d.top_upstream_commits) {
+    html += `<tr><td class="mono">${esc(c.sha)}</td><td>${esc(c.subject)}</td><td class="mono">${(c.similarity*100).toFixed(1)}%</td></tr>`;
+  }
+  html += `</tbody></table>`;
+
+  if (d.click_invariants && d.click_invariants.length) {
+    html += `<div style="background:rgba(245,158,11,0.10); border:1px solid rgba(245,158,11,0.35); border-radius:8px; padding:10px 12px; margin-bottom:12px; font-size:0.81rem;">
+      <strong style="color:var(--amber);">Click 8.5.1 AST Invariant Advisories:</strong>
+      <ul style="margin:4px 0 0 18px;">${d.click_invariants.map(a => `<li>${esc(a)}</li>`).join('')}</ul>
+    </div>`;
+  }
+
+  if (d.contract) {
+    const c = d.contract;
+    html += `<div style="border:1px solid rgba(34,197,94,0.4); background:rgba(34,197,94,0.07); border-radius:9px; padding:12px 14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong class="mono" style="color:var(--green);">Synthesized Contract: ${esc(c.slug)}</strong>
+        <span class="badge badge-info">${esc(c.mode)}</span>
+      </div>
+      <ul style="margin:0 0 10px 18px; font-size:0.81rem;">
+        ${(c.requirements || []).map(r => `<li><strong class="mono">${esc(r.id)}</strong>: ${esc(r.clause)}</li>`).join('')}
+      </ul>
+      <pre class="codebox" style="max-height:180px;">${esc(c.task_toml_preview)}</pre>
+    </div>`;
+  }
+  out.innerHTML = html;
+}
+document.getElementById('btnRunNovelty').addEventListener('click', runNoveltyCheck);
+
+// Initialize defaults & run clean provenance check immediately on load!
+loadCodePreset('unix_import_leak');
+loadNoveltyPreset('upstream_collision_3896');
+runProvenance({});
+</script>
+{% endblock %}

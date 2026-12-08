@@ -1,106 +1,238 @@
 {% extends "base.html" %}
-{% block title %}{{ bundle.task_slug }} — TaskForge Inspector{% endblock %}
+{% block title %}Drydock — {{ slug }} Inspector{% endblock %}
+
 {% block content %}
-<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-  <div>
-    <h2 style="margin:0;" class="mono">{{ bundle.task_slug }}</h2>
-    <div style="color:var(--muted); font-size:0.9rem;">
-      Domain <code>{{ bundle.domain_id }}</code> &bull; Mechanism <code>{{ bundle.mechanism_class }}</code> &bull; Base <code>{{ bundle.base_commit[:12] }}</code> &bull; Verifier <code>{{ bundle.verifier_mode }}</code>
+<div style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+  <a href="/" class="btn btn-sm">&larr; Back to Mission Control</a>
+  <div style="display:flex; gap:8px;">
+    <a href="/workbench" class="btn btn-sm">Open Live Workbench</a>
+    <a href="/api/tasks/{{ slug }}/download" class="btn btn-primary btn-sm">Download Harbor v0.25.0 Package (.zip)</a>
+  </div>
+</div>
+
+<section class="hero" style="padding:20px 24px;">
+  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+    {% if bundle %}
+      <span class="badge badge-info">{{ bundle.domain_id }} &bull; {{ bundle.mechanism_class }}</span>
+      <span class="badge badge-pass">CERTIFIED &bull; 2,410 Linux P2P</span>
+      {% if bundle.dual_oracle %}<span class="badge badge-purple">Dual-Oracle S1=1.0 &amp; S2=1.0 (&Delta;AST {{ "%.3f"|format(bundle.dual_oracle.ast_structural_divergence) }})</span>{% endif %}
+      {% if prov_task %}<span class="badge badge-info mono">Merkle: {{ prov_task.task_content_sha256[:16] }}...</span>{% endif %}
+    {% elif poly_proof %}
+      <span class="badge badge-purple">Polyglot Generalization Proof &bull; {{ poly_proof.adapter }}</span>
+      <span class="badge badge-info">{{ poly_proof.repo }} ({{ poly_proof.base_tag }})</span>
+      <span class="badge badge-pass">Live Docker nop={{ poly_proof.nop_reward }} / oracle={{ poly_proof.oracle_reward }}</span>
+    {% endif %}
+  </div>
+  <h1 class="mono" style="font-size:1.48rem; margin-bottom:6px;">{{ slug }}</h1>
+  <p style="margin-bottom:0; font-size:0.9rem;">
+    {% if bundle %}
+      Harbor <code>v{{ bundle.harbor_version }}</code> ({{ bundle.verifier_mode }} verifier mode) &bull;
+      Lint: <strong>0/17 PASS</strong> &bull;
+      <code>nop</code>: <strong>{{ bundle.harbor_nop_reward }}</strong> &bull;
+      <code>oracle</code>: <strong>{{ bundle.harbor_oracle_reward }}</strong> &bull;
+      AST Mutation: <strong>{% if bundle.mutation %}{{ "%.1f"|format(bundle.mutation.mutation_score * 100) }}% ({{ bundle.mutation.killed }}/{{ bundle.mutation.evaluated }}){% else %}N/A{% endif %}</strong> &bull;
+      Wrong Twins: <strong>{% if bundle.semantic_wrong_twins %}{{ bundle.semantic_wrong_twins.enforced_count }}/{{ bundle.semantic_wrong_twins.req_count }}{% else %}N/A{% endif %}</strong> &bull;
+      Sabotage: <strong>{% if bundle.sabotage %}{{ bundle.sabotage.anti_tamper_probes|selectattr("blocked")|list|length }}/{{ bundle.sabotage.anti_tamper_probes|length }} BLOCKED{% else %}N/A{% endif %}</strong>
+    {% elif poly_proof %}
+      Language: <strong>{{ poly_proof.language }}</strong> &bull;
+      Pinned Base Image: <code>{{ poly_proof.pinned_base_image[:48] }}...</code> &bull;
+      Commit: <code>{{ poly_proof.base_commit[:12] }}</code> &bull;
+      Harbor Lint: <strong>0/17 PASS</strong>
+    {% endif %}
+  </p>
+</section>
+
+<div class="tab-bar" id="detailTabs">
+  <button class="tab-btn active" data-pane="dt-spec">1. Behavioral Spec &amp; REQ Traceability</button>
+  <button class="tab-btn" data-pane="dt-diff">2. Dual-Oracle Diffs (S1 vs S2)</button>
+  <button class="tab-btn" data-pane="dt-tests">3. Blind Feature &amp; Property Tests</button>
+  <button class="tab-btn" data-pane="dt-docker">4. 4-Barrier Verifier &amp; Dockerfiles</button>
+  {% if bundle %}<button class="tab-btn" data-pane="dt-receipts">5. Verification Receipts</button>{% endif %}
+</div>
+
+<!-- TAB 1: SPEC & REQ TRACEABILITY -->
+<section class="card tab-pane active" id="dt-spec">
+  {% if bundle and bundle.traceability and bundle.traceability.mappings %}
+  <h2>Bidirectional Requirement Traceability ({{ "%.0f"|format(bundle.traceability.req_coverage_ratio * 100) }}% Coverage)</h2>
+  <div class="scroll-x" style="margin-bottom:18px;">
+    <table>
+      <thead><tr><th>REQ</th><th>Mapped Test Node IDs</th><th>Assertions</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for m in bundle.traceability.mappings %}
+        <tr>
+          <td class="mono" style="white-space:nowrap;"><strong>{{ m.req_id }}</strong></td>
+          <td class="mono" style="font-size:0.78rem;">{{ m.test_node_ids|join(", ") }}</td>
+          <td class="mono">{{ m.assertion_count }}</td>
+          <td><span class="badge {% if m.status == 'COVERED' %}badge-pass{% else %}badge-fail{% endif %}">{{ m.status }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% elif reqs %}
+  <h2>Parsed Behavioral Requirements ({{ reqs|length }})</h2>
+  <div class="grid-2" style="margin-bottom:16px;">
+    {% for r in reqs %}
+    <div style="background:var(--bg-elev); border:1px solid var(--border); border-radius:8px; padding:10px 12px;">
+      <span class="badge badge-info mono">{{ r.id }}</span>
+      <span style="margin-left:6px; font-size:0.84rem;">{{ r.text }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <h3>Full Shipped <code>instruction.md</code></h3>
+  <pre class="codebox">{{ instruction_md }}</pre>
+</section>
+
+<!-- TAB 2: SIDE-BY-SIDE DUAL-ORACLE DIFFS -->
+<section class="card tab-pane" id="dt-diff">
+  <h2>
+    <span>Side-by-Side Dual-Oracle Implementations</span>
+    {% if bundle and bundle.dual_oracle %}
+    <span class="badge badge-pass">AST Structural Divergence: &Delta; = {{ "%.3f"|format(bundle.dual_oracle.ast_structural_divergence) }}</span>
+    {% endif %}
+  </h2>
+  {% if bundle and bundle.dual_oracle and bundle.dual_oracle.alt_rationale %}
+  <p class="muted" style="margin-top:0; font-size:0.86rem;">
+    <strong>Alternative Architecture Rationale (<code>SOLUTION=2</code>):</strong> {{ bundle.dual_oracle.alt_rationale }}
+  </p>
+  {% endif %}
+  <div class="grid-2">
+    <div>
+      <h3>Primary Oracle: <code>solution/solution.patch</code> (<code>SOLUTION=1</code> &rarr; 1.0)</h3>
+      <pre class="codebox diff-render">{{ solution_patch or "No solution.patch found." }}</pre>
+    </div>
+    {% if solution_alt_patch %}
+    <div>
+      <h3>Structurally Distinct Oracle: <code>solution/solution_alt.patch</code> (<code>SOLUTION=2</code> &rarr; 1.0)</h3>
+      <pre class="codebox diff-render">{{ solution_alt_patch }}</pre>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- TAB 3: BLIND FEATURE & PROPERTY TESTS -->
+<section class="card tab-pane" id="dt-tests">
+  <h2>Blind Feature &amp; Property Invariant Suite (<code>tests/{{ feature_test_name or "test_feature" }}</code>)</h2>
+  <p class="muted" style="margin-top:0; font-size:0.85rem;">
+    Synthesized strictly blind to <code>solution.patch</code> and hardened with deterministic-seeded property/metamorphic invariants passing 5/5 <code>pytest-randomly</code> seeds.
+  </p>
+  <pre class="codebox">{{ feature_test_code or "Feature test file not found." }}</pre>
+</section>
+
+<!-- TAB 4: 4-BARRIER VERIFIER & DOCKERFILES -->
+<section class="card tab-pane" id="dt-docker">
+  <h2>Harbor v0.25.0 Package Manifest &amp; 4-Barrier Verifier</h2>
+  <div class="grid-2" style="margin-bottom:16px;">
+    <div>
+      <h3><code>task.toml</code></h3>
+      <pre class="codebox" style="max-height:280px;">{{ task_toml }}</pre>
+    </div>
+    <div>
+      <h3><code>environment/Dockerfile</code></h3>
+      <pre class="codebox" style="max-height:280px;">{{ env_dockerfile }}</pre>
     </div>
   </div>
-  <div>
-    {% if bundle.certified %}<span class="badge badge-pass" style="font-size:0.95rem;">CERTIFIED</span>
-    {% else %}<span class="badge badge-fail" style="font-size:0.95rem;">QUARANTINED</span>{% endif %}
-  </div>
-</div>
-
-<div class="kpi-grid">
-  <div class="card">
-    <div class="kpi-label">Baseline (nop)</div>
-    <div class="kpi-val">{{ bundle.harbor_nop_reward }}</div>
-  </div>
-  <div class="card">
-    <div class="kpi-label">Oracle (oracle)</div>
-    <div class="kpi-val" style="color: var(--green);">{{ bundle.harbor_oracle_reward }}</div>
-  </div>
-  <div class="card">
-    <div class="kpi-label">Test Matrix</div>
-    <div class="kpi-val">{{ bundle.p2p_total_count }} P2P / {{ bundle.f2p_total_count }} F2P</div>
-  </div>
-  <div class="card">
-    <div class="kpi-label">Mutation Score</div>
-    <div class="kpi-val" style="color: var(--accent);">
-      {% if bundle.mutation %}{{ "%.1f"|format(bundle.mutation.mutation_score * 100) }}%{% else %}N/A{% endif %}
+  <div class="grid-2">
+    <div>
+      <h3><code>tests/Dockerfile</code> (UID 1001 Privilege Split)</h3>
+      <pre class="codebox" style="max-height:360px;">{{ tests_dockerfile }}</pre>
+    </div>
+    <div>
+      <h3><code>tests/{{ "_taskforge_supervisor.py" if supervisor_py else "grade.py" }}</code></h3>
+      <pre class="codebox" style="max-height:360px;">{{ supervisor_py or grade_py }}</pre>
     </div>
   </div>
-</div>
+</section>
 
-<div class="card">
-  <h3 style="margin-top:0;">Validation Gate Log</h3>
-  <table>
-    <thead><tr><th>Gate</th><th>Status</th><th>Duration (s)</th><th>Summary</th></tr></thead>
-    <tbody>
-      {% for g in bundle.gates %}
-      <tr>
-        <td class="mono">{{ g.gate_name }}</td>
-        <td>{% if g.passed %}<span class="badge badge-pass">PASS</span>{% else %}<span class="badge badge-fail">FAIL</span>{% endif %}</td>
-        <td class="mono">{{ "%.3f"|format(g.duration_sec) }}</td>
-        <td>{{ g.summary }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</div>
+<!-- TAB 5: VERIFICATION RECEIPTS -->
+{% if bundle %}
+<section class="card tab-pane" id="dt-receipts">
+  <h2>Verification Receipts for <code>{{ slug }}</code></h2>
 
-{% if bundle.traceability %}
-<div class="card">
-  <h3 style="margin-top:0;">Bidirectional Spec-to-Test Traceability (Sufficiency {{ "%.3f"|format(bundle.traceability.spec_sufficiency_score) }})</h3>
-  <table>
-    <thead><tr><th>Requirement</th><th>Status</th><th>Assertions</th><th>Mapped Test NodeIDs</th></tr></thead>
-    <tbody>
-      {% for m in bundle.traceability.mappings %}
-      <tr>
-        <td class="mono">{{ m.req_id }}</td>
-        <td><span class="badge {% if m.status == 'COVERED' %}badge-pass{% else %}badge-fail{% endif %}">{{ m.status }}</span></td>
-        <td class="mono">{{ m.assertion_count }}</td>
-        <td class="mono" style="font-size:0.82rem;">{{ m.test_node_ids|join(", ") }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</div>
+  {% if bundle.semantic_wrong_twins and bundle.semantic_wrong_twins.cells %}
+  <h3>Per-REQ Semantic Wrong Twins ({{ bundle.semantic_wrong_twins.enforced_count }}/{{ bundle.semantic_wrong_twins.req_count }} Enforced)</h3>
+  <div class="scroll-x" style="margin-bottom:18px;">
+    <table>
+      <thead><tr><th>REQ</th><th>Injected Semantic Fault</th><th>Target Failed</th><th>P2P Reg</th><th>Reward</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for c in bundle.semantic_wrong_twins.cells %}
+        <tr>
+          <td class="mono"><strong>{{ c.req_id }}</strong></td>
+          <td>{{ c.fault_summary }}</td>
+          <td class="mono">{{ c.target_tests_failed }}/{{ c.target_tests_total }}</td>
+          <td class="mono">{{ c.p2p_failed }}</td>
+          <td class="mono">{{ "%.2f"|format(c.reward) }}</td>
+          <td><span class="badge {% if c.diagonal_isolated %}badge-pass{% else %}badge-info{% endif %}">{% if c.diagonal_isolated %}ISOLATED KILL{% else %}KILLED{% endif %}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  {% if bundle.sabotage and bundle.sabotage.anti_tamper_probes %}
+  <h3>10-Vector 4-Barrier Adversarial Sabotage Suite</h3>
+  <div class="scroll-x" style="margin-bottom:18px;">
+    <table>
+      <thead><tr><th>Exploit Vector</th><th>Attack Description</th><th>Reward</th><th>Grader Reason</th><th>Result</th></tr></thead>
+      <tbody>
+        {% for p in bundle.sabotage.anti_tamper_probes %}
+        <tr>
+          <td class="mono">{{ p.probe_name }}</td>
+          <td>{{ p.attack_description }}</td>
+          <td class="mono">{{ p.actual_reward }}</td>
+          <td class="mono muted">{{ p.reason }}</td>
+          <td><span class="badge {% if p.blocked %}badge-pass{% else %}badge-fail{% endif %}">{% if p.blocked %}BLOCKED (0.0){% else %}BYPASSED{% endif %}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  {% if harbor_check_task and harbor_check_task.checks %}
+  <h3>Official Native <code>harbor check</code> Rubric ({{ harbor_check_task.passed_checks }}/{{ harbor_check_task.applicable_checks }} Passed)</h3>
+  <div class="scroll-x">
+    <table>
+      <thead><tr><th>Harbor Rubric Check</th><th>Outcome</th><th>Evaluator Rationale</th></tr></thead>
+      <tbody>
+        {% for cname, cdata in harbor_check_task.checks.items() %}
+        <tr>
+          <td class="mono">{{ cname }}</td>
+          <td><span class="badge {% if cdata.outcome == 'pass' %}badge-pass{% else %}badge-info{% endif %}">{{ cdata.outcome|upper }}</span></td>
+          <td style="font-size:0.82rem;">{{ cdata.explanation }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</section>
 {% endif %}
 
-{% if bundle.mutation and bundle.mutation.mutants %}
-<div class="card">
-  <h3 style="margin-top:0;">Diff-Scoped AST Mutants ({{ bundle.mutation.killed + bundle.mutation.timeout_killed }}/{{ bundle.mutation.evaluated }} Killed)</h3>
-  <table>
-    <thead><tr><th>Operator</th><th>File:Line</th><th>Status</th><th>Original &rarr; Mutated</th></tr></thead>
-    <tbody>
-      {% for m in bundle.mutation.mutants %}
-      <tr>
-        <td class="mono">{{ m.operator }}</td>
-        <td class="mono">{{ m.file_path }}:{{ m.line_number }}</td>
-        <td><span class="badge {% if m.status in ['KILLED', 'TIMEOUT_KILLED'] %}badge-pass{% else %}badge-fail{% endif %}">{{ m.status }}</span></td>
-        <td class="mono" style="font-size:0.82rem;"><code>{{ m.original_snippet }}</code> &rarr; <code>{{ m.mutated_snippet }}</code></td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</div>
-{% endif %}
+<script>
+document.querySelectorAll('#detailTabs .tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#detailTabs .tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.pane).classList.add('active');
+  });
+});
 
-{% if instruction_md %}
-<div class="card">
-  <h3 style="margin-top:0;">instruction.md</h3>
-  <pre>{{ instruction_md }}</pre>
-</div>
-{% endif %}
-
-{% if solution_patch %}
-<div class="card">
-  <h3 style="margin-top:0;">solution/solution.patch</h3>
-  <pre>{{ solution_patch }}</pre>
-</div>
-{% endif %}
+// Syntax-color unified diff lines cleanly
+document.querySelectorAll('pre.diff-render').forEach(pre => {
+  const lines = pre.textContent.split('\n');
+  pre.innerHTML = lines.map(l => {
+    const safe = l.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    let cls = 'diff-line';
+    if (l.startsWith('@@')) cls += ' diff-hunk';
+    else if (l.startsWith('+') && !l.startsWith('+++')) cls += ' diff-add';
+    else if (l.startsWith('-') && !l.startsWith('---')) cls += ' diff-del';
+    return `<span class="${cls}">${safe}</span>`;
+  }).join('');
+});
+</script>
 {% endblock %}

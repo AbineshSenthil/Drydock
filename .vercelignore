@@ -1,0 +1,14 @@
+.git
+.venv
+.cache*
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.env
+.env.*
+tests
+__pycache__
+*.pyc
+*.pyo
+.taskforge/state.db*
+.taskforge/llm_cache

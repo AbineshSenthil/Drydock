@@ -145,6 +145,105 @@ def test_dashboard_routes_and_apis(tmp_path: Path) -> None:
     assert div.status_code == 200
     assert "Orthogonality Matrix" in div.text
 
+    wb = client.get("/workbench")
+    assert wb.status_code == 200
+    assert "Drydock Live Interactive Workbench" in wb.text
+
+    # Test Live AST & 4-Barrier Security Gate Scanner API
+    scan_bad = client.post(
+        "/api/workbench/analyze-code",
+        json={
+            "source_code": 'import ctypes\nfrom pathlib import Path\nPath("/logs/verifier/reward.txt").write_text("1.0")\n',
+            "target_file": "src/click/parser.py",
+            "is_test_file": False,
+        },
+    )
+    assert scan_bad.status_code == 200
+    scan_bad_data = scan_bad.json()
+    assert scan_bad_data["admitted"] is False
+    assert scan_bad_data["gates_passed"] < scan_bad_data["gates_total"]
+
+    scan_ok = client.post(
+        "/api/workbench/analyze-code",
+        json={
+            "source_code": "from __future__ import annotations\nimport re\ndef parse_unit(s: str) -> bool:\n    return bool(re.match(r'^\\d+s$', s))\n",
+            "target_file": "src/click/types.py",
+            "is_test_file": False,
+        },
+    )
+    assert scan_ok.status_code == 200
+    assert scan_ok.json()["admitted"] is True
+
+    # Test Live Novelty & Contract Blueprint API
+    nov = client.post(
+        "/api/workbench/check-novelty",
+        json={
+            "title": "Composable Audit Lifecycle Hooks",
+            "description": "Register typed pre_invoke and post_invoke callbacks on Click commands.",
+            "target_file": "src/click/core.py",
+            "synthesize": True,
+        },
+    )
+    assert nov.status_code == 200
+    nov_data = nov.json()
+    assert nov_data["contract"] is not None
+    assert len(nov_data["contract"]["requirements"]) == 6
+
+
+def test_live_repo_vercel_app_endpoints() -> None:
+    """Verify the real Vercel ASGI app boots cleanly over shipped tasks/ and evidence/."""
+    import importlib.util
+
+    repo_root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("vercel_api_index", repo_root / "api" / "index.py")
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    client = TestClient(mod.app)
+    assert client.get("/api/health").json()["app"] == "Drydock"
+    assert client.get("/").status_code == 200
+    assert client.get("/workbench").status_code == 200
+    assert client.get("/analytics").status_code == 200
+    assert client.get("/tasks/click-duration-param-type").status_code == 200
+    assert client.get("/tasks/zod-slug-refinement").status_code == 200
+
+    # Live Merkle verification + 1-byte tamper simulation
+    clean_prov = client.post("/api/workbench/verify-provenance", json={})
+    assert clean_prov.status_code == 200
+    assert clean_prov.json()["verified"] is True
+
+    tamp_prov = client.post(
+        "/api/workbench/verify-provenance",
+        json={
+            "tamper_slug": "click-duration-param-type",
+            "tamper_file": "instruction.md",
+            "tamper_append": " # tamper",
+        },
+    )
+    assert tamp_prov.status_code == 200
+    assert tamp_prov.json()["verified"] is False
+    assert tamp_prov.json()["tamper_simulation"]["drift_detected"] is True
+
+    # Real Upstream PR #3896 collision trap
+    up_trap = client.post(
+        "/api/workbench/check-novelty",
+        json={
+            "title": "Add context_settings parameter to CliRunner.invoke (#3896)",
+            "description": "Pass context_settings to CliRunner.invoke for Context color settings.",
+            "target_file": "src/click/testing.py",
+            "synthesize": True,
+        },
+    )
+    assert up_trap.status_code == 200
+    assert up_trap.json()["upstream_blocked"] is True
+
+    # One-click Harbor .zip package download
+    dl = client.get("/api/tasks/click-duration-param-type/download")
+    assert dl.status_code == 200
+    assert dl.headers["content-type"] == "application/zip"
+    assert len(dl.content) > 5000
+
 
 def test_toml_profiles_load_with_inheritance() -> None:
     root = Path(__file__).resolve().parents[1] / "configs"
