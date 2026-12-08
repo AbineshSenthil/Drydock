@@ -202,6 +202,9 @@ def test_live_repo_vercel_app_endpoints() -> None:
 
     client = TestClient(mod.app)
     assert client.get("/api/health").json()["app"] == "Drydock"
+    assert client.get("/api/index?__path=/").status_code == 200
+    assert client.get("/api/index?__path=/workbench").status_code == 200
+    assert client.get("/api/index?__path=/api/health").json()["app"] == "Drydock"
     assert client.get("/").status_code == 200
     assert client.get("/workbench").status_code == 200
     assert client.get("/analytics").status_code == 200
