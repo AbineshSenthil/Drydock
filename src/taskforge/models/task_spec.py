@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import re
 import typing as t
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 MechanismClass = t.Literal[
     "CONSTRAINT_VALIDATION",
@@ -68,3 +69,13 @@ class TaskSpec(BaseModel):
     difficulty: t.Literal["medium", "hard"] = "hard"
     contract: BehavioralContract
     orthogonality: OrthogonalityScore | None = None
+
+    @field_validator("slug", mode="before")
+    @classmethod
+    def _normalize_slug(cls, value: object) -> object:
+        if not isinstance(value, str):
+            return value
+        cleaned = re.sub(r"[^a-z0-9_-]+", "-", value.strip().lower()).strip("-_")
+        if len(cleaned) > 64:
+            cleaned = cleaned[:64].rstrip("-_")
+        return cleaned

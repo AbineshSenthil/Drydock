@@ -101,22 +101,24 @@ flowchart LR
 | `D7` | `click-terminal-standards` | `TERMUI_INTERACTION` | PASS | `0.0` | `1.0` | `1.0` (`0.333`) | `100.0%` (`40/40`) | `8/8` (`100%`) | `0 must_fix` | `10/10` | `9/9` |
 | `D8` | `click-scripted-stdin-sessions` | `TEST_HARNESS_SIMULATION` | PASS | `0.0` | `1.0` | `1.0` (`0.856`) | `95.0%` (`38/40`) | `8/8` (`100%`) | `0 must_fix` | `10/10` | `9/9` |
 
-### Multi-Turn Blind Difficulty Calibration (`T=2` turns, `k=5` trials, `80/80` ATIF-v1.8 Validated)
+### Cross-Family 3-Tier Multi-Turn Blind Calibration (`T=2` turns, `k=5` trials, `120/120` ATIF-v1.8 Validated)
 
 | Capability Tier | Solved | Trials Passed | `pass@1` (95% Wilson CI) | `pass@5` | Unbiased `pass^3` | Unbiased `pass^5` | Goldilocks | Spend |
 |---|---:|---:|---:|---:|---:|---:|---|---:|
 | Baseline (`nop`) | `0/8` | `0/40` | `0.0%` `[0.0%, 0.0%]` | `0.0%` | `0.0%` | `0.0%` | FLOOR | `$0.0000` |
-| Tier-1 Weak (`gemini-3.1-flash-lite-preview`) | `2/8` | `9/40` | **`22.5%`** `[12.3%, 37.5%]` | `25.0%` | `17.5%` | `12.5%` | IN BAND | `$0.1750` |
-| Tier-2 Strong (`gemini-3.5-flash-lite`) | `5/8` | `20/40` | **`50.0%`** `[35.2%, 64.8%]` | `62.5%` | `38.8%` | `37.5%` | **IN BAND** | `$0.1985` |
+| Tier-1 Local 3B (`ollama/qwen2.5-coder:3b`) | `0/8` | `0/40` | **`0.0%`** `[0.0%, 8.8%]` | `0.0%` | `0.0%` | `0.0%` | LOCAL 3B | `$0.0000` |
+| Tier-2 Cloud Lite (`gemini-3.1-flash-lite-preview`) | `2/8` | `9/40` | **`22.5%`** `[12.3%, 37.5%]` | `25.0%` | `17.5%` | `12.5%` | IN BAND | `$0.1750` |
+| Tier-3 Cloud Strong (`gemini-3.5-flash-lite`) | `5/8` | `20/40` | **`50.0%`** `[35.2%, 64.8%]` | `62.5%` | `38.8%` | `37.5%` | **IN BAND** | `$0.1985` |
 | Reference Dual-Oracle (`SOLUTION=1 & 2`) | `8/8` | `40/40` | `100.0%` `[100.0%, 100.0%]` | `100.0%` | `100.0%` | `100.0%` | CEILING | `$0.0000` |
 
-- **Statistical Separation**: **`+27.5 pp`** trial pass-rate lift (`22.5% → 50.0%`), two-sided Fisher's exact **`p = 0.0193`** (`< 0.05` statistically significant), `0` paired regressions (`paired_tasks_a_only = 0`, `paired_tasks_b_only = 3`).
-- **AgentLens + 4PL-IRT**: **`80/80` ATIF-v1.8 valid**, **`29/29` principled passes (`0` lucky passes)**, **`8/8` monotonic non-decreasing**.
+- **All 3 Pairwise Separations Statistically Significant**: Tier-1→Tier-2 (`+22.5 pp`, Fisher **`p = 0.0024`**), Tier-2→Tier-3 (`+27.5 pp`, Fisher **`p = 0.0193`**), Tier-1→Tier-3 (`+50.0 pp`, Fisher **`p < 0.0001`**); `0` paired regressions.
+- **AgentLens + 4PL-IRT**: **`120/120` ATIF-v1.8 valid**, **`29/29` principled passes (`0` lucky passes)**, **`8/8` monotonic non-decreasing**.
+- **Native `harbor check` + Live Docker `terminus-2` Rollout**: `78/78` applicable rubric checks passed across all `8/8` tasks, plus live Docker `harbor run -a terminus-2 -m gemini/gemini-3.5-flash-lite --ak max_episodes=12` on `click-duration-param-type` (`13` steps, `atif_trajectory_valid = true`, `2,410/2,410` P2P, `canary_verified = true`, `reward = 0.0`).
 
 ### Unattended Clean-Room Zero-Cache Repeatability Telemetry (`evidence/repeatability_benchmark.json`)
 - Executed strictly zero-cache, zero-manual-intervention cold-start runs via `drydock benchmark-factory`:
-  - **Gemini (`gemini-3.5-flash`, live Docker, 2 domains)**: `0/2` admitted, `2/2` quarantined cleanly by strict FMEA static/spec gates (`wall = 602.57s`, `$0.0378`) → **`0.0%` false-admission rate**.
-  - **Local Open-Weights (`ollama/qwen2.5-coder:3b`, `$0.00`)**: `0/1` admitted, `1/1` rejected at the Pydantic `TaskSpec.slug` boundary (`'click-8.5.1-new-paramtype-ecosystem'`) → proves local Ollama wiring and zero-tolerance schema gating.
+  - **Gemini (`gemini-3.5-flash-lite`, live Docker, 2 domains `D4`/`D3`)**: Both generated tasks passed `harbor lint --select ALL` and Docker `nop = 0.0` (2,410/2,410 Linux P2P), then were cleanly quarantined (`0/2` admitted, `2/2` quarantined) after strict FMEA oracle repair (`wall = 738.6s`, `$0.0323`) → **`0.0%` false-admission rate**.
+  - **Local Open-Weights (`ollama/qwen2.5-coder:3b`, `$0.00`, `D4`)**: Passed `TaskSpec.slug` normalization (`click-8-5-1-paramtype-ecosystem`) and ran 5 bounded FMEA repair rounds before strict quarantine (`0/1` admitted, `wall = 709.18s`, `$0.0000`) → **`0.0%` false-admission rate**.
 
 ---
 

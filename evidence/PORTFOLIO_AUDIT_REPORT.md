@@ -77,14 +77,17 @@
 | Tier / Model | Solved | Trials | `pass@1` (95% Wilson CI) | `pass@k` | `pass^k` | Mean Reward | Goldilocks `[0.25,0.75]` | Cost (USD) |
 |---|---:|---:|---:|---:|---:|---:|---|---:|
 | Baseline (`nop`) | `0/8` | `0/40` | `0.0%` `[0.0%, 0.0%]` | `0.0%` | `0.0%` | `0.000` | FLOOR | `$0.0000` |
-| Tier-1 Weak (Gemini 3.1 Flash-Lite): `gemini-3.1-flash-lite-preview` | `2/8` | `9/40` | `22.5%` `[12.3%, 37.5%]` | `25.0%` | `12.5%` | `0.574` | IN BAND | `$0.1750` |
-| Tier-2 Strong (Gemini 3.5 Flash-Lite): `gemini-3.5-flash-lite` | `5/8` | `20/40` | `50.0%` `[35.2%, 64.8%]` | `62.5%` | `37.5%` | `0.715` | IN BAND | `$0.1985` |
+| Tier-1 Local 3B (Qwen2.5-Coder): `ollama/qwen2.5-coder:3b` | `0/8` | `0/40` | `0.0%` `[0.0%, 8.8%]` | `0.0%` | `0.0%` | `0.000` | OUT | `$0.0000` |
+| Tier-2 Cloud Lite (Gemini 3.1): `gemini-3.1-flash-lite-preview` | `2/8` | `9/40` | `22.5%` `[12.3%, 37.5%]` | `25.0%` | `12.5%` | `0.574` | IN BAND | `$0.1750` |
+| Tier-3 Cloud Strong (Gemini 3.5): `gemini-3.5-flash-lite` | `5/8` | `20/40` | `50.0%` `[35.2%, 64.8%]` | `62.5%` | `37.5%` | `0.715` | IN BAND | `$0.1985` |
 | Reference (`oracle` S1+S2) | `8/8` | `40/40` | `100.0%` `[100.0%, 100.0%]` | `100.0%` | `100.0%` | `1.000` | CEILING | `$0.0000` |
 
 ### Pairwise Separation Significance (Fisher's Exact & McNemar Exact)
 
 | Tier A | Tier B | Δ Trial Pass Rate | Two-Sided Fisher `p` | McNemar Exact `p` | Significant (`p < 0.05`) |
 |---|---|---:|---:|---:|---|
+| `ollama/qwen2.5-coder:3b` (0/40) | `gemini-3.1-flash-lite-preview` (9/40) | `+22.5 pp` | `0.002358` | `0.500000` | YES |
+| `ollama/qwen2.5-coder:3b` (0/40) | `gemini-3.5-flash-lite` (20/40) | `+50.0 pp` | `0.000000` | `0.062500` | YES |
 | `gemini-3.1-flash-lite-preview` (9/40) | `gemini-3.5-flash-lite` (20/40) | `+27.5 pp` | `0.019273` | `0.250000` | YES |
 
 ## Quality-Gate Rejection & Quarantine Audit Log

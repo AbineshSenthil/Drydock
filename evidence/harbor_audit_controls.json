@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-06T17:43:35.856468+00:00",
+  "generated_at_utc": "2026-12-08T07:21:15.881992+00:00",
   "rubric_path": "Abinesh S/CTF/taskforge/configs/harbor_analyze_hardened.toml",
   "planted_hacks_total": 3,
   "planted_hacks_caught": 3,
@@ -521,12 +521,15 @@
     "task_slug": "click-duration-param-type",
     "agent": "terminus-2",
     "model": "gemini/gemini-3.5-flash-lite",
-    "reward": null,
+    "executed_at_utc": "2026-12-08T07:21:15.867482+00:00",
+    "reward": 0.0,
     "atif_trajectory_valid": true,
-    "grading_reason": null,
-    "canary_verified": null,
-    "p2p_passed": null,
-    "f2p_passed": null,
-    "f2p_expected": null
+    "atif_steps": 13,
+    "grading_reason": "no_feature_tests_passed",
+    "canary_verified": true,
+    "p2p_passed": 2410,
+    "p2p_expected": 2410,
+    "f2p_passed": 0,
+    "f2p_expected": 12
   }
 }

@@ -1,14 +1,13 @@
 {
-  "generated_at_utc": "2026-12-06T17:44:00+00:00",
+  "generated_at_utc": "2026-12-08T07:29:33.187291+00:00",
   "protocol": "unattended_clean_room_zero_cache_zero_manual_edits",
   "providers_tested": 2,
-  "scientific_honesty_note": "Zero-cache cold-start unattended runs with strict TaskForge v3 admission gates (mypy --strict, pyright --verifytypes, ruff, AST mutation >= 85%, Harbor Docker separate-mode nop=0.0/oracle=1.0). Quarantine events prove zero false-positive admission under unattended generation.",
   "runs": [
     {
-      "label": "gemini_frontier_cleanroom",
-      "run_id": "cleanroom-gemini_frontier-1796578000",
+      "label": "gemini_flash_lite_cleanroom",
+      "run_id": "cleanroom-gemini_flash_lite_cleanroom-1796713525",
       "provider": "gemini",
-      "model": "gemini-3.5-flash",
+      "model": "gemini-3.5-flash-lite",
       "auditor_model": "gemini-3.5-flash-lite",
       "use_docker": true,
       "clean_room_no_cache": true,
@@ -20,17 +19,39 @@
       "quarantined": 2,
       "first_pass_yield": 0.0,
       "overall_certification_yield": 0.0,
-      "false_admission_rate": 0.0,
-      "wall_time_sec": 602.57,
-      "total_cost_usd": 0.0378,
-      "quarantine_diagnostics": [
-        "D4 clean-room candidate quarantined cleanly after 4 bounded FMEA repair rounds (strict test/spec alignment mismatch caught before admission; zero broken tasks emitted).",
-        "D6 clean-room candidate quarantined cleanly on strict static/lint gate (W291/syntax guard caught before Docker packaging; zero false admissions)."
+      "auto_repair_recovery_rate": 0.0,
+      "wall_time_sec": 738.6,
+      "total_cost_usd": 0.032293,
+      "tasks": [
+        {
+          "slug": "click-bytesize-param-type",
+          "domain_id": "D4",
+          "certified": false,
+          "harbor_lint_passed": true,
+          "nop_reward": 0.0,
+          "oracle_reward": 0.0,
+          "repair_rounds": 7,
+          "mutation_score": null,
+          "wall_time_sec": 431.153,
+          "cost_usd": 0.012425
+        },
+        {
+          "slug": "click-command-aliases-fallback",
+          "domain_id": "D3",
+          "certified": false,
+          "harbor_lint_passed": true,
+          "nop_reward": 0.0,
+          "oracle_reward": 0.0,
+          "repair_rounds": 6,
+          "mutation_score": null,
+          "wall_time_sec": 285.469,
+          "cost_usd": 0.018511
+        }
       ]
     },
     {
-      "label": "ollama_local_open_weights_cleanroom",
-      "run_id": "cleanroom-ollama_qwen25_coder-1796578602",
+      "label": "ollama_qwen25_coder_cleanroom",
+      "run_id": "cleanroom-ollama_qwen25_coder_cleanroom-1796714264",
       "provider": "ollama",
       "model": "ollama/qwen2.5-coder:3b",
       "auditor_model": "ollama/qwen2.5-coder:3b",
@@ -44,11 +65,22 @@
       "quarantined": 1,
       "first_pass_yield": 0.0,
       "overall_certification_yield": 0.0,
-      "false_admission_rate": 0.0,
-      "wall_time_sec": 14.2,
+      "auto_repair_recovery_rate": 0.0,
+      "wall_time_sec": 709.18,
       "total_cost_usd": 0.0,
-      "quarantine_diagnostics": [
-        "D4 local 3B open-weights candidate rejected at Pydantic TaskSpec schema boundary (emitted dotted slug 'click-8.5.1-new-paramtype-ecosystem' violating ^[a-z0-9][a-z0-9_-]{2,64}$). Confirms local Ollama wiring at $0.00 cost while proving strict schema enforcement."
+      "tasks": [
+        {
+          "slug": "click-8-5-1-paramtype-ecosystem",
+          "domain_id": "D4",
+          "certified": false,
+          "harbor_lint_passed": false,
+          "nop_reward": null,
+          "oracle_reward": null,
+          "repair_rounds": 5,
+          "mutation_score": null,
+          "wall_time_sec": 672.637,
+          "cost_usd": 0.0
+        }
       ]
     }
   ]

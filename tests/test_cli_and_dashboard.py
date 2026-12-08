@@ -238,6 +238,23 @@ def test_live_repo_vercel_app_endpoints() -> None:
     assert up_trap.status_code == 200
     assert up_trap.json()["upstream_blocked"] is True
 
+    # Novel candidate mentioning generic Click terms (Context/Parameter/Option) MUST NOT false-block!
+    novel_ok = client.post(
+        "/api/workbench/check-novelty",
+        json={
+            "title": "Composable Command Lifecycle Audit Telemetry Hooks",
+            "description": "Allow Click Command and Group instances to register typed pre_invoke and post_invoke lifecycle callbacks receiving the active Context, bound parameter mapping, and elapsed monotonic duration, without altering Option.to_info_dict() or eager startup imports.",
+            "target_file": "src/click/core.py",
+            "synthesize": True,
+        },
+    )
+    assert novel_ok.status_code == 200
+    novel_data = novel_ok.json()
+    assert novel_data["upstream_blocked"] is False
+    assert novel_data["status"] == "ADMITTED_NOVEL_CANDIDATE"
+    assert novel_data["contract"] is not None
+    assert len(novel_data["contract"]["requirements"]) == 6
+
     # One-click Harbor .zip package download
     dl = client.get("/api/tasks/click-duration-param-type/download")
     assert dl.status_code == 200

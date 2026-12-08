@@ -542,12 +542,28 @@ def run_live_novelty_and_contract_check(
     norm_target = target_file.replace("\\", "/").lstrip("./")
 
     # 1. Score against all 34 post-8.5.1 upstream commits
+    generic_click_terms = {
+        "context",
+        "option",
+        "parameter",
+        "argument",
+        "clirunner",
+        "typeerror",
+        "filename",
+        "color",
+        "stress",
+        "my_option",
+        "--my-option",
+        "--times",
+        "click-contrib",
+    }
     upstream_matches: list[dict[str, Any]] = []
     matched_keywords: list[str] = []
     if knowledge_graph is not None:
         lower_cand = cand_text.lower()
         for kw in knowledge_graph.upstream_corpus.blocked_keywords:
-            if len(kw) >= 6 and kw.lower() in lower_cand:
+            kw_low = kw.lower()
+            if len(kw_low) >= 6 and kw_low not in generic_click_terms and kw_low in lower_cand:
                 matched_keywords.append(kw)
         for commit in knowledge_graph.upstream_corpus.blocked_commits:
             doc = f"{commit.subject} {' '.join(commit.changed_files)}"
@@ -566,9 +582,9 @@ def run_live_novelty_and_contract_check(
     upstream_matches.sort(key=lambda x: float(x["similarity"]), reverse=True)
     top_upstream = upstream_matches[:4]
     max_up_sim = float(top_upstream[0]["similarity"]) if top_upstream else 0.0
-    if len(matched_keywords) >= 2:
-        max_up_sim = max(max_up_sim, min(0.88, 0.35 + 0.18 * len(matched_keywords)))
-    upstream_blocked = max_up_sim >= 0.32 or len(matched_keywords) >= 2
+    if matched_keywords:
+        max_up_sim = max(max_up_sim, min(0.92, 0.45 + 0.22 * len(matched_keywords)))
+    upstream_blocked = max_up_sim >= 0.35 or len(matched_keywords) >= 1
 
     # 2. Score against existing 8 certified Drydock tasks
     portfolio_matches: list[dict[str, Any]] = []

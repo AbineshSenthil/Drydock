@@ -487,8 +487,9 @@ class LLMGateway:
             gen_cfg: dict[str, t.Any] = {
                 "temperature": temperature,
                 "maxOutputTokens": max(32768, max_tokens),
-                "thinkingConfig": {"thinkingBudget": 2048},
             }
+            if not active_model.startswith(("gemini-3.6", "gemini-3.7", "gemini-3.8", "gemini-4")):
+                gen_cfg["thinkingConfig"] = {"thinkingBudget": 2048}
             if json_mode:
                 gen_cfg["responseMimeType"] = "application/json"
 

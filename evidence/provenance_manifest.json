@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0",
-  "generated_at_utc": "2026-12-06T18:47:50.273626+00:00",
+  "generated_at_utc": "2026-12-08T08:01:58.771051+00:00",
   "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
   "portfolio_merkle_root": "56ce1626299874478698f0c5f599489372a82fc51d2688a04fa27214a4e78e30",
   "task_count": 8,
@@ -26,7 +26,7 @@
         "tests/test_feature_click_declarative_constraints.py": "faf047aba29c0b296c07d3778a67e4ca022b4cd067fe96bf2ffb6f975529b17b"
       },
       "latest_task_mtime_utc": "2026-12-06T17:20:37.011322+00:00",
-      "certified_at_utc": "2026-12-06T18:47:50.273626+00:00",
+      "certified_at_utc": "2026-12-08T08:01:58.771051+00:00",
       "receipts": [
         {
           "receipt_type": "harbor_nop",
@@ -114,7 +114,7 @@
         "tests/test_feature_click_declarative_option_panels.py": "b28aeaf527646090522086ce2ce37a801f8f0c9ec20cc07fe9bb22b107b8acaf"
       },
       "latest_task_mtime_utc": "2026-12-06T16:54:52.236089+00:00",
-      "certified_at_utc": "2026-12-06T18:47:50.273626+00:00",
+      "certified_at_utc": "2026-12-08T08:01:58.771051+00:00",
       "receipts": [
         {
           "receipt_type": "harbor_nop",
@@ -202,7 +202,7 @@
         "tests/test_feature_click_duration_param_type.py": "ff3285d3417ef6729326be593712e0eeeab95269f9d56d47a6e9d2343080a483"
       },
       "latest_task_mtime_utc": "2026-12-06T16:54:52.238604+00:00",
-      "certified_at_utc": "2026-12-06T18:47:50.273626+00:00",
+      "certified_at_utc": "2026-12-08T08:01:58.771051+00:00",
       "receipts": [
         {
           "receipt_type": "harbor_nop",
@@ -290,7 +290,7 @@
         "tests/test_feature_click_group_fallback_routing.py": "bfc0ac504db9240216ec2434d6308205ecb32c5d36b844d5bcb62d11c1924861"
       },
       "latest_task_mtime_utc": "2026-12-06T16:54:52.240616+00:00",
-      "certified_at_utc": "2026-12-06T18:47:50.273626+00:00",
+      "certified_at_utc": "2026-12-08T08:01:58.771051+00:00",
       "receipts": [
         {
           "receipt_type": "harbor_nop",
@@ -378,7 +378,7 @@
         "tests/test_feature_click_nushell_completion_backend.py": "502f8a0003afbff04b1c94fbcaefcd9f977d4696fbc4d75f76caf62362ba853f"
       },
       "latest_task_mtime_utc": "2026-12-06T16:54:52.241615+00:00",
-      "certified_at_utc": "2026-12-06T18:47:50.273626+00:00",
+      "certified_at_utc": "2026-12-08T08:01:58.771051+00:00",
       "receipts": [
         {
           "receipt_type": "harbor_nop",
@@ -466,7 +466,7 @@
         "tests/test_feature_click_response_file_expansion.py": "b67340111f4e30fa337f2271e9fec6d038bd4ff896af54a176bc777b4a91ad83"
       },
       "latest_task_mtime_utc": "2026-12-06T16:54:52.243339+00:00",
-      "certified_at_utc": "2026-12-06T18:47:50.273626+00:00",
+      "certified_at_utc": "2026-12-08T08:01:58.771051+00:00",
       "receipts": [
         {
           "receipt_type": "harbor_nop",
@@ -554,7 +554,7 @@
         "tests/test_feature_click_scripted_stdin_sessions.py": "636c52aef663b5d98adacc0ced4bc4bcab2a5dc6d010023d2d9c227c7783b88d"
       },
       "latest_task_mtime_utc": "2026-12-06T17:20:38.129120+00:00",
-      "certified_at_utc": "2026-12-06T18:47:50.273626+00:00",
+      "certified_at_utc": "2026-12-08T08:01:58.771051+00:00",
       "receipts": [
         {
           "receipt_type": "harbor_nop",
@@ -642,7 +642,7 @@
         "tests/test_feature_click_terminal_standards.py": "37cdde53e0066cdfcaf51b855532943b2bb9c67f21d6df4271d0cd29d2b58bf1"
       },
       "latest_task_mtime_utc": "2026-12-06T16:54:52.247860+00:00",
-      "certified_at_utc": "2026-12-06T18:47:50.273626+00:00",
+      "certified_at_utc": "2026-12-08T08:01:58.771051+00:00",
       "receipts": [
         {
           "receipt_type": "harbor_nop",
@@ -723,8 +723,8 @@
     {
       "receipt_type": "calibration_report",
       "rel_path": "calibration_report.json",
-      "sha256": "4c6de217f67be19f145a46dae2a4f38f153ac5f73a3b5f804d5e762ef4318ab3",
-      "generated_at_utc": "2026-12-06T18:07:00.366456+00:00",
+      "sha256": "df8987c274ad024fc2855239da985ed879c5b977961100a362663d144a69f46f",
+      "generated_at_utc": "2026-12-08T08:00:38.997128+00:00",
       "reward": null,
       "canary_verified": null,
       "passed": true
@@ -741,8 +741,8 @@
     {
       "receipt_type": "trajectory_diagnostics",
       "rel_path": "trajectory_diagnostics.json",
-      "sha256": "664715e066e40b9ce37869c2b723931a3ebca2fc4bb071634df58fdfabdb37be",
-      "generated_at_utc": "2026-12-06T18:07:00.469927+00:00",
+      "sha256": "a0f2ff3076b94b89f36af1b9f13f59626244a0eecd1bcb2d5918c032ded3cb52",
+      "generated_at_utc": "2026-12-08T08:00:39.103350+00:00",
       "reward": null,
       "canary_verified": null,
       "passed": true
@@ -750,8 +750,8 @@
     {
       "receipt_type": "harbor_audit_controls",
       "rel_path": "harbor_audit_controls.json",
-      "sha256": "bdf23940f5ce2575fd8f59cc54025c5d03dbfd4e88717974e50b8e2ce3bd4333",
-      "generated_at_utc": "2026-12-06T17:43:35.856468+00:00",
+      "sha256": "48957f328574a33305d375f6b8b2ecb9e0b280ef9e7a51d90d434df57afad045",
+      "generated_at_utc": "2026-12-08T07:21:15.881992+00:00",
       "reward": null,
       "canary_verified": null,
       "passed": true
@@ -759,8 +759,8 @@
     {
       "receipt_type": "repeatability_benchmark",
       "rel_path": "repeatability_benchmark.json",
-      "sha256": "6f76be022dd093c7b17f632e5a4b8f5583ade9e558328ac322e15f41e62a66f8",
-      "generated_at_utc": "2026-12-06T17:44:00+00:00",
+      "sha256": "8122608e9a35f39943e8903958a3058ab7c80f9ddd581a0694344254914962a4",
+      "generated_at_utc": "2026-12-08T07:29:33.187291+00:00",
       "reward": null,
       "canary_verified": null,
       "passed": true
@@ -768,8 +768,8 @@
     {
       "receipt_type": "portfolio_audit",
       "rel_path": "portfolio_audit.json",
-      "sha256": "4b75109b0080a54da34a984747c6c32efed51351e2878dc767c0ed05b8943e01",
-      "generated_at_utc": "2026-12-06T18:47:46.038969+00:00",
+      "sha256": "8a4112cf038da1709f46abe6a3b251166e4969e07670ae3e2c385b349a2ecd85",
+      "generated_at_utc": "2026-12-08T08:01:56.884599+00:00",
       "reward": null,
       "canary_verified": null,
       "passed": true

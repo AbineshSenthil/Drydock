@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-06T18:47:46.038969+00:00",
+  "generated_at_utc": "2026-12-08T08:01:56.884599+00:00",
   "repo": "pallets/click",
   "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
   "task_count": 8,
@@ -994,7 +994,7 @@
     "passed": true
   },
   "calibration": {
-    "generated_at_utc": "2026-12-06T18:07:00.366456+00:00",
+    "generated_at_utc": "2026-12-08T08:00:38.997128+00:00",
     "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
     "estimator_spec": "unbiased_hypergeometric_pass_at_k_and_pass_pow_k_wilson95_fisher_exact",
     "task_slugs": [
@@ -1013,8 +1013,41 @@
     "max_turns": 2,
     "models": [
       {
+        "model_name": "ollama/qwen2.5-coder:3b",
+        "capability_tier": "Tier-1 Local 3B (Qwen2.5-Coder)",
+        "tasks_evaluated": 8,
+        "tasks_solved": 0,
+        "total_trials_run": 40,
+        "total_trials_passed": 0,
+        "k_trials": 5,
+        "max_turns": 2,
+        "solve_rate": 0.0,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "pass_pow_k": 0.0,
+        "pass_pow_3": 0.0,
+        "trial_pass_rate_ci95": [
+          0.0,
+          0.0876
+        ],
+        "task_solve_rate_ci95": [
+          0.0,
+          0.3244
+        ],
+        "pass_pow_k_ci95": [
+          0.0,
+          0.3244
+        ],
+        "mean_reward": 0.0,
+        "goldilocks_in_band": false,
+        "failure_taxonomy": {
+          "INCOMPLETE_PATCH": 8
+        },
+        "total_cost_usd": 0.0
+      },
+      {
         "model_name": "gemini-3.1-flash-lite-preview",
-        "capability_tier": "Tier-1 Weak (Gemini 3.1 Flash-Lite)",
+        "capability_tier": "Tier-2 Cloud Lite (Gemini 3.1)",
         "tasks_evaluated": 8,
         "tasks_solved": 2,
         "total_trials_run": 40,
@@ -1049,7 +1082,7 @@
       },
       {
         "model_name": "gemini-3.5-flash-lite",
-        "capability_tier": "Tier-2 Strong (Gemini 3.5 Flash-Lite)",
+        "capability_tier": "Tier-3 Cloud Strong (Gemini 3.5)",
         "tasks_evaluated": 8,
         "tasks_solved": 5,
         "total_trials_run": 40,
@@ -1085,6 +1118,34 @@
     ],
     "pairwise_significance": [
       {
+        "model_a": "ollama/qwen2.5-coder:3b",
+        "model_b": "gemini-3.1-flash-lite-preview",
+        "trials_a_passed": 0,
+        "trials_a_total": 40,
+        "trials_b_passed": 9,
+        "trials_b_total": 40,
+        "delta_trial_pass_rate": 0.225,
+        "fisher_exact_p_value": 0.002358,
+        "statistically_significant_05": true,
+        "paired_tasks_a_only": 0,
+        "paired_tasks_b_only": 2,
+        "mcnemar_exact_p_value": 0.5
+      },
+      {
+        "model_a": "ollama/qwen2.5-coder:3b",
+        "model_b": "gemini-3.5-flash-lite",
+        "trials_a_passed": 0,
+        "trials_a_total": 40,
+        "trials_b_passed": 20,
+        "trials_b_total": 40,
+        "delta_trial_pass_rate": 0.5,
+        "fisher_exact_p_value": 0.0,
+        "statistically_significant_05": true,
+        "paired_tasks_a_only": 0,
+        "paired_tasks_b_only": 5,
+        "mcnemar_exact_p_value": 0.0625
+      },
+      {
         "model_a": "gemini-3.1-flash-lite-preview",
         "model_b": "gemini-3.5-flash-lite",
         "trials_a_passed": 9,
@@ -1100,6 +1161,206 @@
       }
     ],
     "results": [
+      {
+        "model_name": "ollama/qwen2.5-coder:3b",
+        "task_slug": "click-declarative-constraints",
+        "reward": 0.0,
+        "best_reward": 0.0,
+        "solved": false,
+        "trials_run": 5,
+        "trials_passed": 0,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "pass_pow_k": 0.0,
+        "turns_used": 2,
+        "failure_bucket": "INCOMPLETE_PATCH",
+        "trajectory_summary": "tr1->r=0.00; tr2->r=0.00; tr3->r=0.00; tr4->r=0.00; tr5->r=0.00",
+        "atif_trajectory_paths": [
+          "ollama_qwen2.5-coder_3b/click-declarative-constraints/trial_1/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-declarative-constraints/trial_2/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-declarative-constraints/trial_3/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-declarative-constraints/trial_4/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-declarative-constraints/trial_5/trajectory.json"
+        ],
+        "duration_sec": 0.0,
+        "cost_usd": 0.0,
+        "error": null
+      },
+      {
+        "model_name": "ollama/qwen2.5-coder:3b",
+        "task_slug": "click-declarative-option-panels",
+        "reward": 0.0,
+        "best_reward": 0.0,
+        "solved": false,
+        "trials_run": 5,
+        "trials_passed": 0,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "pass_pow_k": 0.0,
+        "turns_used": 2,
+        "failure_bucket": "INCOMPLETE_PATCH",
+        "trajectory_summary": "tr1->r=0.00; tr2->r=0.00; tr3->r=0.00; tr4->r=0.00; tr5->r=0.00",
+        "atif_trajectory_paths": [
+          "ollama_qwen2.5-coder_3b/click-declarative-option-panels/trial_1/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-declarative-option-panels/trial_2/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-declarative-option-panels/trial_3/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-declarative-option-panels/trial_4/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-declarative-option-panels/trial_5/trajectory.json"
+        ],
+        "duration_sec": 0.0,
+        "cost_usd": 0.0,
+        "error": null
+      },
+      {
+        "model_name": "ollama/qwen2.5-coder:3b",
+        "task_slug": "click-duration-param-type",
+        "reward": 0.0,
+        "best_reward": 0.0,
+        "solved": false,
+        "trials_run": 5,
+        "trials_passed": 0,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "pass_pow_k": 0.0,
+        "turns_used": 2,
+        "failure_bucket": "INCOMPLETE_PATCH",
+        "trajectory_summary": "tr1->r=0.00; tr2->r=0.00; tr3->r=0.00; tr4->r=0.00; tr5->r=0.00",
+        "atif_trajectory_paths": [
+          "ollama_qwen2.5-coder_3b/click-duration-param-type/trial_1/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-duration-param-type/trial_2/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-duration-param-type/trial_3/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-duration-param-type/trial_4/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-duration-param-type/trial_5/trajectory.json"
+        ],
+        "duration_sec": 0.0,
+        "cost_usd": 0.0,
+        "error": null
+      },
+      {
+        "model_name": "ollama/qwen2.5-coder:3b",
+        "task_slug": "click-group-fallback-routing",
+        "reward": 0.0,
+        "best_reward": 0.0,
+        "solved": false,
+        "trials_run": 5,
+        "trials_passed": 0,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "pass_pow_k": 0.0,
+        "turns_used": 2,
+        "failure_bucket": "INCOMPLETE_PATCH",
+        "trajectory_summary": "tr1->r=0.00; tr2->r=0.00; tr3->r=0.00; tr4->r=0.00; tr5->r=0.00",
+        "atif_trajectory_paths": [
+          "ollama_qwen2.5-coder_3b/click-group-fallback-routing/trial_1/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-group-fallback-routing/trial_2/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-group-fallback-routing/trial_3/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-group-fallback-routing/trial_4/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-group-fallback-routing/trial_5/trajectory.json"
+        ],
+        "duration_sec": 0.0,
+        "cost_usd": 0.0,
+        "error": null
+      },
+      {
+        "model_name": "ollama/qwen2.5-coder:3b",
+        "task_slug": "click-nushell-completion-backend",
+        "reward": 0.0,
+        "best_reward": 0.0,
+        "solved": false,
+        "trials_run": 5,
+        "trials_passed": 0,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "pass_pow_k": 0.0,
+        "turns_used": 2,
+        "failure_bucket": "INCOMPLETE_PATCH",
+        "trajectory_summary": "tr1->r=0.00; tr2->r=0.00; tr3->r=0.00; tr4->r=0.00; tr5->r=0.00",
+        "atif_trajectory_paths": [
+          "ollama_qwen2.5-coder_3b/click-nushell-completion-backend/trial_1/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-nushell-completion-backend/trial_2/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-nushell-completion-backend/trial_3/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-nushell-completion-backend/trial_4/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-nushell-completion-backend/trial_5/trajectory.json"
+        ],
+        "duration_sec": 0.0,
+        "cost_usd": 0.0,
+        "error": null
+      },
+      {
+        "model_name": "ollama/qwen2.5-coder:3b",
+        "task_slug": "click-response-file-expansion",
+        "reward": 0.0,
+        "best_reward": 0.0,
+        "solved": false,
+        "trials_run": 5,
+        "trials_passed": 0,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "pass_pow_k": 0.0,
+        "turns_used": 2,
+        "failure_bucket": "INCOMPLETE_PATCH",
+        "trajectory_summary": "tr1->r=0.00; tr2->r=0.00; tr3->r=0.00; tr4->r=0.00; tr5->r=0.00",
+        "atif_trajectory_paths": [
+          "ollama_qwen2.5-coder_3b/click-response-file-expansion/trial_1/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-response-file-expansion/trial_2/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-response-file-expansion/trial_3/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-response-file-expansion/trial_4/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-response-file-expansion/trial_5/trajectory.json"
+        ],
+        "duration_sec": 0.0,
+        "cost_usd": 0.0,
+        "error": null
+      },
+      {
+        "model_name": "ollama/qwen2.5-coder:3b",
+        "task_slug": "click-scripted-stdin-sessions",
+        "reward": 0.0,
+        "best_reward": 0.0,
+        "solved": false,
+        "trials_run": 5,
+        "trials_passed": 0,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "pass_pow_k": 0.0,
+        "turns_used": 2,
+        "failure_bucket": "INCOMPLETE_PATCH",
+        "trajectory_summary": "tr1->r=0.00; tr2->r=0.00; tr3->r=0.00; tr4->r=0.00; tr5->r=0.00",
+        "atif_trajectory_paths": [
+          "ollama_qwen2.5-coder_3b/click-scripted-stdin-sessions/trial_1/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-scripted-stdin-sessions/trial_2/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-scripted-stdin-sessions/trial_3/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-scripted-stdin-sessions/trial_4/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-scripted-stdin-sessions/trial_5/trajectory.json"
+        ],
+        "duration_sec": 0.0,
+        "cost_usd": 0.0,
+        "error": null
+      },
+      {
+        "model_name": "ollama/qwen2.5-coder:3b",
+        "task_slug": "click-terminal-standards",
+        "reward": 0.0,
+        "best_reward": 0.0,
+        "solved": false,
+        "trials_run": 5,
+        "trials_passed": 0,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "pass_pow_k": 0.0,
+        "turns_used": 2,
+        "failure_bucket": "INCOMPLETE_PATCH",
+        "trajectory_summary": "tr1->r=0.00; tr2->r=0.00; tr3->r=0.00; tr4->r=0.00; tr5->r=0.00",
+        "atif_trajectory_paths": [
+          "ollama_qwen2.5-coder_3b/click-terminal-standards/trial_1/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-terminal-standards/trial_2/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-terminal-standards/trial_3/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-terminal-standards/trial_4/trajectory.json",
+          "ollama_qwen2.5-coder_3b/click-terminal-standards/trial_5/trajectory.json"
+        ],
+        "duration_sec": 0.0,
+        "cost_usd": 0.0,
+        "error": null
+      },
       {
         "model_name": "gemini-3.1-flash-lite-preview",
         "task_slug": "click-declarative-constraints",

@@ -10,6 +10,12 @@ from ..models.task_spec import TaskSpec
 from ..models.validation import MutantResult
 
 
+def _clean_generated_python(code: str) -> str:
+    """Strip trailing whitespace and enforce single LF newline so ruff W291-W293 never false-blocks."""
+    lines = [line.rstrip(" \t") for line in code.replace("\r\n", "\n").replace("\r", "\n").split("\n")]
+    return "\n".join(lines).rstrip("\n") + "\n"
+
+
 def synthesize_blind_tests(
     *,
     task_spec: TaskSpec,
@@ -34,7 +40,7 @@ def synthesize_blind_tests(
         model=config.llm.repair_model if repair_feedback else config.llm.test_model,
         use_cache=(repair_feedback is None),
     )
-    return extract_python_code_block(resp.text)
+    return _clean_generated_python(extract_python_code_block(resp.text))
 
 
 def strengthen_tests_for_mutants(
@@ -64,4 +70,4 @@ def strengthen_tests_for_mutants(
         model=config.llm.test_model,
         use_cache=(repair_feedback is None),
     )
-    return extract_python_code_block(resp.text)
+    return _clean_generated_python(extract_python_code_block(resp.text))
